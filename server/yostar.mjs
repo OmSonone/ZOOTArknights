@@ -44,9 +44,13 @@ const SUPPORTED_HOSTS = [
   "arknights.global",
   "arknights.jp",
   "arknights.kr",
+  "yo-star.com",
   "yostarplat.com",
   "yostar.net",
+  "yostar.co.jp",
+  "yostar.kr",
   "hypergryph.com",
+  "hg-cdn.com",
 ];
 
 function assertTrustedUrl(rawUrl, label) {
@@ -62,7 +66,7 @@ function assertTrustedUrl(rawUrl, label) {
   const host = parsed.hostname.toLowerCase();
   const allowed = SUPPORTED_HOSTS.some((domain) => host === domain || host.endsWith(`.${domain}`));
   if (!allowed) {
-    throw new Error(`Untrusted ${label} host in game network configuration.`);
+    throw new Error(`Untrusted ${label} host (${host}) in game network configuration.`);
   }
   return parsed.toString();
 }
