@@ -79,8 +79,18 @@ function reducer(state: AppState, action: Action): AppState {
       else delete depot[action.itemId];
       return { ...state, depot };
     }
-    case "depot/bulk":
-      return { ...state, depot: { ...state.depot, ...action.entries } };
+    case "depot/bulk": {
+      const depot = { ...state.depot };
+      for (const [id, quantity] of Object.entries(action.entries)) {
+        if (!id || id === "__proto__" || id === "constructor" || id === "prototype") continue;
+        if (typeof quantity === "number" && Number.isFinite(quantity) && quantity > 0) {
+          depot[id] = Math.floor(quantity);
+        } else {
+          delete depot[id];
+        }
+      }
+      return { ...state, depot };
+    }
     case "depot/clear":
       return { ...state, depot: {} };
     case "profile/patch":

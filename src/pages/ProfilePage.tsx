@@ -286,7 +286,7 @@ export default function ProfilePage() {
                   <div className="support-picker support-picker--skill">
                     <Select<number>
                       ariaLabel="Support skill"
-                      value={slot.skill}
+                      value={Math.min(Math.max(slot.skill, 1), skillCount)}
                       onChange={(value) => updateSupport(index, { skill: value })}
                       options={Array.from({ length: skillCount }, (_, skillIndex) => ({
                         value: skillIndex + 1,
@@ -300,7 +300,7 @@ export default function ProfilePage() {
                   <div className="support-picker support-picker--module">
                     <Select<number>
                       ariaLabel="Support module"
-                      value={slot.module}
+                      value={Math.min(Math.max(slot.module, 0), slotOp?.moduleData?.length ?? 0)}
                       onChange={(value) => updateSupport(index, { module: value })}
                       options={[
                         { value: 0, label: "No module" },

@@ -2,6 +2,15 @@ import { useCloud } from "../../state/cloud";
 import type { CloudStatus } from "../../state/cloud";
 import { Badge, Button } from "../neu/ui";
 
+const isHttpsUrl = (raw: string | null): boolean => {
+  if (!raw) return false;
+  try {
+    return new URL(raw).protocol === "https:";
+  } catch {
+    return false;
+  }
+};
+
 const STATUS_LABEL: Record<CloudStatus, string> = {
   disabled: "Not configured",
   "signed-out": "Local only",
@@ -40,7 +49,9 @@ export function CloudCard() {
       {enabled && user && (
         <>
           <div className="row" style={{ gap: 12 }}>
-            {user.avatar && <img src={user.avatar} alt="" width={36} height={36} style={{ borderRadius: "50%" }} />}
+            {isHttpsUrl(user.avatar) && (
+              <img src={user.avatar!} alt="" width={36} height={36} style={{ borderRadius: "50%" }} />
+            )}
             <div className="col" style={{ gap: 2 }}>
               <strong>{user.name ?? user.email ?? "Signed in"}</strong>
               {user.email && user.name && <span className="hint">{user.email}</span>}

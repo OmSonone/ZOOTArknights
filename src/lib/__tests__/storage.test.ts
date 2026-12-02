@@ -179,4 +179,45 @@ describe("normalizeState", () => {
     });
     expect(state.plannerSettings.craftingItems).toEqual(["30014", "30015"]);
   });
+
+  it("ignores prototype-polluting keys and clamps out-of-range numbers", () => {
+    const payload = JSON.parse(
+      JSON.stringify({
+        version: 1,
+        roster: {
+          __proto__: { potential: 6 },
+          constructor: { potential: 6 },
+          char_172_svrash: {
+            potential: 99,
+            elite: 5,
+            level: -10,
+            skill_level: 99,
+            masteries: [99, -5],
+            modules: { __proto__: 3, uniequip_002_svrash: 9 },
+          },
+        },
+        depot: { __proto__: 100, prototype: 50, "30012": 10 },
+        profile: {
+          level: 999,
+          supports: [{ opId: "__proto__", skill: 9, module: -2 }],
+        },
+      }),
+    );
+    const state = normalizeState(payload);
+    expect(Object.prototype.hasOwnProperty.call(state.roster, "__proto__")).toBe(false);
+    expect(Object.prototype.hasOwnProperty.call(state.roster, "constructor")).toBe(false);
+    expect(Object.prototype.hasOwnProperty.call(state.depot, "__proto__")).toBe(false);
+    expect(Object.prototype.hasOwnProperty.call(state.depot, "prototype")).toBe(false);
+    expect(state.depot).toEqual({ "30012": 10 });
+    expect(state.roster["char_172_svrash"]).toMatchObject({
+      potential: 6,
+      elite: 2,
+      level: 0,
+      skill_level: 7,
+      masteries: [3, -1],
+      modules: { uniequip_002_svrash: 3 },
+    });
+    expect(state.profile.level).toBe(120);
+    expect(state.profile.supports[0]).toBeNull();
+  });
 });

@@ -104,6 +104,20 @@ describe("goalView", () => {
     expect(view!.complete).toBe(true);
     expect(view!.tasks.every((t) => t.complete)).toBe(true);
   });
+
+  it("uses SL1 as baseline for unowned operators", () => {
+    const goal = makeGoal(silverAsh, { elite: 2, level: 90, skillLevel: 7 });
+    const view = goalView(goal, emptyRoster(), data);
+    expect(view).not.toBeNull();
+    const skillTask = view!.tasks.find((t) => t.kind === "skill_level");
+    expect(skillTask?.fromLabel).toBe("SL1");
+    expect(skillTask?.toLabel).toBe("SL7");
+    expect(skillTask?.title).toBe("Skill Level 1 → 7");
+
+    const sl1Goal = makeGoal(silverAsh, { elite: 0, level: 1, skillLevel: 1 });
+    const sl1View = goalView(sl1Goal, emptyRoster(), data);
+    expect(sl1View!.tasks.some((t) => t.kind === "skill_level")).toBe(false);
+  });
 });
 
 /* ---------- buildMaterialPlan ---------- */
@@ -239,6 +253,15 @@ describe("craftOne", () => {
     expect(patch["30014"]).toBe(0 + (item.yield ?? 1));
     for (const ing of item.ingredients) {
       expect(patch[ing.id]).toBe(depot[ing.id] - ing.quantity);
+    }
+  });
+
+  it("clamps missing ingredient deductions at zero", () => {
+    const item = data.itemMap["30014"];
+    if (!item?.ingredients?.length) return;
+    const patch = craftOne("30014", {}, data);
+    for (const ing of item.ingredients) {
+      expect(patch[ing.id]).toBe(0);
     }
   });
 });

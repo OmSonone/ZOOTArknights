@@ -32,53 +32,94 @@ if (!fs.existsSync(path.join(DIST, "index.html"))) {
   process.exit(1);
 }
 
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https:",
+  "connect-src 'self' https://*.supabase.co wss://*.supabase.co",
+  "frame-ancestors 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+].join("; ");
+
 const server = http.createServer(async (req, res) => {
-  if (await handleImportApi(req, res)) return;
-
-  const url = new URL(req.url ?? "/", `http://${req.headers.host ?? HOST}`);
-  let pathname;
   try {
-    pathname = decodeURIComponent(url.pathname);
-  } catch {
-    res.statusCode = 400;
-    res.end("Bad request");
-    return;
-  }
+    if (await handleImportApi(req, res)) return;
 
-  if (pathname === "/") pathname = "/index.html";
-
-  let filePath = path.join(DIST, pathname);
-  if (!filePath.startsWith(DIST + path.sep) && filePath !== DIST) {
-    res.statusCode = 403;
-    res.end("Forbidden");
-    return;
-  }
-
-  if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
-    if (path.extname(pathname)) {
-      res.statusCode = 404;
-      res.end("Not found");
+    let pathname;
+    try {
+      const url = new URL(req.url ?? "/", "http://localhost");
+      pathname = decodeURIComponent(url.pathname);
+    } catch {
+      res.statusCode = 400;
+      res.end("Bad request");
       return;
     }
-    filePath = path.join(DIST, "index.html");
-  }
 
-  const extension = path.extname(filePath).toLowerCase();
-  const isHashedAsset = /-[A-Za-z0-9_]{8,}\.(js|css)$/.test(filePath);
-  res.setHeader("Content-Type", MIME[extension] ?? "application/octet-stream");
-  res.setHeader(
-    "Cache-Control",
-    extension === ".html" ? "no-store" : isHashedAsset ? "public, max-age=31536000, immutable" : "public, max-age=3600",
-  );
-  res.setHeader("X-Content-Type-Options", "nosniff");
+    if (pathname === "/") pathname = "/index.html";
 
-  fs.createReadStream(filePath)
-    .on("error", () => {
+    let filePath = path.join(DIST, pathname);
+    if (!filePath.startsWith(DIST + path.sep) && filePath !== DIST) {
+      res.statusCode = 403;
+      res.end("Forbidden");
+      return;
+    }
+
+    let isDirectory = false;
+    let exists = false;
+    try {
+      const stat = fs.statSync(filePath);
+      exists = true;
+      isDirectory = stat.isDirectory();
+    } catch {
+      exists = false;
+    }
+
+    if (!exists || isDirectory) {
+      if (path.extname(pathname)) {
+        res.statusCode = 404;
+        res.end("Not found");
+        return;
+      }
+      filePath = path.join(DIST, "index.html");
+    }
+
+    const extension = path.extname(filePath).toLowerCase();
+    const isHashedAsset = /-[A-Za-z0-9_]{8,}\.(js|css)$/.test(filePath);
+    res.setHeader("Content-Type", MIME[extension] ?? "application/octet-stream");
+    res.setHeader(
+      "Cache-Control",
+      extension === ".html" ? "no-store" : isHashedAsset ? "public, max-age=31536000, immutable" : "public, max-age=3600",
+    );
+    res.setHeader("X-Content-Type-Options", "nosniff");
+    res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+    res.setHeader("X-Frame-Options", "DENY");
+    res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+    if (extension === ".html") res.setHeader("Content-Security-Policy", CSP);
+
+    fs.createReadStream(filePath)
+      .on("error", () => {
+        if (!res.headersSent) {
+          res.statusCode = 500;
+          res.end("Failed to read file");
+        } else {
+          res.end();
+        }
+      })
+      .pipe(res);
+  } catch {
+    if (!res.headersSent) {
       res.statusCode = 500;
-      res.end("Failed to read file");
-    })
-    .pipe(res);
+      res.end("Internal server error");
+    } else {
+      res.end();
+    }
+  }
 });
+
+server.headersTimeout = 15_000;
+server.requestTimeout = 120_000;
 
 server.listen(PORT, HOST, () => {
   console.log(`ZOOT running at http://${HOST}:${PORT}`);

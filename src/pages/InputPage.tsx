@@ -235,7 +235,7 @@ export default function InputPage() {
                   <Segmented<number>
                     ariaLabel="Promotion"
                     value={op.elite}
-                    onChange={(value) => apply(changePromotion(op, dataOp, value))}
+                    onChange={(value) => apply(changePromotion(op, dataOp, value, skinOptions))}
                     options={Array.from({ length: maxPromotion(dataOp.rarity) + 1 }, (_, index) => ({
                       value: index,
                       label: `E${index}`,

@@ -122,7 +122,7 @@ export function goalView(goal: PlannerGoal, roster: Roster, data: GameData): Goa
   targetLevel = clamp(1, targetLevel, maxLevel(rarity, targetElite));
   if (targetElite === fromElite) targetLevel = Math.max(targetLevel, fromLevel);
 
-  const currentSkill = clamp(0, op.skill_level, 7);
+  const currentSkill = rarity > 2 ? clamp(1, op.skill_level || 1, 7) : 0;
   const maxTargetSkill = maxSkillLevel(targetElite);
   const targetSkill = clamp(currentSkill, goal.skillLevel ?? currentSkill, Math.max(maxTargetSkill, currentSkill));
 
@@ -444,7 +444,7 @@ export function craftOne(itemId: string, depot: Depot, data: GameData): Record<s
   if (!item?.ingredients?.length) return {};
   const patch: Record<string, number> = {};
   for (const ing of item.ingredients) {
-    patch[ing.id] = (depot[ing.id] ?? 0) - ing.quantity;
+    patch[ing.id] = Math.max(0, (depot[ing.id] ?? 0) - ing.quantity);
   }
   patch[itemId] = (depot[itemId] ?? 0) + (item.yield ?? 1);
   return patch;

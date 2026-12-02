@@ -110,6 +110,20 @@ describe("changePromotion", () => {
     const demoted = changePromotion(op, silverAsh, 0);
     expect(demoted.skill_level).toBeLessThanOrEqual(4);
   });
+
+  it("clears promotion-locked skins on demotion", () => {
+    const skins = [
+      { skinId: "e2", skinName: "Elite 2", avatarId: "char_172_svrash_2", sortId: -1 },
+      { skinId: "shop", skinName: "York's Bise", avatarId: "char_172_svrash_winter#1", sortId: 1 },
+    ];
+    let op = defaultOperatorObject(silverAsh, true);
+    op = { ...op, elite: 2, skin: "char_172_svrash_2" };
+    const demoted = changePromotion(op, silverAsh, 1, skins);
+    expect(demoted.skin).toBeNull();
+
+    const withShopSkin = { ...op, elite: 2, skin: "char_172_svrash_winter#1" };
+    expect(changePromotion(withShopSkin, silverAsh, 0, skins).skin).toBe("char_172_svrash_winter#1");
+  });
 });
 
 describe("changeLevel", () => {

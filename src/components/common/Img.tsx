@@ -7,9 +7,10 @@ interface ImgProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, "loading" |
 
 /** Image with graceful fallback so a dead CDN URL never breaks the layout. */
 export function Img({ src, alt = "", fallback, onError, ...rest }: ImgProps) {
-  const [failed, setFailed] = useState(false);
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const failed = !src || failedSrc === src;
 
-  if (failed || !src) {
+  if (failed) {
     return (
       <span
         aria-label={alt}
@@ -38,7 +39,7 @@ export function Img({ src, alt = "", fallback, onError, ...rest }: ImgProps) {
       loading="lazy"
       decoding="async"
       onError={(event) => {
-        setFailed(true);
+        setFailedSrc(src);
         onError?.(event);
       }}
       {...rest}

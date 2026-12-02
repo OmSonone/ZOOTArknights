@@ -31,15 +31,23 @@ interface Props {
 }
 
 /** Tri-state for the global crafting button: off → auto → all → off */
-type CraftAllState = "off" | "auto" | "all";
-const NEXT_CRAFT_STATE: Record<CraftAllState, CraftAllState> = { off: "auto", auto: "all", all: "off" };
+type CraftAllState = "off" | "auto" | "all" | "custom";
+const NEXT_CRAFT_STATE: Record<CraftAllState, "off" | "auto" | "all"> = {
+  off: "auto",
+  auto: "all",
+  all: "off",
+  custom: "all",
+};
 
-function deriveCraftAllState(settings: PlannerSettings, data: GameData): CraftAllState {
+function deriveCraftAllState(settings: PlannerSettings, plan: MaterialPlan, data: GameData): CraftAllState {
   const list = settings.craftingItems;
   if (list.length === 0) return "off";
+  const craftSet = new Set(list);
   const all = allCraftableIds(data);
-  if (list.length >= all.length) return "all";
-  return "auto";
+  if (all.length > 0 && all.every((id) => craftSet.has(id))) return "all";
+  const auto = autoDetectCraftable(plan);
+  if (auto.length > 0 && auto.length === craftSet.size && auto.every((id) => craftSet.has(id))) return "auto";
+  return "custom";
 }
 
 export function MaterialsPanel({
@@ -77,7 +85,7 @@ export function MaterialsPanel({
   const lmdMissing = Math.max(0, plan.totalLmd - (depot[LMD_ID] ?? 0));
 
   const craftSet = new Set(settings.craftingItems);
-  const craftAllState = deriveCraftAllState(settings, data);
+  const craftAllState = deriveCraftAllState(settings, plan, data);
 
   const handleCraftAllCycle = () => {
     const next = NEXT_CRAFT_STATE[craftAllState];
@@ -246,7 +254,9 @@ export function MaterialsPanel({
                     ? "Crafting: off"
                     : craftAllState === "auto"
                       ? "Crafting: auto"
-                      : "Crafting: all"}
+                      : craftAllState === "all"
+                        ? "Crafting: all"
+                        : "Crafting: custom"}
                 </Chip>
                 {craftAllState !== "off" && <Chip onClick={() => onCraftSetAll([])}>Reset</Chip>}
               </>

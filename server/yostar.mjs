@@ -40,6 +40,33 @@ const BASE_HEADERS = {
   Connection: "Keep-Alive",
 };
 
+const SUPPORTED_HOSTS = [
+  "arknights.global",
+  "arknights.jp",
+  "arknights.kr",
+  "yostarplat.com",
+  "yostar.net",
+  "hypergryph.com",
+];
+
+function assertTrustedUrl(rawUrl, label) {
+  let parsed;
+  try {
+    parsed = new URL(String(rawUrl));
+  } catch {
+    throw new Error(`Invalid ${label} URL in game network configuration.`);
+  }
+  if (parsed.protocol !== "https:") {
+    throw new Error(`Untrusted ${label} URL protocol in game network configuration.`);
+  }
+  const host = parsed.hostname.toLowerCase();
+  const allowed = SUPPORTED_HOSTS.some((domain) => host === domain || host.endsWith(`.${domain}`));
+  if (!allowed) {
+    throw new Error(`Untrusted ${label} host in game network configuration.`);
+  }
+  return parsed.toString();
+}
+
 export const SUPPORTED_SERVERS = Object.keys(SERVERS);
 
 const assertServer = (server) => {
@@ -131,7 +158,7 @@ async function getNetworkConfig(server) {
 
 async function getVersionConfig(network) {
   if (!network.hv) throw new Error("The game network configuration is missing the version endpoint.");
-  const url = String(network.hv).replace("{0}", "Android");
+  const url = assertTrustedUrl(String(network.hv).replace("{0}", "Android"), "version");
   const { ok, data } = await requestJson(url, { headers: BASE_HEADERS });
   if (!ok || !data?.clientVersion) throw new Error("Could not read the game client version.");
   return data;
@@ -139,6 +166,7 @@ async function getVersionConfig(network) {
 
 async function requestU8Token({ uid, token, deviceId1, deviceId2, deviceId3, network }) {
   if (!network.u8) throw new Error("The game network configuration is missing the u8 endpoint.");
+  const u8Base = assertTrustedUrl(network.u8, "u8").replace(/\/+$/, "");
   const body = {
     appId: "1",
     platform: 1,
@@ -152,7 +180,7 @@ async function requestU8Token({ uid, token, deviceId1, deviceId2, deviceId3, net
   };
   body.sign = u8Sign(body);
 
-  const { ok, data } = await requestJson(`${network.u8}/user/v1/getToken`, {
+  const { ok, data } = await requestJson(`${u8Base}/user/v1/getToken`, {
     method: "POST",
     body: JSON.stringify(body),
     headers: BASE_HEADERS,
@@ -165,6 +193,7 @@ async function requestU8Token({ uid, token, deviceId1, deviceId2, deviceId3, net
 
 async function requestLoginSecret({ u8, deviceId1, deviceId2, deviceId3, network }) {
   if (!network.gs) throw new Error("The game network configuration is missing the gs endpoint.");
+  const gsBase = assertTrustedUrl(network.gs, "gs").replace(/\/+$/, "");
   const version = await getVersionConfig(network);
   const body = {
     platform: 1,
@@ -177,7 +206,7 @@ async function requestLoginSecret({ u8, deviceId1, deviceId2, deviceId3, network
     deviceId2,
     deviceId3,
   };
-  const { ok, data } = await requestJson(`${network.gs}/account/login`, {
+  const { ok, data } = await requestJson(`${gsBase}/account/login`, {
     method: "POST",
     body: JSON.stringify(body),
     headers: { ...BASE_HEADERS, secret: "", seqnum: "1", uid: u8.uid },
@@ -189,7 +218,8 @@ async function requestLoginSecret({ u8, deviceId1, deviceId2, deviceId3, network
 }
 
 async function requestSyncData(secret, uid, network) {
-  const { ok, data } = await requestJson(`${network.gs}/account/syncData`, {
+  const gsBase = assertTrustedUrl(network.gs, "gs").replace(/\/+$/, "");
+  const { ok, data } = await requestJson(`${gsBase}/account/syncData`, {
     method: "POST",
     body: JSON.stringify({ platform: 1 }),
     headers: { ...BASE_HEADERS, secret, uid, seqnum: "2" },
@@ -288,13 +318,19 @@ export async function fetchAccountWithCode({ email, code, server }) {
 /** Reuse a previously saved Yostar token (must include the original device id). */
 export async function fetchAccountWithToken(tokenData, server) {
   assertServer(server);
-  if (!tokenData?.token?.token || !tokenData?.token?.uid) {
-    throw new Error("The saved credentials are incomplete.");
+  const rawToken = tokenData?.token?.token;
+  const rawUid = tokenData?.token?.uid;
+  if (typeof rawToken !== "string" || !rawToken || (typeof rawUid !== "string" && typeof rawUid !== "number")) {
+    throw Object.assign(new Error("The saved credentials are incomplete."), { status: 400 });
   }
+  const deviceId1 =
+    typeof tokenData?.deviceId === "string" && tokenData.deviceId.length > 0 && tokenData.deviceId.length <= 128
+      ? tokenData.deviceId
+      : crypto.randomUUID();
   return finishLogin({
-    uid: String(tokenData.token.uid),
-    token: String(tokenData.token.token),
-    deviceId1: tokenData.deviceId || crypto.randomUUID(),
+    uid: String(rawUid),
+    token: rawToken,
+    deviceId1,
     deviceId2: "",
     deviceId3: "",
     server,

@@ -38,6 +38,9 @@ export const defaultPlannerSettings = defaultSettings;
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
 
+const UNSAFE_KEYS = new Set(["__proto__", "constructor", "prototype"]);
+const isSafeKey = (key: string): boolean => key.length > 0 && !UNSAFE_KEYS.has(key);
+
 const clampInt = (value: unknown, min: number, max: number): number | null =>
   typeof value === "number" && Number.isFinite(value) ? Math.min(Math.max(Math.round(value), min), max) : null;
 
@@ -69,7 +72,7 @@ function normalizeGoal(raw: unknown): PlannerGoal | null {
     const modules: Record<string, number> = {};
     for (const [moduleId, value] of Object.entries(raw.modules)) {
       const target = clampInt(value, 1, 3);
-      if (target != null && moduleId.length > 0) modules[moduleId] = target;
+      if (target != null && isSafeKey(moduleId)) modules[moduleId] = target;
     }
     if (Object.keys(modules).length > 0) goal.modules = modules;
   }
@@ -102,7 +105,7 @@ function normalizeGoal(raw: unknown): PlannerGoal | null {
       }
       case "module": {
         const target = clampInt(raw.toLevel, 1, 3);
-        if (typeof raw.moduleId === "string" && target != null && goal.modules == null) {
+        if (typeof raw.moduleId === "string" && isSafeKey(raw.moduleId) && target != null && goal.modules == null) {
           goal.modules = { [raw.moduleId]: target };
         }
         break;
@@ -133,18 +136,20 @@ export function normalizeState(input: unknown): AppState {
 
   const roster: AppState["roster"] = {};
   for (const [opId, value] of Object.entries(input.roster)) {
-    if (!isRecord(value)) continue;
+    if (!isSafeKey(opId) || !isRecord(value)) continue;
     roster[opId] = {
       op_id: opId,
       favorite: value.favorite === true,
-      potential: typeof value.potential === "number" ? value.potential : 1,
-      elite: typeof value.elite === "number" ? value.elite : 0,
-      level: typeof value.level === "number" ? value.level : 1,
-      skill_level: typeof value.skill_level === "number" ? value.skill_level : 1,
-      masteries: Array.isArray(value.masteries) ? value.masteries.map((m) => (typeof m === "number" ? m : 0)) : [],
+      potential: clampInt(value.potential, 0, 6) ?? 1,
+      elite: clampInt(value.elite, -1, 2) ?? 0,
+      level: clampInt(value.level, 0, 90) ?? 1,
+      skill_level: clampInt(value.skill_level, 0, 7) ?? 1,
+      masteries: Array.isArray(value.masteries) ? value.masteries.map((m) => clampInt(m, -1, 3) ?? 0) : [],
       modules: isRecord(value.modules)
         ? Object.fromEntries(
-            Object.entries(value.modules).map(([id, level]) => [id, typeof level === "number" ? level : 0]),
+            Object.entries(value.modules)
+              .filter(([id]) => isSafeKey(id))
+              .map(([id, level]) => [id, clampInt(level, -1, 3) ?? 0]),
           )
         : {},
       skin: typeof value.skin === "string" ? value.skin : null,
@@ -158,7 +163,9 @@ export function normalizeState(input: unknown): AppState {
   const depot: AppState["depot"] = {};
   if (isRecord(input.depot)) {
     for (const [id, value] of Object.entries(input.depot)) {
-      if (typeof value === "number" && Number.isFinite(value) && value > 0) depot[id] = Math.floor(value);
+      if (isSafeKey(id) && typeof value === "number" && Number.isFinite(value) && value > 0) {
+        depot[id] = Math.floor(value);
+      }
     }
   }
 
@@ -171,16 +178,16 @@ export function normalizeState(input: unknown): AppState {
     server: (["EN", "JP", "KR", "TW", "CN", "B"] as const).includes(rawProfile.server as never)
       ? (rawProfile.server as DoctorProfile["server"])
       : "EN",
-    level: typeof rawProfile.level === "number" ? rawProfile.level : 1,
+    level: clampInt(rawProfile.level, 1, 120) ?? 1,
     onboard: typeof rawProfile.onboard === "string" ? rawProfile.onboard : "",
     assistant: typeof rawProfile.assistant === "string" ? rawProfile.assistant : null,
     supports: [0, 1, 2].map((index) => {
       const slot = supports[index];
-      if (!isRecord(slot) || typeof slot.opId !== "string") return null;
+      if (!isRecord(slot) || typeof slot.opId !== "string" || !isSafeKey(slot.opId)) return null;
       return {
         opId: slot.opId,
-        skill: typeof slot.skill === "number" ? slot.skill : 1,
-        module: typeof slot.module === "number" ? slot.module : 0,
+        skill: clampInt(slot.skill, 1, 3) ?? 1,
+        module: clampInt(slot.module, 0, 10) ?? 0,
       };
     }),
   };

@@ -58,7 +58,7 @@ export function GoalEditor({ open, onClose, initialOpId, goal, onSave }: Props) 
     if (!open) return;
     setQuery("");
     setOpId(goal?.opId ?? initialOpId ?? null);
-  }, [open, goal?.id, initialOpId]);
+  }, [open, goal?.id, goal?.opId, initialOpId]);
 
   useEffect(() => {
     if (!open || !dataOp || !base) return;
@@ -263,6 +263,11 @@ export function GoalEditor({ open, onClose, initialOpId, goal, onSave }: Props) 
 
       {dataOp && base && (
         <>
+          {!goal && state.goals.some((entry) => entry.opId === dataOp.id) && (
+            <p className="hint" style={{ margin: 0, color: "var(--warning, #d97706)" }}>
+              This operator already has a goal — adding another sums materials from both.
+            </p>
+          )}
           <div className="row row--wrap" style={{ gap: 10 }}>
             <span
               className="editor__art"

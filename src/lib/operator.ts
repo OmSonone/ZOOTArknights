@@ -5,7 +5,7 @@ import {
   MODULE_REQ_BY_RARITY,
   getMaxPotential,
 } from "./constants";
-import type { OpInfo, Operator, OperatorData } from "./types";
+import type { OpInfo, Operator, OperatorData, Skin } from "./types";
 
 export const clamp = (min: number, value: number, max: number): number => Math.min(Math.max(min, value), max);
 
@@ -67,7 +67,7 @@ export const changePotential = (op: Operator, value: number): Operator => ({
   potential: clamp(1, value, getMaxPotential(op.op_id)),
 });
 
-export function changePromotion(op: Operator, data: OperatorData, value: number): Operator {
+export function changePromotion(op: Operator, data: OperatorData, value: number, skins?: Skin[]): Operator {
   const next: Operator = { ...op };
   next.elite = clamp(0, value, maxPromotion(data.rarity));
   if (value > op.elite) next.level = 1;
@@ -76,6 +76,12 @@ export function changePromotion(op: Operator, data: OperatorData, value: number)
   if (next.elite < 2) {
     next.masteries = next.masteries.map(() => 0);
     next.modules = resetModules(next.modules);
+  }
+  if (next.skin && skins) {
+    const equipped = skins.find((skin) => skin.avatarId === next.skin);
+    if (equipped && ((equipped.sortId === -1 && next.elite < 2) || (equipped.sortId === -2 && next.elite < 1))) {
+      next.skin = null;
+    }
   }
   return next;
 }

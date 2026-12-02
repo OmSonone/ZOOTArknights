@@ -44,6 +44,9 @@ export function CloudProvider({ children }: { children: ReactNode }) {
   stateRef.current = state;
   const syncedJson = useRef<string | null>(null);
   const pushTimer = useRef<number | null>(null);
+  const reconcilingRef = useRef(false);
+  const conflictRef = useRef<RemoteSave | null>(null);
+  conflictRef.current = conflict;
   const userId = session?.user.id ?? null;
 
   useEffect(() => {
@@ -89,7 +92,12 @@ export function CloudProvider({ children }: { children: ReactNode }) {
   );
 
   const reconcile = useCallback(async () => {
-    if (!userId) return;
+    if (!userId || reconcilingRef.current) return;
+    reconcilingRef.current = true;
+    if (pushTimer.current != null) {
+      window.clearTimeout(pushTimer.current);
+      pushTimer.current = null;
+    }
     setStatus("syncing");
     try {
       const remote = await pull();
@@ -103,16 +111,23 @@ export function CloudProvider({ children }: { children: ReactNode }) {
         return setStatus("synced");
       }
       if (isEmpty(local) || localJson === syncedJson.current) return adoptRemote(remote);
+      if (syncedJson.current != null && remoteJson === syncedJson.current) return await push_(local);
       setConflict(remote);
       setStatus("conflict");
     } catch (error) {
       console.warn("Cloud sync failed.", error);
       setStatus("error");
+    } finally {
+      reconcilingRef.current = false;
     }
   }, [userId, pull, push_, adoptRemote]);
 
   useEffect(() => {
     if (!userId) {
+      if (pushTimer.current != null) {
+        window.clearTimeout(pushTimer.current);
+        pushTimer.current = null;
+      }
       syncedJson.current = null;
       setConflict(null);
       setLastSynced(null);
@@ -125,11 +140,11 @@ export function CloudProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!userId) return;
     const onVisible = () => {
-      if (document.visibilityState === "visible" && status !== "conflict") void reconcile();
+      if (document.visibilityState === "visible" && conflictRef.current == null) void reconcile();
     };
     document.addEventListener("visibilitychange", onVisible);
     return () => document.removeEventListener("visibilitychange", onVisible);
-  }, [userId, status, reconcile]);
+  }, [userId, reconcile]);
 
   useEffect(() => {
     if (!userId || syncedJson.current == null || status === "conflict" || status === "syncing") return;

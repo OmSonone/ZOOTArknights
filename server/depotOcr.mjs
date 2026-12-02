@@ -117,12 +117,25 @@ export async function recognizeDepot(images) {
   return merged;
 }
 
+const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
+const ALLOWED_DATA_URL = /^data:image\/(?:png|jpeg|jpg|webp|bmp);base64,/i;
+
 export function decodeImagePayload(payload) {
-  if (typeof payload !== "string") throw new Error("Invalid image payload.");
-  const comma = payload.indexOf(",");
-  const base64 = payload.startsWith("data:") && comma !== -1 ? payload.slice(comma + 1) : payload;
+  if (typeof payload !== "string") throw Object.assign(new Error("Invalid image payload."), { status: 400 });
+  let base64 = payload;
+  if (payload.startsWith("data:")) {
+    if (!ALLOWED_DATA_URL.test(payload)) {
+      throw Object.assign(new Error("Unsupported image format. Use PNG, JPEG, WebP, or BMP."), { status: 400 });
+    }
+    base64 = payload.slice(payload.indexOf(",") + 1);
+  }
+  // Check base64 length before allocating the decoded Buffer.
+  if (base64.length === 0) throw Object.assign(new Error("Empty image payload."), { status: 400 });
+  if (Math.ceil((base64.length * 3) / 4) > MAX_IMAGE_BYTES) {
+    throw Object.assign(new Error("Image is larger than 10 MB."), { status: 400 });
+  }
   const buffer = Buffer.from(base64, "base64");
-  if (buffer.length === 0) throw new Error("Empty image payload.");
-  if (buffer.length > 10 * 1024 * 1024) throw new Error("Image is larger than 10 MB.");
+  if (buffer.length === 0) throw Object.assign(new Error("Empty image payload."), { status: 400 });
+  if (buffer.length > MAX_IMAGE_BYTES) throw Object.assign(new Error("Image is larger than 10 MB."), { status: 400 });
   return buffer;
 }
