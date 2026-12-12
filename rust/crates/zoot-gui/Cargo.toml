@@ -1,0 +1,21 @@
+[package]
+name = "zoot-gui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Native egui/eframe desktop companion for ZOOT (Zeroth Order Oil Tank)."
+
+[dependencies]
+zoot-core = { path = "../zoot-core" }
+serde.workspace = true
+serde_json.workspace = true
+eframe = "0.31"
+rfd = "0.15"
+directories = "6"
+ureq = "3"
+webbrowser = "1"
+image = { version = "0.25", default-features = false, features = ["webp", "png"] }
+
+[target.'cfg(windows)'.build-dependencies]
+winresource = "0.1"
