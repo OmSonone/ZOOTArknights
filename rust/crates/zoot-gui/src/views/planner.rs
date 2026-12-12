@@ -18,8 +18,8 @@ use zoot_core::operator::{
     module_level_requirement,
 };
 use zoot_core::planner::{
-    all_craftable_ids, auto_detect_craftable, battle_record_plan, build_material_plan,
-    can_craft_one, craft_one, goal_view, penguin_stats_export,
+    MaterialPlan, all_craftable_ids, auto_detect_craftable, battle_record_plan,
+    build_material_plan, can_craft_one, craft_one, goal_view, penguin_stats_export,
 };
 use zoot_core::types::{AppState, GameData, PlannerGoal};
 
@@ -236,27 +236,109 @@ pub fn show_planner(
 
     ui.add_space(14.0);
 
-    let col_gap = 18.0;
-    let left_w = ((avail_w - col_gap) * 0.46).clamp(320.0, 580.0);
-    let right_w = (avail_w - left_w - col_gap).max(320.0);
-    let left_inner_w = (left_w - 50.0).max(240.0);
-    let right_inner_w = (right_w - 50.0).max(240.0);
     let avail_h = ui.available_height().max(280.0);
 
-    ui.horizontal_top(|ui| {
-        // Left: Goals + Goal Editor
-        ui.allocate_ui_with_layout(
-            Vec2::new(left_w, avail_h),
-            egui::Layout::top_down(egui::Align::Min),
-            |ui| {
-                ui.set_max_width(left_w);
-                neu_card(p).show(ui, |ui| {
-                    ui.set_width(left_inner_w);
-                    ui.set_max_width(left_inner_w);
-                    ui.horizontal(|ui| {
-                        ui.label(semibold_text("Goals", 16.0, p.text));
-                        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                            if primary_button(ui, p, "+ New Goal").clicked() {
+    if avail_w < 860.0 {
+        let panel_w = (avail_w - 14.0).max(260.0);
+        egui::ScrollArea::vertical()
+            .id_salt("planner_narrow_scroll")
+            .auto_shrink([false, false])
+            .max_width(avail_w)
+            .max_height(avail_h)
+            .show(ui, |ui| {
+                ui.set_width(avail_w);
+                let ga =
+                    draw_goals_panel(ui, state, app_state, data, images, p, mode, panel_w, 420.0);
+                if !matches!(ga, PlannerAction::None) {
+                    action = ga;
+                }
+                ui.add_space(16.0);
+                let ma = draw_materials_panel(
+                    ui, state, app_state, data, &plan, images, p, panel_w, 440.0,
+                );
+                if !matches!(ma, PlannerAction::None) {
+                    action = ma;
+                }
+            });
+    } else {
+        let col_gap = 18.0;
+        let left_w = ((avail_w - col_gap) * 0.46).clamp(320.0, 580.0);
+        let right_w = (avail_w - left_w - col_gap).max(320.0);
+
+        ui.horizontal_top(|ui| {
+            ui.allocate_ui_with_layout(
+                Vec2::new(left_w, avail_h),
+                egui::Layout::top_down(egui::Align::Min),
+                |ui| {
+                    ui.set_max_width(left_w);
+                    let ga = draw_goals_panel(
+                        ui,
+                        state,
+                        app_state,
+                        data,
+                        images,
+                        p,
+                        mode,
+                        left_w,
+                        (avail_h - 76.0).max(180.0),
+                    );
+                    if !matches!(ga, PlannerAction::None) {
+                        action = ga;
+                    }
+                },
+            );
+
+            ui.add_space(col_gap);
+
+            ui.allocate_ui_with_layout(
+                Vec2::new(right_w, avail_h),
+                egui::Layout::top_down(egui::Align::Min),
+                |ui| {
+                    ui.set_max_width(right_w);
+                    let ma = draw_materials_panel(
+                        ui,
+                        state,
+                        app_state,
+                        data,
+                        &plan,
+                        images,
+                        p,
+                        right_w,
+                        (avail_h - 240.0).max(200.0),
+                    );
+                    if !matches!(ma, PlannerAction::None) {
+                        action = ma;
+                    }
+                },
+            );
+        });
+    }
+
+    action
+}
+
+#[allow(clippy::too_many_arguments)]
+fn draw_goals_panel(
+    ui: &mut egui::Ui,
+    state: &mut PlannerViewState,
+    app_state: &mut AppState,
+    data: &GameData,
+    images: &mut ImageCache,
+    p: Palette,
+    mode: ThemeMode,
+    panel_w: f32,
+    scroll_max_h: f32,
+) -> PlannerAction {
+    let mut action = PlannerAction::None;
+    let left_inner_w = (panel_w - 50.0).max(210.0);
+
+    neu_card(p).show(ui, |ui| {
+        ui.set_width(left_inner_w);
+        ui.set_max_width(left_inner_w);
+        ui.horizontal(|ui| {
+            ui.label(semibold_text("Goals", 16.0, p.text));
+            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                if primary_button(ui, p, "+ New Goal").clicked() {
                                 let default_op = data
                                     .operators
                                     .iter()
@@ -286,7 +368,7 @@ pub fn show_planner(
                         .id_salt("planner_goals_scroll")
                         .auto_shrink([false, false])
                         .max_width(left_inner_w)
-                        .max_height(avail_h - 76.0)
+                        .max_height(scroll_max_h)
                         .show(ui, |ui| {
                             ui.set_width(left_inner_w);
                             ui.set_max_width(left_inner_w);
@@ -965,31 +1047,43 @@ pub fn show_planner(
                                             p,
                                         );
 
-                                        ui.vertical(|ui| {
-                                            ui.horizontal(|ui| {
-                                                ui.label(semibold_text(
-                                                    &view.op_data.name,
-                                                    14.0,
-                                                    rarity_color(view.op_data.rarity, mode),
-                                                ));
-                                                if view.complete {
-                                                    badge_pill(
-                                                        ui,
-                                                        "DONE",
-                                                        p.success_soft,
-                                                        p.success,
-                                                    );
-                                                }
-                                            });
-                                            ui.label(
-                                                RichText::new(format!(
-                                                    "{} → {}",
-                                                    view.from_label, view.to_label
-                                                ))
-                                                .color(p.text_soft)
-                                                .small(),
-                                            );
-                                        });
+                                        let header_text_w = (goal_inner_w - 224.0).max(80.0);
+                                        ui.allocate_ui_with_layout(
+                                            Vec2::new(header_text_w, 42.0),
+                                            egui::Layout::top_down(egui::Align::Min),
+                                            |ui| {
+                                                ui.horizontal(|ui| {
+                                                    ui.add(
+                                                        egui::Label::new(semibold_text(
+                                                            &view.op_data.name,
+                                                            14.0,
+                                                            rarity_color(view.op_data.rarity, mode),
+                                                        ))
+                                                        .truncate(),
+                                                    )
+                                                    .on_hover_text(&view.op_data.name);
+                                                    if view.complete {
+                                                        badge_pill(
+                                                            ui,
+                                                            "DONE",
+                                                            p.success_soft,
+                                                            p.success,
+                                                        );
+                                                    }
+                                                });
+                                                ui.add(
+                                                    egui::Label::new(
+                                                        RichText::new(format!(
+                                                            "{} → {}",
+                                                            view.from_label, view.to_label
+                                                        ))
+                                                        .color(p.text_soft)
+                                                        .small(),
+                                                    )
+                                                    .truncate(),
+                                                );
+                                            },
+                                        );
 
                                         ui.with_layout(
                                             egui::Layout::right_to_left(egui::Align::Center),
@@ -1222,281 +1316,287 @@ pub fn show_planner(
                             }
                         });
                 });
-            },
-        );
 
-        ui.add_space(col_gap);
+    action
+}
 
-        // Right: Materials / Crafting / Depot Panel
-        ui.allocate_ui_with_layout(
-            Vec2::new(right_w, avail_h),
-            egui::Layout::top_down(egui::Align::Min),
-            |ui| {
-                ui.set_max_width(right_w);
-                neu_card(p).show(ui, |ui| {
-                    ui.set_width(right_inner_w);
-                    ui.set_max_width(right_inner_w);
-                    ui.horizontal_wrapped(|ui| {
-                        if neu_chip(
-                            ui,
-                            p,
-                            state.material_tab == MaterialTab::Farm,
-                            format!("Farm ({})", plan.farm_rows.len()),
-                        )
-                        .clicked()
-                        {
-                            state.material_tab = MaterialTab::Farm;
-                            action = PlannerAction::PrefsChanged;
-                        }
-                        if neu_chip(
-                            ui,
-                            p,
-                            state.material_tab == MaterialTab::All,
-                            format!("All ({})", plan.rows.len()),
-                        )
-                        .clicked()
-                        {
-                            state.material_tab = MaterialTab::All;
-                            action = PlannerAction::PrefsChanged;
-                        }
-                        if neu_chip(
-                            ui,
-                            p,
-                            state.material_tab == MaterialTab::Depot,
-                            "Depot Stock",
-                        )
-                        .clicked()
-                        {
-                            state.material_tab = MaterialTab::Depot;
-                            action = PlannerAction::PrefsChanged;
-                        }
-                    });
+#[allow(clippy::too_many_arguments)]
+fn draw_materials_panel(
+    ui: &mut egui::Ui,
+    state: &mut PlannerViewState,
+    app_state: &mut AppState,
+    data: &GameData,
+    plan: &MaterialPlan,
+    images: &mut ImageCache,
+    p: Palette,
+    panel_w: f32,
+    scroll_max_h: f32,
+) -> PlannerAction {
+    let mut action = PlannerAction::None;
+    let right_inner_w = (panel_w - 50.0).max(210.0);
 
-                    ui.add_space(8.0);
+    neu_card(p).show(ui, |ui| {
+        ui.set_width(right_inner_w);
+        ui.set_max_width(right_inner_w);
+        ui.horizontal_wrapped(|ui| {
+            if neu_chip(
+                ui,
+                p,
+                state.material_tab == MaterialTab::Farm,
+                format!("Farm ({})", plan.farm_rows.len()),
+            )
+            .clicked()
+            {
+                state.material_tab = MaterialTab::Farm;
+                action = PlannerAction::PrefsChanged;
+            }
+            if neu_chip(
+                ui,
+                p,
+                state.material_tab == MaterialTab::All,
+                format!("All ({})", plan.rows.len()),
+            )
+            .clicked()
+            {
+                state.material_tab = MaterialTab::All;
+                action = PlannerAction::PrefsChanged;
+            }
+            if neu_chip(
+                ui,
+                p,
+                state.material_tab == MaterialTab::Depot,
+                "Depot Stock",
+            )
+            .clicked()
+            {
+                state.material_tab = MaterialTab::Depot;
+                action = PlannerAction::PrefsChanged;
+            }
+        });
 
-                    if state.material_tab == MaterialTab::Depot {
-                        if show_depot(ui, &mut state.depot_state, app_state, data, images, p) {
-                            action = PlannerAction::Mutated(None);
-                        }
-                        return;
+        ui.add_space(8.0);
+
+        if state.material_tab == MaterialTab::Depot {
+            if show_depot(ui, &mut state.depot_state, app_state, data, images, p) {
+                action = PlannerAction::Mutated(None);
+            }
+            return;
+        }
+
+        ui.horizontal_wrapped(|ui| {
+            if neu_switch(ui, p, &mut app_state.planner_settings.include_crafting).changed() {
+                action = PlannerAction::Mutated(None);
+            }
+            ui.label("Crafting");
+            ui.add_space(4.0);
+            if neu_switch(ui, p, &mut app_state.planner_settings.ignore_lmd).changed() {
+                action = PlannerAction::Mutated(None);
+            }
+            ui.label("Ignore LMD");
+            ui.add_space(4.0);
+            if neu_switch(ui, p, &mut app_state.planner_settings.show_battle_records).changed() {
+                action = PlannerAction::Mutated(None);
+            }
+            ui.label("Battle Records");
+        });
+
+        ui.add_space(8.0);
+        ui.horizontal_wrapped(|ui| {
+            if neu_chip(ui, p, state.only_missing, "Only missing").clicked() {
+                state.only_missing = !state.only_missing;
+                action = PlannerAction::PrefsChanged;
+            }
+
+            let all_craft = all_craftable_ids(data);
+            let craft_count = app_state.planner_settings.crafting_items.len();
+            let tri_label = if !app_state.planner_settings.include_crafting || craft_count == 0 {
+                "Crafting: off"
+            } else if craft_count >= all_craft.len() {
+                "Crafting: all"
+            } else {
+                "Crafting: auto"
+            };
+            if compact_button(ui, p, tri_label).clicked() {
+                if !app_state.planner_settings.include_crafting || craft_count == 0 {
+                    app_state.planner_settings.include_crafting = true;
+                    app_state.planner_settings.crafting_items = auto_detect_craftable(plan);
+                } else if craft_count < all_craft.len() {
+                    app_state.planner_settings.include_crafting = true;
+                    app_state.planner_settings.crafting_items = all_craft;
+                } else {
+                    app_state.planner_settings.crafting_items.clear();
+                }
+                action = PlannerAction::Mutated(None);
+            }
+            if craft_count > 0 && compact_button(ui, p, "Reset craft").clicked() {
+                app_state.planner_settings.crafting_items.clear();
+                action = PlannerAction::Mutated(None);
+            }
+
+            if compact_button(ui, p, "Copy list").clicked() {
+                let mut lines = vec!["ZOOT — planner materials".to_string(), String::new()];
+                if plan.total_lmd > 0 {
+                    lines.push(format!("LMD: {}", format_number(plan.total_lmd)));
+                }
+                if plan.total_exp > 0 {
+                    lines.push(format!("EXP: {}", format_number(plan.total_exp)));
+                }
+                let farm: Vec<_> = plan
+                    .farm_rows
+                    .iter()
+                    .filter(|r| r.id != LMD_ID && r.id != EXP_ID)
+                    .collect();
+                if !farm.is_empty() {
+                    lines.push(String::new());
+                    lines.push("Farm:".to_string());
+                    for r in farm {
+                        let n = r.item.as_ref().map(|i| i.name.as_str()).unwrap_or(&r.id);
+                        lines.push(format!("- {n} ×{}", r.missing));
                     }
+                }
+                ui.ctx().copy_text(lines.join("\n"));
+                action = PlannerAction::Toast("Shopping list copied to clipboard".to_string());
+            }
+            if compact_button(ui, p, "Copy Penguin").clicked() {
+                let export = penguin_stats_export(plan, &app_state.depot, data);
+                if let Ok(json) = serde_json::to_string_pretty(&export) {
+                    ui.ctx().copy_text(json);
+                    action = PlannerAction::Toast(
+                        "Copied Penguin Statistics JSON to clipboard".to_string(),
+                    );
+                }
+            }
+            if compact_button(ui, p, "Save Penguin…").clicked() {
+                let export = penguin_stats_export(plan, &app_state.depot, data);
+                if let Ok(json) = serde_json::to_string_pretty(&export)
+                    && let Some(path) = rfd::FileDialog::new()
+                        .add_filter("JSON", &["json"])
+                        .set_file_name("zoot-penguin-stats.json")
+                        .save_file()
+                {
+                    match std::fs::write(&path, json) {
+                        Ok(()) => {
+                            action = PlannerAction::Toast(format!("Saved {}", path.display()));
+                        }
+                        Err(err) => {
+                            action = PlannerAction::Toast(format!("Save failed: {err}"));
+                        }
+                    }
+                }
+            }
+        });
 
+        // LMD & EXP + Battle Records summary
+        if plan.total_lmd > 0 || plan.total_exp > 0 {
+            ui.add_space(4.0);
+            neu_well(p).show(ui, |ui| {
+                let lmd_miss =
+                    (plan.total_lmd - app_state.depot.get(LMD_ID).copied().unwrap_or(0)).max(0);
+                ui.horizontal_wrapped(|ui| {
+                    let lmd_icon = data.item_map.get(LMD_ID).map(|i| i.icon_id.as_str());
+                    paint_item_icon(ui, 20.0, lmd_icon, 4, images, p);
+                    ui.label(
+                        RichText::new(format!("LMD: {}", format_number(plan.total_lmd))).small(),
+                    );
+                    if !app_state.planner_settings.ignore_lmd && lmd_miss > 0 {
+                        ui.label(
+                            RichText::new(format!("(missing {})", format_number(lmd_miss)))
+                                .color(p.danger)
+                                .small(),
+                        );
+                    }
+                    ui.separator();
+                    let exp_icon = data.item_map.get(EXP_ID).map(|i| i.icon_id.as_str());
+                    paint_item_icon(ui, 20.0, exp_icon, 4, images, p);
+                    ui.label(
+                        RichText::new(format!("EXP: {}", format_number(plan.total_exp))).small(),
+                    );
+                });
+
+                if app_state.planner_settings.show_battle_records && plan.total_exp > 0 {
+                    let br = battle_record_plan(plan.total_exp, &app_state.depot);
                     ui.horizontal_wrapped(|ui| {
-                        if neu_switch(ui, p, &mut app_state.planner_settings.include_crafting)
-                            .changed()
-                        {
-                            action = PlannerAction::Mutated(None);
-                        }
-                        ui.label("Crafting");
-                        ui.add_space(4.0);
-                        if neu_switch(ui, p, &mut app_state.planner_settings.ignore_lmd)
-                            .changed()
-                        {
-                            action = PlannerAction::Mutated(None);
-                        }
-                        ui.label("Ignore LMD");
-                        ui.add_space(4.0);
-                        if neu_switch(
-                            ui,
-                            p,
-                            &mut app_state.planner_settings.show_battle_records,
-                        )
-                        .changed()
-                        {
-                            action = PlannerAction::Mutated(None);
-                        }
-                        ui.label("Battle Records");
-                    });
-
-                    ui.add_space(8.0);
-                    ui.horizontal_wrapped(|ui| {
-                        if neu_chip(ui, p, state.only_missing, "Only missing").clicked() {
-                            state.only_missing = !state.only_missing;
-                            action = PlannerAction::PrefsChanged;
-                        }
-
-                        let all_craft = all_craftable_ids(data);
-                        let craft_count = app_state.planner_settings.crafting_items.len();
-                        let tri_label = if !app_state.planner_settings.include_crafting
-                            || craft_count == 0
-                        {
-                            "Crafting: off"
-                        } else if craft_count >= all_craft.len() {
-                            "Crafting: all"
+                        ui.label(
+                            RichText::new("Battle records needed:")
+                                .small()
+                                .color(p.text_soft),
+                        );
+                        if br.iter().all(|r| r.need == 0) {
+                            badge_pill(ui, "Covered by depot", p.success_soft, p.success);
                         } else {
-                            "Crafting: auto"
-                        };
-                        if compact_button(ui, p, tri_label).clicked() {
-                            if !app_state.planner_settings.include_crafting || craft_count == 0 {
-                                app_state.planner_settings.include_crafting = true;
-                                app_state.planner_settings.crafting_items =
-                                    auto_detect_craftable(&plan);
-                            } else if craft_count < all_craft.len() {
-                                app_state.planner_settings.include_crafting = true;
-                                app_state.planner_settings.crafting_items = all_craft;
-                            } else {
-                                app_state.planner_settings.crafting_items.clear();
-                            }
-                            action = PlannerAction::Mutated(None);
-                        }
-                        if craft_count > 0 && compact_button(ui, p, "Reset craft").clicked() {
-                            app_state.planner_settings.crafting_items.clear();
-                            action = PlannerAction::Mutated(None);
-                        }
-
-                        if compact_button(ui, p, "Copy list").clicked() {
-                            let mut lines = vec!["ZOOT — planner materials".to_string(), String::new()];
-                            if plan.total_lmd > 0 {
-                                lines.push(format!("LMD: {}", format_number(plan.total_lmd)));
-                            }
-                            if plan.total_exp > 0 {
-                                lines.push(format!("EXP: {}", format_number(plan.total_exp)));
-                            }
-                            let farm: Vec<_> = plan
-                                .farm_rows
-                                .iter()
-                                .filter(|r| r.id != LMD_ID && r.id != EXP_ID)
-                                .collect();
-                            if !farm.is_empty() {
-                                lines.push(String::new());
-                                lines.push("Farm:".to_string());
-                                for r in farm {
-                                    let n = r.item.as_ref().map(|i| i.name.as_str()).unwrap_or(&r.id);
-                                    lines.push(format!("- {n} ×{}", r.missing));
-                                }
-                            }
-                            ui.ctx().copy_text(lines.join("\n"));
-                            action = PlannerAction::Toast("Shopping list copied to clipboard".to_string());
-                        }
-                        if compact_button(ui, p, "Copy Penguin").clicked() {
-                            let export = penguin_stats_export(&plan, &app_state.depot, data);
-                            if let Ok(json) = serde_json::to_string_pretty(&export) {
-                                ui.ctx().copy_text(json);
-                                action = PlannerAction::Toast(
-                                    "Copied Penguin Statistics JSON to clipboard".to_string(),
+                            for rec in br.into_iter().filter(|r| r.need > 0) {
+                                let item = data.item_map.get(rec.id);
+                                let name = item.map(|i| i.name.as_str()).unwrap_or(rec.id);
+                                let qty = format!("×{}", rec.need);
+                                item_qty_pill(
+                                    ui,
+                                    item.map(|i| i.icon_id.as_str()),
+                                    item.map(|i| i.tier).unwrap_or(3),
+                                    images,
+                                    p,
+                                    p.surface_raised,
+                                    name,
+                                    &qty,
+                                    p.danger,
                                 );
                             }
                         }
-                        if compact_button(ui, p, "Save Penguin…").clicked() {
-                            let export = penguin_stats_export(&plan, &app_state.depot, data);
-                            if let Ok(json) = serde_json::to_string_pretty(&export)
-                                && let Some(path) = rfd::FileDialog::new()
-                                    .add_filter("JSON", &["json"])
-                                    .set_file_name("zoot-penguin-stats.json")
-                                    .save_file()
-                            {
-                                match std::fs::write(&path, json) {
-                                    Ok(()) => {
-                                        action = PlannerAction::Toast(format!(
-                                            "Saved {}",
-                                            path.display()
-                                        ));
-                                    }
-                                    Err(err) => {
-                                        action = PlannerAction::Toast(format!(
-                                            "Save failed: {err}"
-                                        ));
-                                    }
-                                }
-                            }
-                        }
                     });
+                }
+            });
+        }
 
-                    // LMD & EXP + Battle Records summary
-                    if plan.total_lmd > 0 || plan.total_exp > 0 {
-                        ui.add_space(4.0);
-                        neu_well(p).show(ui, |ui| {
-                            let lmd_miss = (plan.total_lmd
-                                - app_state.depot.get(LMD_ID).copied().unwrap_or(0))
-                            .max(0);
-                            ui.horizontal_wrapped(|ui| {
-                                let lmd_icon = data.item_map.get(LMD_ID).map(|i| i.icon_id.as_str());
-                                paint_item_icon(ui, 20.0, lmd_icon, 4, images, p);
-                                ui.label(RichText::new(format!("LMD: {}", format_number(plan.total_lmd))).small());
-                                if !app_state.planner_settings.ignore_lmd && lmd_miss > 0 {
-                                    ui.label(
-                                        RichText::new(format!("(missing {})", format_number(lmd_miss)))
-                                            .color(p.danger)
-                                            .small(),
-                                    );
-                                }
-                                ui.separator();
-                                let exp_icon = data.item_map.get(EXP_ID).map(|i| i.icon_id.as_str());
-                                paint_item_icon(ui, 20.0, exp_icon, 4, images, p);
-                                ui.label(RichText::new(format!("EXP: {}", format_number(plan.total_exp))).small());
-                            });
+        ui.add_space(8.0);
+        let base_rows = match state.material_tab {
+            MaterialTab::Farm => &plan.farm_rows,
+            MaterialTab::All => &plan.rows,
+            MaterialTab::Depot => &plan.rows,
+        };
+        let visible_rows: Vec<_> = base_rows
+            .iter()
+            .filter(|r| r.id != LMD_ID && r.id != EXP_ID)
+            .filter(|r| !state.only_missing || r.missing > 0)
+            .collect();
 
-                            if app_state.planner_settings.show_battle_records && plan.total_exp > 0 {
-                                let br = battle_record_plan(plan.total_exp, &app_state.depot);
-                                ui.horizontal_wrapped(|ui| {
-                                    ui.label(RichText::new("Battle records needed:").small().color(p.text_soft));
-                                    if br.iter().all(|r| r.need == 0) {
-                                        badge_pill(ui, "Covered by depot", p.success_soft, p.success);
-                                    } else {
-                                        for rec in br.into_iter().filter(|r| r.need > 0) {
-                                            let item = data.item_map.get(rec.id);
-                                            let name = item
-                                                .map(|i| i.name.as_str())
-                                                .unwrap_or(rec.id);
-                                            let qty = format!("×{}", rec.need);
-                                            item_qty_pill(
-                                                ui,
-                                                item.map(|i| i.icon_id.as_str()),
-                                                item.map(|i| i.tier).unwrap_or(3),
-                                                images,
-                                                p,
-                                                p.surface_raised,
-                                                name,
-                                                &qty,
-                                                p.danger,
-                                            );
-                                        }
-                                    }
-                                });
-                            }
-                        });
+        let mat_inner_w = (right_inner_w - 30.0).max(180.0);
+        let mat_row_w = (mat_inner_w - 14.0).max(160.0);
+        neu_well(p).show(ui, |ui| {
+            ui.set_width(mat_inner_w);
+            ui.set_max_width(mat_inner_w);
+            egui::ScrollArea::vertical()
+                .id_salt("planner_materials_scroll")
+                .auto_shrink([false, false])
+                .max_width(mat_inner_w)
+                .max_height(scroll_max_h)
+                .show(ui, |ui| {
+                    ui.set_width(mat_inner_w);
+                    ui.set_max_width(mat_inner_w);
+                    if visible_rows.is_empty() {
+                        ui.label(RichText::new("Nothing to farm here!").color(p.text_soft));
+                        return;
                     }
+                    for row in visible_rows {
+                        let name = row
+                            .item
+                            .as_ref()
+                            .map(|i| i.name.as_str())
+                            .unwrap_or(&row.id);
+                        let tier = row.item.as_ref().map(|i| i.tier).unwrap_or(1);
+                        let icon_id = row.item.as_ref().map(|i| i.icon_id.as_str());
+                        let miss_color = if row.missing > 0 { p.danger } else { p.success };
 
-                    ui.add_space(8.0);
-                    let base_rows = match state.material_tab {
-                        MaterialTab::Farm => &plan.farm_rows,
-                        MaterialTab::All => &plan.rows,
-                        MaterialTab::Depot => &plan.rows,
-                    };
-                    let visible_rows: Vec<_> = base_rows
-                        .iter()
-                        .filter(|r| r.id != LMD_ID && r.id != EXP_ID)
-                        .filter(|r| !state.only_missing || r.missing > 0)
-                        .collect();
+                        if mat_row_w >= 540.0 {
+                            let right_reserve = 195.0
+                                + if row.crafts.is_some() { 76.0 } else { 0.0 }
+                                + if row.can_craft { 146.0 } else { 0.0 };
+                            let left_w = (mat_row_w - right_reserve).max(120.0);
 
-                    let mat_inner_w = (right_inner_w - 30.0).max(200.0);
-                    neu_well(p).show(ui, |ui| {
-                        ui.set_width(mat_inner_w);
-                        ui.set_max_width(mat_inner_w);
-                        egui::ScrollArea::vertical()
-                            .id_salt("planner_materials_scroll")
-                            .auto_shrink([false, false])
-                            .max_width(mat_inner_w)
-                            .max_height(avail_h - 230.0)
-                            .show(ui, |ui| {
-                                ui.set_width(mat_inner_w);
-                                ui.set_max_width(mat_inner_w);
-                                if visible_rows.is_empty() {
-                                    ui.label(
-                                        RichText::new("Nothing to farm here!").color(p.text_soft),
-                                    );
-                                    return;
-                                }
-                                for row in visible_rows {
-                                    let name = row
-                                        .item
-                                        .as_ref()
-                                        .map(|i| i.name.as_str())
-                                        .unwrap_or(&row.id);
-                                    let tier = row.item.as_ref().map(|i| i.tier).unwrap_or(1);
-                                    let icon_id = row.item.as_ref().map(|i| i.icon_id.as_str());
-
-                                    ui.horizontal(|ui| {
+                            ui.horizontal(|ui| {
+                                ui.set_width(mat_row_w);
+                                ui.allocate_ui_with_layout(
+                                    Vec2::new(left_w, 28.0),
+                                    egui::Layout::left_to_right(egui::Align::Center),
+                                    |ui| {
                                         paint_item_icon(ui, 26.0, icon_id, tier, images, p);
                                         ui.label(
                                             RichText::new(format!("T{tier}"))
@@ -1504,8 +1604,38 @@ pub fn show_planner(
                                                 .small()
                                                 .strong(),
                                         );
-                                        ui.label(RichText::new(name).strong());
+                                        ui.add(
+                                            egui::Label::new(RichText::new(name).strong())
+                                                .truncate(),
+                                        )
+                                        .on_hover_text(name);
+                                    },
+                                );
 
+                                ui.with_layout(
+                                    egui::Layout::right_to_left(egui::Align::Center),
+                                    |ui| {
+                                        if row.can_craft {
+                                            draw_row_craft_controls(
+                                                ui,
+                                                &row.id,
+                                                name,
+                                                app_state,
+                                                data,
+                                                p,
+                                                &mut action,
+                                            );
+                                        }
+                                        ui.label(
+                                            RichText::new(format!(
+                                                "Need {} · Have {} · Miss {}",
+                                                format_number(row.required),
+                                                format_number(row.have),
+                                                format_number(row.missing),
+                                            ))
+                                            .color(miss_color)
+                                            .small(),
+                                        );
                                         if let Some(c) = row.crafts {
                                             badge_pill(
                                                 ui,
@@ -1514,84 +1644,148 @@ pub fn show_planner(
                                                 p.accent_text,
                                             );
                                         }
+                                    },
+                                );
+                            });
+                        } else {
+                            ui.vertical(|ui| {
+                                ui.set_width(mat_row_w);
+                                ui.spacing_mut().item_spacing.y = 4.0;
+                                let badge_reserve = 96.0;
+                                let left_w = (mat_row_w - badge_reserve).max(110.0);
 
+                                ui.horizontal(|ui| {
+                                    ui.set_width(mat_row_w);
+                                    ui.allocate_ui_with_layout(
+                                        Vec2::new(left_w, 28.0),
+                                        egui::Layout::left_to_right(egui::Align::Center),
+                                        |ui| {
+                                            paint_item_icon(ui, 26.0, icon_id, tier, images, p);
+                                            ui.label(
+                                                RichText::new(format!("T{tier}"))
+                                                    .color(tier_color(tier))
+                                                    .small()
+                                                    .strong(),
+                                            );
+                                            ui.add(
+                                                egui::Label::new(RichText::new(name).strong())
+                                                    .truncate(),
+                                            )
+                                            .on_hover_text(name);
+                                        },
+                                    );
+                                    ui.with_layout(
+                                        egui::Layout::right_to_left(egui::Align::Center),
+                                        |ui| {
+                                            if row.missing > 0 {
+                                                badge_pill(
+                                                    ui,
+                                                    format!("Miss {}", format_number(row.missing)),
+                                                    p.danger_soft,
+                                                    p.danger,
+                                                );
+                                            } else {
+                                                badge_pill(ui, "Ready", p.success_soft, p.success);
+                                            }
+                                        },
+                                    );
+                                });
+
+                                ui.horizontal(|ui| {
+                                    ui.set_width(mat_row_w);
+                                    ui.add_space(32.0);
+                                    ui.label(
+                                        RichText::new(format!(
+                                            "Need {} · Have {}",
+                                            format_number(row.required),
+                                            format_number(row.have),
+                                        ))
+                                        .color(p.text_soft)
+                                        .small(),
+                                    );
+                                    if let Some(c) = row.crafts {
+                                        badge_pill(
+                                            ui,
+                                            format!("craft ×{c}"),
+                                            p.accent_soft,
+                                            p.accent_text,
+                                        );
+                                    }
+                                    if row.can_craft {
                                         ui.with_layout(
                                             egui::Layout::right_to_left(egui::Align::Center),
                                             |ui| {
-                                                if row.can_craft {
-                                                    let can_one = can_craft_one(
-                                                        &row.id,
-                                                        &app_state.depot,
-                                                        data,
-                                                        app_state.planner_settings.ignore_lmd,
-                                                    );
-                                                    ui.add_enabled_ui(can_one, |ui| {
-                                                        if compact_button(ui, p, "+1 Craft").clicked()
-                                                            && craft_one(
-                                                                &row.id,
-                                                                &mut app_state.depot,
-                                                                data,
-                                                            )
-                                                        {
-                                                            action = PlannerAction::Mutated(Some(
-                                                                format!("Crafted 1× {name}"),
-                                                            ));
-                                                        }
-                                                    });
-
-                                                    let mut is_crafting = app_state
-                                                        .planner_settings
-                                                        .crafting_items
-                                                        .contains(&row.id);
-                                                    if ui.checkbox(&mut is_crafting, "Craft").changed()
-                                                    {
-                                                        if is_crafting {
-                                                            if !app_state
-                                                                .planner_settings
-                                                                .crafting_items
-                                                                .contains(&row.id)
-                                                            {
-                                                                app_state
-                                                                    .planner_settings
-                                                                    .crafting_items
-                                                                    .push(row.id.clone());
-                                                            }
-                                                        } else {
-                                                            app_state
-                                                                .planner_settings
-                                                                .crafting_items
-                                                                .retain(|id| id != &row.id);
-                                                        }
-                                                        action = PlannerAction::Mutated(None);
-                                                    }
-                                                }
-
-                                                let miss_color = if row.missing > 0 {
-                                                    p.danger
-                                                } else {
-                                                    p.success
-                                                };
-                                                ui.label(
-                                                    RichText::new(format!(
-                                                        "Need {} · Have {} · Miss {}",
-                                                        format_number(row.required),
-                                                        format_number(row.have),
-                                                        format_number(row.missing),
-                                                    ))
-                                                    .color(miss_color)
-                                                    .small(),
+                                                draw_row_craft_controls(
+                                                    ui,
+                                                    &row.id,
+                                                    name,
+                                                    app_state,
+                                                    data,
+                                                    p,
+                                                    &mut action,
                                                 );
                                             },
                                         );
-                                    });
-                                    neu_divider(ui, p);
-                                }
+                                    }
+                                });
                             });
-                    });
+                        }
+                        neu_divider(ui, p);
+                    }
                 });
-            },
-        );
+        });
     });
 
     action
+}
+
+fn draw_row_craft_controls(
+    ui: &mut egui::Ui,
+    row_id: &str,
+    name: &str,
+    app_state: &mut AppState,
+    data: &GameData,
+    p: Palette,
+    action: &mut PlannerAction,
+) {
+    let can_one = can_craft_one(
+        row_id,
+        &app_state.depot,
+        data,
+        app_state.planner_settings.ignore_lmd,
+    );
+    ui.add_enabled_ui(can_one, |ui| {
+        if compact_button(ui, p, "+1 Craft").clicked()
+            && craft_one(row_id, &mut app_state.depot, data)
+        {
+            *action = PlannerAction::Mutated(Some(format!("Crafted 1× {name}")));
+        }
+    });
+
+    let mut is_crafting = app_state
+        .planner_settings
+        .crafting_items
+        .iter()
+        .any(|id| id == row_id);
+    if ui.checkbox(&mut is_crafting, "Craft").changed() {
+        if is_crafting {
+            if !app_state
+                .planner_settings
+                .crafting_items
+                .iter()
+                .any(|id| id == row_id)
+            {
+                app_state
+                    .planner_settings
+                    .crafting_items
+                    .push(row_id.to_string());
+            }
+        } else {
+            app_state
+                .planner_settings
+                .crafting_items
+                .retain(|id| id != row_id);
+        }
+        *action = PlannerAction::Mutated(None);
+    }
 }

@@ -1,4 +1,4 @@
-use crate::image_cache::ImageCache;
+﻿use crate::image_cache::ImageCache;
 use crate::theme::{
     Palette, badge_pill, chevron_button, field_label, format_number, icon_close_button, neu_button,
     neu_card, neu_divider, neu_input, neu_switch_row, neu_well, secondary_button, semibold_text,
@@ -367,417 +367,46 @@ pub fn show_import(
 
             ui.add_space(18.0);
 
-            let gap = 18.0;
-            let left_w = ((full_w - gap) * 0.56).clamp(360.0, 740.0);
-            let right_w = (full_w - left_w - gap).max(280.0);
             let busy = state.busy_label.is_some();
 
-            ui.horizontal_top(|ui| {
-                // Left column: Yostar login card
-                ui.allocate_ui_with_layout(
-                    Vec2::new(left_w, 560.0),
-                    egui::Layout::top_down(egui::Align::Min),
-                    |ui| {
-                        neu_card(p).show(ui, |ui| {
-                            let inner_w = (left_w - 48.0).max(280.0);
-                            ui.set_width(inner_w);
+            if full_w < 820.0 {
+                let yostar_action = draw_yostar_card(ui, state, p, full_w, cooldown_secs, busy);
+                if !matches!(yostar_action, ImportAction::None) {
+                    action = yostar_action;
+                }
+                ui.add_space(16.0);
+                draw_import_sidebar(ui, state, p, full_w);
+            } else {
+                let gap = 18.0;
+                let left_w = ((full_w - gap) * 0.56).clamp(360.0, 740.0);
+                let right_w = (full_w - left_w - gap).max(280.0);
 
-                            draw_stepper(
-                                ui,
-                                p,
-                                state.code_sent,
-                                state.summary.is_some(),
-                                !state.code.is_empty() && state.code.len() >= 4,
-                            );
-
-                            ui.add_space(10.0);
-
-                            ui.horizontal(|ui| {
-                                ui.label(semibold_text("Account", 16.0, p.text));
-                                let seg_w = 136.0;
-                                let push = (inner_w - 75.0 - seg_w).max(8.0);
-                                ui.add_space(push);
-                                Frame::new()
-                                    .fill(p.bg_sunken)
-                                    .corner_radius(CornerRadius::same(10))
-                                    .inner_margin(Margin::same(4))
-                                    .show(ui, |ui| {
-                                        ui.horizontal(|ui| {
-                                            ui.spacing_mut().item_spacing.x = 2.0;
-                                            for srv in [
-                                                ImportServer::En,
-                                                ImportServer::Jp,
-                                                ImportServer::Kr,
-                                            ] {
-                                                let active = state.server == srv;
-                                                let btn = egui::Button::new(semibold_text(
-                                                    srv.label(),
-                                                    12.5,
-                                                    if active { p.accent_text } else { p.text_soft },
-                                                ))
-                                                .fill(if active {
-                                                    p.surface_raised
-                                                } else {
-                                                    Color32::TRANSPARENT
-                                                })
-                                                .stroke(Stroke::NONE)
-                                                .corner_radius(CornerRadius::same(8))
-                                                .min_size(Vec2::new(38.0, 26.0));
-                                                if ui.add_enabled(!busy, btn).clicked() {
-                                                    state.server = srv;
-                                                    state.code_sent = false;
-                                                    state.code.clear();
-                                                    state.cooldown_until = None;
-                                                }
-                                            }
-                                        });
-                                    });
-                            });
-
-                            ui.add_space(12.0);
-                            field_label(ui, p, "Yostar email");
-                            let email_valid = is_valid_email(&state.email);
-                            let send_w = 108.0;
-                            let email_w = (inner_w - send_w - 10.0).max(160.0);
-                            ui.horizontal(|ui| {
-                                neu_input(
-                                    ui,
-                                    p,
-                                    &mut state.email,
-                                    "doctor@example.com",
-                                    email_w,
-                                    false,
-                                    !busy,
-                                );
-
-                                let send_lbl = if state.busy_label == Some("sending") {
-                                    "Sending…".to_string()
-                                } else if cooldown_secs > 0 {
-                                    format!("Resend {cooldown_secs}s")
-                                } else {
-                                    "Send code".to_string()
-                                };
-                                ui.add_enabled_ui(
-                                    email_valid && !busy && cooldown_secs == 0,
-                                    |ui| {
-                                        if neu_button(ui, p, send_lbl, false, send_w, 40.0)
-                                            .clicked()
-                                        {
-                                            let email = state.email.trim().to_string();
-                                            let server = state.server;
-                                            let (tx, rx) = mpsc::channel();
-                                            state.rx = Some(rx);
-                                            state.busy_label = Some("sending");
-                                            std::thread::spawn(move || {
-                                                let res = send_auth_mail(&email, server)
-                                                    .map_err(|e: ImportError| e.to_string());
-                                                let _ = tx.send(WorkerMsg::CodeSent(res));
-                                            });
-                                        }
-                                    },
-                                );
-                            });
-                            ui.label(
-                                RichText::new(
-                                    "Use the email bound in game (User Center → Bind Email), not a Google/Apple login.",
-                                )
-                                .color(p.text_faint)
-                                .small(),
-                            );
-
-                            // Always editable when !busy (fixes inability to enter code!)
-                            ui.add_space(12.0);
-                            field_label(ui, p, "Email code");
-                            let code_resp = neu_input(
-                                ui,
-                                p,
-                                &mut state.code,
-                                "0 0 0 0 0 0",
-                                inner_w,
-                                true,
-                                !busy,
-                            );
-                            if code_resp.changed() {
-                                state.code.retain(|c| c.is_ascii_digit());
-                                if state.code.len() > 8 {
-                                    state.code.truncate(8);
-                                }
+                ui.horizontal_top(|ui| {
+                    // Left column: Yostar login card
+                    ui.allocate_ui_with_layout(
+                        Vec2::new(left_w, 560.0),
+                        egui::Layout::top_down(egui::Align::Min),
+                        |ui| {
+                            let yostar_action =
+                                draw_yostar_card(ui, state, p, left_w, cooldown_secs, busy);
+                            if !matches!(yostar_action, ImportAction::None) {
+                                action = yostar_action;
                             }
-                            if !state.code_sent {
-                                ui.label(
-                                    RichText::new(
-                                        "Click 'Send code' above, or type an active code you already received.",
-                                    )
-                                    .color(p.text_faint)
-                                    .small(),
-                                );
-                            }
+                        },
+                    );
 
-                            ui.add_space(6.0);
-                            let confirm_bg = match p.mode {
-                                crate::theme::ThemeMode::Dark => {
-                                    Color32::from_rgba_unmultiplied(0xf2, 0x88, 0x52, 20)
-                                }
-                                crate::theme::ThemeMode::Light => {
-                                    Color32::from_rgba_unmultiplied(0xeb, 0x6f, 0x38, 22)
-                                }
-                            };
-                            Frame::new()
-                                .fill(confirm_bg)
-                                .stroke(Stroke::new(1.0_f32, p.accent_soft))
-                                .corner_radius(CornerRadius::same(12))
-                                .inner_margin(Margin::symmetric(14, 12))
-                                .show(ui, |ui| {
-                                    ui.set_width((inner_w - 28.0).max(200.0));
-                                    ui.add_enabled_ui(!busy, |ui| {
-                                        neu_switch_row(
-                                            ui,
-                                            p,
-                                            &mut state.confirmed,
-                                            "This email is bound to my main account",
-                                            "An unbound email makes Yostar create a new level-1 account, which the import rejects.",
-                                        );
-                                    });
-                                });
+                    ui.add_space(gap);
 
-                            ui.add_space(10.0);
-                            let can_sync =
-                                !busy && email_valid && state.code.len() >= 4 && state.confirmed;
-                            ui.add_enabled_ui(can_sync, |ui| {
-                                let lbl = if state.busy_label == Some("syncing") {
-                                    "Syncing account…"
-                                } else {
-                                    "Log in and sync"
-                                };
-                                if neu_button(ui, p, lbl, true, inner_w, 42.0).clicked() {
-                                    let email = state.email.trim().to_string();
-                                    let code = state.code.clone();
-                                    let server = state.server;
-                                    let (tx, rx) = mpsc::channel();
-                                    state.rx = Some(rx);
-                                    state.busy_label = Some("syncing");
-                                    std::thread::spawn(move || {
-                                        let result = fetch_account_with_code(&email, &code, server)
-                                            .map(Box::new)
-                                            .map_err(|e| e.to_string());
-                                        let _ = tx.send(WorkerMsg::Synced { result, server });
-                                    });
-                                }
-                            });
-
-                            if let Some((is_err, msg)) = &state.status_banner {
-                                let (bg, fg) = if *is_err {
-                                    (p.warning_soft, p.danger)
-                                } else {
-                                    (p.success_soft, p.success)
-                                };
-                                Frame::new()
-                                    .fill(bg)
-                                    .corner_radius(CornerRadius::same(10))
-                                    .inner_margin(Margin::symmetric(12, 8))
-                                    .show(ui, |ui| {
-                                        ui.set_width((inner_w - 24.0).max(180.0));
-                                        ui.label(RichText::new(msg).color(fg).small());
-                                    });
-                                ui.add_space(6.0);
-                            }
-
-                            ui.add_space(6.0);
-                            neu_divider(ui, p);
-
-                            if let Some(saved) = state.saved.clone() {
-                                neu_well(p).show(ui, |ui| {
-                                    ui.set_width((inner_w - 20.0).max(200.0));
-                                    ui.horizontal(|ui| {
-                                        ui.vertical(|ui| {
-                                            ui.spacing_mut().item_spacing.y = 1.0;
-                                            ui.label(semibold_text("Saved credentials", 14.0, p.text));
-                                            ui.label(
-                                                RichText::new(format!(
-                                                    "{} · UID {}",
-                                                    saved.server.label(),
-                                                    saved.token_data.token.uid
-                                                ))
-                                                .color(p.text_faint)
-                                                .small(),
-                                            );
-                                        });
-                                        ui.with_layout(
-                                            egui::Layout::right_to_left(egui::Align::Center),
-                                            |ui| {
-                                                if secondary_button(ui, p, "Forget").clicked() && !busy {
-                                                    if let Some(path) = &state.creds_path {
-                                                        clear_credentials(path);
-                                                    }
-                                                    state.saved = None;
-                                                    action = ImportAction::Toast(
-                                                        "Saved credentials removed.".to_string(),
-                                                    );
-                                                }
-                                                ui.add_enabled_ui(!busy, |ui| {
-                                                    if neu_button(ui, p, "Sync", true, 76.0, 34.0)
-                                                        .clicked()
-                                                    {
-                                                        let (tx, rx) = mpsc::channel();
-                                                        state.rx = Some(rx);
-                                                        state.busy_label = Some("syncing");
-                                                        let tok = saved.token_data.clone();
-                                                        let srv = saved.server;
-                                                        std::thread::spawn(move || {
-                                                            let result =
-                                                                fetch_account_with_token(&tok, srv)
-                                                                    .map(Box::new)
-                                                                    .map_err(|e| e.to_string());
-                                                            let _ = tx.send(WorkerMsg::Synced {
-                                                                result,
-                                                                server: srv,
-                                                            });
-                                                        });
-                                                    }
-                                                });
-                                            },
-                                        );
-                                    });
-                                });
-                            } else {
-                                ui.label(
-                                    RichText::new(
-                                        "After a successful sync you can keep the token locally to skip the email step next time.",
-                                    )
-                                    .color(p.text_faint)
-                                    .small(),
-                                );
-                            }
-                        });
-                    },
-                );
-
-                ui.add_space(gap);
-
-                // Right column: What to import + Before you start + Summary
-                ui.allocate_ui_with_layout(
-                    Vec2::new(right_w, 560.0),
-                    egui::Layout::top_down(egui::Align::Min),
-                    |ui| {
-                        let inner_rw = (right_w - 48.0).max(220.0);
-                        neu_card(p).show(ui, |ui| {
-                            ui.set_width(inner_rw);
-                            ui.label(semibold_text("What to import", 16.0, p.text));
-                            ui.add_space(10.0);
-                            neu_switch_row(
-                                ui,
-                                p,
-                                &mut state.options.operators,
-                                "Operators",
-                                "Levels, promotions, skills, masteries, modules, skins",
-                            );
-                            ui.add_space(6.0);
-                            neu_switch_row(
-                                ui,
-                                p,
-                                &mut state.options.profile,
-                                "Profile & supports",
-                                "Name, UID, level, onboard date, support line-up",
-                            );
-                            ui.add_space(6.0);
-                            neu_switch_row(
-                                ui,
-                                p,
-                                &mut state.options.depot,
-                                "Depot",
-                                "Material stock and LMD",
-                            );
-                            ui.add_space(6.0);
-                            neu_switch_row(
-                                ui,
-                                p,
-                                &mut state.options.apply_potentials,
-                                "Apply unused tokens",
-                                "Counts spare potential tokens as potentials",
-                            );
-                            neu_divider(ui, p);
-                            neu_switch_row(
-                                ui,
-                                p,
-                                &mut state.remember,
-                                "Keep the token locally for later syncs",
-                                "",
-                            );
-                            ui.add_space(6.0);
-                            neu_switch_row(
-                                ui,
-                                p,
-                                &mut state.prune_goals,
-                                "Remove planner goals the imported roster already finished",
-                                "",
-                            );
-                        });
-
-                        ui.add_space(16.0);
-                        neu_card(p).show(ui, |ui| {
-                            ui.set_width(inner_rw);
-                            ui.label(semibold_text("Before you start", 16.0, p.text));
-                            ui.add_space(4.0);
-                            ui.label(
-                                RichText::new(
-                                    "Importing replaces the operators it finds; favourites are kept, and your planner goals stay unless they are already complete.",
-                                )
-                                .color(p.text_faint)
-                                .small(),
-                            );
-                            ui.add_space(4.0);
-                            ui.label(
-                                RichText::new(
-                                    "Only EN, JP and KR accounts are supported; CN uses Skland and is not implemented.",
-                                )
-                                .color(p.text_faint)
-                                .small(),
-                            );
-                        });
-
-                        if let Some(sum) = &state.summary {
-                            ui.add_space(16.0);
-                            neu_card(p).show(ui, |ui| {
-                                ui.set_width(inner_rw);
-                                ui.horizontal(|ui| {
-                                    badge_pill(ui, "SYNCED", p.success_soft, p.success);
-                                    ui.label(semibold_text("Import complete", 15.0, p.text));
-                                });
-                                ui.add_space(8.0);
-                                let tw = stat_tile_width(inner_rw, 2, 12.0);
-                                ui.horizontal_wrapped(|ui| {
-                                    ui.spacing_mut().item_spacing = Vec2::splat(12.0);
-                                    stat_tile(
-                                        ui,
-                                        p,
-                                        "Operators",
-                                        &sum.operators.to_string(),
-                                        None,
-                                        tw,
-                                    );
-                                    stat_tile(ui, p, "Elite 2", &sum.e2.to_string(), None, tw);
-                                    stat_tile(
-                                        ui,
-                                        p,
-                                        "Max Pot",
-                                        &sum.max_potential.to_string(),
-                                        None,
-                                        tw,
-                                    );
-                                    stat_tile(
-                                        ui,
-                                        p,
-                                        "Depot Items",
-                                        &sum.depot_items.to_string(),
-                                        None,
-                                        tw,
-                                    );
-                                });
-                            });
-                        }
-                    },
-                );
-            });
+                    // Right column: What to import + Before you start + Summary
+                    ui.allocate_ui_with_layout(
+                        Vec2::new(right_w, 560.0),
+                        egui::Layout::top_down(egui::Align::Min),
+                        |ui| {
+                            draw_import_sidebar(ui, state, p, right_w);
+                        },
+                    );
+                });
+            }
 
             // Depot from screenshots (OCR) card
             ui.add_space(16.0);
@@ -952,4 +581,354 @@ pub fn show_import(
         });
 
     action
+}
+
+fn draw_yostar_card(
+    ui: &mut egui::Ui,
+    state: &mut ImportViewState,
+    p: Palette,
+    card_w: f32,
+    cooldown_secs: u64,
+    busy: bool,
+) -> ImportAction {
+    let mut action = ImportAction::None;
+    neu_card(p).show(ui, |ui| {
+        let inner_w = (card_w - 48.0).max(240.0);
+        ui.set_width(inner_w);
+
+        draw_stepper(
+            ui,
+            p,
+            state.code_sent,
+            state.summary.is_some(),
+            !state.code.is_empty() && state.code.len() >= 4,
+        );
+
+        ui.add_space(10.0);
+
+        ui.horizontal(|ui| {
+            ui.label(semibold_text("Account", 16.0, p.text));
+            let seg_w = 136.0;
+            let push = (inner_w - 75.0 - seg_w).max(8.0);
+            ui.add_space(push);
+            Frame::new()
+                .fill(p.bg_sunken)
+                .corner_radius(CornerRadius::same(10))
+                .inner_margin(Margin::same(4))
+                .show(ui, |ui| {
+                    ui.horizontal(|ui| {
+                        ui.spacing_mut().item_spacing.x = 2.0;
+                        for srv in [ImportServer::En, ImportServer::Jp, ImportServer::Kr] {
+                            let active = state.server == srv;
+                            let btn = egui::Button::new(semibold_text(
+                                srv.label(),
+                                12.5,
+                                if active { p.accent_text } else { p.text_soft },
+                            ))
+                            .fill(if active {
+                                p.surface_raised
+                            } else {
+                                Color32::TRANSPARENT
+                            })
+                            .stroke(Stroke::NONE)
+                            .corner_radius(CornerRadius::same(8))
+                            .min_size(Vec2::new(38.0, 26.0));
+                            if ui.add_enabled(!busy, btn).clicked() {
+                                state.server = srv;
+                                state.code_sent = false;
+                                state.code.clear();
+                                state.cooldown_until = None;
+                            }
+                        }
+                    });
+                });
+        });
+
+        ui.add_space(12.0);
+        field_label(ui, p, "Yostar email");
+        let email_valid = is_valid_email(&state.email);
+        let send_w = 108.0;
+        let email_w = (inner_w - send_w - 10.0).max(160.0);
+        ui.horizontal(|ui| {
+            neu_input(
+                ui,
+                p,
+                &mut state.email,
+                "doctor@example.com",
+                email_w,
+                false,
+                !busy,
+            );
+
+            let send_lbl = if state.busy_label == Some("sending") {
+                "Sending…".to_string()
+            } else if cooldown_secs > 0 {
+                format!("Resend {cooldown_secs}s")
+            } else {
+                "Send code".to_string()
+            };
+            ui.add_enabled_ui(email_valid && !busy && cooldown_secs == 0, |ui| {
+                if neu_button(ui, p, send_lbl, false, send_w, 40.0).clicked() {
+                    let email = state.email.trim().to_string();
+                    let server = state.server;
+                    let (tx, rx) = mpsc::channel();
+                    state.rx = Some(rx);
+                    state.busy_label = Some("sending");
+                    std::thread::spawn(move || {
+                        let res = send_auth_mail(&email, server)
+                            .map_err(|e: ImportError| e.to_string());
+                        let _ = tx.send(WorkerMsg::CodeSent(res));
+                    });
+                }
+            });
+        });
+        ui.label(
+            RichText::new(
+                "Use the email bound in game (User Center → Bind Email), not a Google/Apple login.",
+            )
+            .color(p.text_faint)
+            .small(),
+        );
+
+        ui.add_space(12.0);
+        field_label(ui, p, "Email code");
+        let code_resp = neu_input(ui, p, &mut state.code, "0 0 0 0 0 0", inner_w, true, !busy);
+        if code_resp.changed() {
+            state.code.retain(|c| c.is_ascii_digit());
+            if state.code.len() > 8 {
+                state.code.truncate(8);
+            }
+        }
+        if !state.code_sent {
+            ui.label(
+                RichText::new(
+                    "Click 'Send code' above, or type an active code you already received.",
+                )
+                .color(p.text_faint)
+                .small(),
+            );
+        }
+
+        ui.add_space(6.0);
+        let confirm_bg = match p.mode {
+            crate::theme::ThemeMode::Dark => Color32::from_rgba_unmultiplied(0xf2, 0x88, 0x52, 20),
+            crate::theme::ThemeMode::Light => Color32::from_rgba_unmultiplied(0xeb, 0x6f, 0x38, 22),
+        };
+        Frame::new()
+            .fill(confirm_bg)
+            .stroke(Stroke::new(1.0_f32, p.accent_soft))
+            .corner_radius(CornerRadius::same(12))
+            .inner_margin(Margin::symmetric(14, 12))
+            .show(ui, |ui| {
+                ui.set_width((inner_w - 28.0).max(200.0));
+                ui.add_enabled_ui(!busy, |ui| {
+                    neu_switch_row(
+                        ui,
+                        p,
+                        &mut state.confirmed,
+                        "This email is bound to my main account",
+                        "An unbound email makes Yostar create a new level-1 account, which the import rejects.",
+                    );
+                });
+            });
+
+        ui.add_space(10.0);
+        let can_sync = !busy && email_valid && state.code.len() >= 4 && state.confirmed;
+        ui.add_enabled_ui(can_sync, |ui| {
+            let lbl = if state.busy_label == Some("syncing") {
+                "Syncing account…"
+            } else {
+                "Log in and sync"
+            };
+            if neu_button(ui, p, lbl, true, inner_w, 42.0).clicked() {
+                let email = state.email.trim().to_string();
+                let code = state.code.clone();
+                let server = state.server;
+                let (tx, rx) = mpsc::channel();
+                state.rx = Some(rx);
+                state.busy_label = Some("syncing");
+                std::thread::spawn(move || {
+                    let result = fetch_account_with_code(&email, &code, server)
+                        .map(Box::new)
+                        .map_err(|e| e.to_string());
+                    let _ = tx.send(WorkerMsg::Synced { result, server });
+                });
+            }
+        });
+
+        if let Some((is_err, msg)) = &state.status_banner {
+            let (bg, fg) = if *is_err {
+                (p.warning_soft, p.danger)
+            } else {
+                (p.success_soft, p.success)
+            };
+            Frame::new()
+                .fill(bg)
+                .corner_radius(CornerRadius::same(10))
+                .inner_margin(Margin::symmetric(12, 8))
+                .show(ui, |ui| {
+                    ui.set_width((inner_w - 24.0).max(180.0));
+                    ui.label(RichText::new(msg).color(fg).small());
+                });
+            ui.add_space(6.0);
+        }
+
+        ui.add_space(6.0);
+        neu_divider(ui, p);
+
+        if let Some(saved) = state.saved.clone() {
+            neu_well(p).show(ui, |ui| {
+                ui.set_width((inner_w - 20.0).max(200.0));
+                ui.horizontal(|ui| {
+                    ui.vertical(|ui| {
+                        ui.spacing_mut().item_spacing.y = 1.0;
+                        ui.label(semibold_text("Saved credentials", 14.0, p.text));
+                        ui.label(
+                            RichText::new(format!(
+                                "{} · UID {}",
+                                saved.server.label(),
+                                saved.token_data.token.uid
+                            ))
+                            .color(p.text_faint)
+                            .small(),
+                        );
+                    });
+                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                        if secondary_button(ui, p, "Forget").clicked() && !busy {
+                            if let Some(path) = &state.creds_path {
+                                clear_credentials(path);
+                            }
+                            state.saved = None;
+                            action = ImportAction::Toast("Saved credentials removed.".to_string());
+                        }
+                        ui.add_enabled_ui(!busy, |ui| {
+                            if neu_button(ui, p, "Sync", true, 76.0, 34.0).clicked() {
+                                let (tx, rx) = mpsc::channel();
+                                state.rx = Some(rx);
+                                state.busy_label = Some("syncing");
+                                let tok = saved.token_data.clone();
+                                let srv = saved.server;
+                                std::thread::spawn(move || {
+                                    let result = fetch_account_with_token(&tok, srv)
+                                        .map(Box::new)
+                                        .map_err(|e| e.to_string());
+                                    let _ = tx.send(WorkerMsg::Synced {
+                                        result,
+                                        server: srv,
+                                    });
+                                });
+                            }
+                        });
+                    });
+                });
+            });
+        } else {
+            ui.label(
+                RichText::new(
+                    "After a successful sync you can keep the token locally to skip the email step next time.",
+                )
+                .color(p.text_faint)
+                .small(),
+            );
+        }
+    });
+    action
+}
+
+fn draw_import_sidebar(ui: &mut egui::Ui, state: &mut ImportViewState, p: Palette, panel_w: f32) {
+    let inner_rw = (panel_w - 48.0).max(220.0);
+    neu_card(p).show(ui, |ui| {
+        ui.set_width(inner_rw);
+        ui.label(semibold_text("What to import", 16.0, p.text));
+        ui.add_space(10.0);
+        neu_switch_row(
+            ui,
+            p,
+            &mut state.options.operators,
+            "Operators",
+            "Levels, promotions, skills, masteries, modules, skins",
+        );
+        ui.add_space(6.0);
+        neu_switch_row(
+            ui,
+            p,
+            &mut state.options.profile,
+            "Profile & supports",
+            "Name, UID, level, onboard date, support line-up",
+        );
+        ui.add_space(6.0);
+        neu_switch_row(
+            ui,
+            p,
+            &mut state.options.depot,
+            "Depot",
+            "Material stock and LMD",
+        );
+        ui.add_space(6.0);
+        neu_switch_row(
+            ui,
+            p,
+            &mut state.options.apply_potentials,
+            "Apply unused tokens",
+            "Counts spare potential tokens as potentials",
+        );
+        neu_divider(ui, p);
+        neu_switch_row(
+            ui,
+            p,
+            &mut state.remember,
+            "Keep the token locally for later syncs",
+            "",
+        );
+        ui.add_space(6.0);
+        neu_switch_row(
+            ui,
+            p,
+            &mut state.prune_goals,
+            "Remove planner goals the imported roster already finished",
+            "",
+        );
+    });
+
+    ui.add_space(16.0);
+    neu_card(p).show(ui, |ui| {
+        ui.set_width(inner_rw);
+        ui.label(semibold_text("Before you start", 16.0, p.text));
+        ui.add_space(4.0);
+        ui.label(
+            RichText::new(
+                "Importing replaces the operators it finds; favourites are kept, and your planner goals stay unless they are already complete.",
+            )
+            .color(p.text_faint)
+            .small(),
+        );
+        ui.add_space(4.0);
+        ui.label(
+            RichText::new(
+                "Only EN, JP and KR accounts are supported; CN uses Skland and is not implemented.",
+            )
+            .color(p.text_faint)
+            .small(),
+        );
+    });
+
+    if let Some(sum) = &state.summary {
+        ui.add_space(16.0);
+        neu_card(p).show(ui, |ui| {
+            ui.set_width(inner_rw);
+            ui.horizontal(|ui| {
+                badge_pill(ui, "SYNCED", p.success_soft, p.success);
+                ui.label(semibold_text("Import complete", 15.0, p.text));
+            });
+            ui.add_space(8.0);
+            let tw = stat_tile_width(inner_rw, 2, 12.0);
+            ui.horizontal_wrapped(|ui| {
+                ui.spacing_mut().item_spacing = Vec2::splat(12.0);
+                stat_tile(ui, p, "Operators", &sum.operators.to_string(), None, tw);
+                stat_tile(ui, p, "Elite 2", &sum.e2.to_string(), None, tw);
+                stat_tile(ui, p, "Max Pot", &sum.max_potential.to_string(), None, tw);
+                stat_tile(ui, p, "Depot Items", &sum.depot_items.to_string(), None, tw);
+            });
+        });
+    }
 }

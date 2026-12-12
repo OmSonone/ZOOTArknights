@@ -228,14 +228,32 @@ pub fn show_depot(
                     let mut qty = app_state.depot.get(&item.id).copied().unwrap_or(0);
                     let old = qty;
 
+                    let controls_reserve = 256.0;
+                    let left_w = (row_w - controls_reserve).max(90.0);
                     ui.horizontal(|ui| {
                         ui.set_width(row_w);
-                        paint_item_icon(ui, 28.0, Some(&item.icon_id), item.tier, images, p);
-                        ui.add(egui::Label::new(RichText::new(&item.name).strong()).truncate());
-                        ui.label(
-                            RichText::new(format!("T{}", item.tier))
-                                .color(tier_color(item.tier))
-                                .small(),
+                        ui.allocate_ui_with_layout(
+                            Vec2::new(left_w, 30.0),
+                            egui::Layout::left_to_right(egui::Align::Center),
+                            |ui| {
+                                paint_item_icon(
+                                    ui,
+                                    28.0,
+                                    Some(&item.icon_id),
+                                    item.tier,
+                                    images,
+                                    p,
+                                );
+                                ui.label(
+                                    RichText::new(format!("T{}", item.tier))
+                                        .color(tier_color(item.tier))
+                                        .small(),
+                                );
+                                ui.add(
+                                    egui::Label::new(RichText::new(&item.name).strong()).truncate(),
+                                )
+                                .on_hover_text(&item.name);
+                            },
                         );
 
                         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {

@@ -131,131 +131,51 @@ pub fn show_collection(
                     tile_w,
                 );
                 stat_tile(ui, p, "M3 Skills", &m3_skills.to_string(), None, tile_w);
-                stat_tile(ui, p, "Module Stages", &mod_stages.to_string(), None, tile_w);
+                stat_tile(
+                    ui,
+                    p,
+                    "Module Stages",
+                    &mod_stages.to_string(),
+                    None,
+                    tile_w,
+                );
             });
 
             ui.add_space(16.0);
-            let gap = 18.0;
-            let col_w = ((full_w - gap) / 2.0).max(280.0);
-            let inner_cw = (col_w - 48.0).max(200.0);
-
-            ui.horizontal_top(|ui| {
-                ui.allocate_ui_with_layout(
-                    Vec2::new(col_w, 290.0),
-                    egui::Layout::top_down(egui::Align::Min),
-                    |ui| {
-                        neu_card(p).show(ui, |ui| {
-                            ui.set_width(inner_cw);
-                            ui.label(semibold_text("Coverage & Progression", 15.5, p.text));
-                            ui.add_space(6.0);
-                            progress_bar(
-                                ui,
-                                p,
-                                coverage,
-                                format!("Owned: {owned_len} / {total}"),
-                                None,
-                            );
-                            progress_bar(
-                                ui,
-                                p,
-                                e2 as f32 / owned_len as f32,
-                                format!("Elite 2: {e2}"),
-                                None,
-                            );
-                            progress_bar(
-                                ui,
-                                p,
-                                sl7 as f32 / owned_len as f32,
-                                format!("Skill Lv 7: {sl7}"),
-                                None,
-                            );
-                            ui.label(
-                                RichText::new(format!(
-                                    "E1: {e1}   ·   E0: {e0}   ·   Avg E2 Lv: {avg_e2_lv}   ·   Favorites: {favorites}"
-                                ))
-                                .color(p.text_soft)
-                                .small(),
-                            );
-
-                            neu_divider(ui, p);
-                            ui.label(semibold_text("Owned by Rarity", 14.5, p.text));
-                            for r in (1..=6u8).rev() {
-                                let cnt = by_rarity.get(&r).copied().unwrap_or(0);
-                                ui.horizontal(|ui| {
-                                    ui.allocate_ui_with_layout(
-                                        Vec2::new(34.0, 22.0),
-                                        egui::Layout::left_to_right(egui::Align::Center),
-                                        |ui| {
-                                            ui.label(semibold_text(
-                                                format!("{r}★"),
-                                                13.0,
-                                                rarity_color(r, mode),
-                                            ));
-                                        },
-                                    );
-                                    progress_bar(
-                                        ui,
-                                        p,
-                                        cnt as f32 / owned_len as f32,
-                                        cnt.to_string(),
-                                        Some(rarity_color(r, mode)),
-                                    );
-                                });
-                            }
-                        });
-                    },
+            if full_w < 680.0 {
+                draw_progression_card(
+                    ui, p, mode, full_w, owned_len, total, e2, e1, e0, sl7, avg_e2_lv, favorites,
+                    &by_rarity,
                 );
+                ui.add_space(16.0);
+                draw_class_card(ui, p, images, full_w, owned_len, &by_class);
+            } else {
+                let gap = 18.0;
+                let col_w = ((full_w - gap) / 2.0).max(280.0);
 
-                ui.add_space(gap);
+                ui.horizontal_top(|ui| {
+                    ui.allocate_ui_with_layout(
+                        Vec2::new(col_w, 290.0),
+                        egui::Layout::top_down(egui::Align::Min),
+                        |ui| {
+                            draw_progression_card(
+                                ui, p, mode, col_w, owned_len, total, e2, e1, e0, sl7, avg_e2_lv,
+                                favorites, &by_rarity,
+                            );
+                        },
+                    );
 
-                ui.allocate_ui_with_layout(
-                    Vec2::new(col_w, 290.0),
-                    egui::Layout::top_down(egui::Align::Min),
-                    |ui| {
-                        neu_card(p).show(ui, |ui| {
-                            ui.set_width(inner_cw);
-                            ui.label(semibold_text("Owned by Class", 15.5, p.text));
-                            ui.add_space(6.0);
-                            for cls in CLASS_LIST {
-                                let cnt = by_class.get(cls).copied().unwrap_or(0);
-                                let cls_u = class_url(cls);
-                                let tid = images.get(&cls_u).map(|t| t.id());
-                                ui.horizontal(|ui| {
-                                    ui.allocate_ui_with_layout(
-                                        Vec2::new(104.0, 20.0),
-                                        egui::Layout::left_to_right(egui::Align::Center),
-                                        |ui| {
-                                            if let Some(id) = tid {
-                                                let (ir, _) = ui.allocate_exact_size(
-                                                    Vec2::splat(16.0),
-                                                    egui::Sense::hover(),
-                                                );
-                                                ui.painter().image(
-                                                    id,
-                                                    ir,
-                                                    Rect::from_min_max(
-                                                        Pos2::ZERO,
-                                                        Pos2::new(1.0, 1.0),
-                                                    ),
-                                                    Color32::WHITE,
-                                                );
-                                            }
-                                            ui.label(cls);
-                                        },
-                                    );
-                                    progress_bar(
-                                        ui,
-                                        p,
-                                        cnt as f32 / owned_len as f32,
-                                        cnt.to_string(),
-                                        None,
-                                    );
-                                });
-                            }
-                        });
-                    },
-                );
-            });
+                    ui.add_space(gap);
+
+                    ui.allocate_ui_with_layout(
+                        Vec2::new(col_w, 290.0),
+                        egui::Layout::top_down(egui::Align::Min),
+                        |ui| {
+                            draw_class_card(ui, p, images, col_w, owned_len, &by_class);
+                        },
+                    );
+                });
+            }
 
             if !missing_six.is_empty() {
                 ui.add_space(16.0);
@@ -313,4 +233,120 @@ pub fn show_collection(
         });
 
     action
+}
+
+#[allow(clippy::too_many_arguments)]
+fn draw_progression_card(
+    ui: &mut egui::Ui,
+    p: Palette,
+    mode: ThemeMode,
+    col_w: f32,
+    owned_len: usize,
+    total: usize,
+    e2: usize,
+    e1: usize,
+    e0: usize,
+    sl7: usize,
+    avg_e2_lv: i64,
+    favorites: usize,
+    by_rarity: &HashMap<u8, usize>,
+) {
+    let inner_cw = (col_w - 48.0).max(200.0);
+    let coverage = owned_len as f32 / total as f32;
+    neu_card(p).show(ui, |ui| {
+        ui.set_width(inner_cw);
+        ui.label(semibold_text("Coverage & Progression", 15.5, p.text));
+        ui.add_space(6.0);
+        progress_bar(
+            ui,
+            p,
+            coverage,
+            format!("Owned: {owned_len} / {total}"),
+            None,
+        );
+        progress_bar(
+            ui,
+            p,
+            e2 as f32 / owned_len as f32,
+            format!("Elite 2: {e2}"),
+            None,
+        );
+        progress_bar(
+            ui,
+            p,
+            sl7 as f32 / owned_len as f32,
+            format!("Skill Lv 7: {sl7}"),
+            None,
+        );
+        ui.label(
+            RichText::new(format!(
+                "E1: {e1}   ·   E0: {e0}   ·   Avg E2 Lv: {avg_e2_lv}   ·   Favorites: {favorites}"
+            ))
+            .color(p.text_soft)
+            .small(),
+        );
+
+        neu_divider(ui, p);
+        ui.label(semibold_text("Owned by Rarity", 14.5, p.text));
+        for r in (1..=6u8).rev() {
+            let cnt = by_rarity.get(&r).copied().unwrap_or(0);
+            ui.horizontal(|ui| {
+                ui.allocate_ui_with_layout(
+                    Vec2::new(34.0, 22.0),
+                    egui::Layout::left_to_right(egui::Align::Center),
+                    |ui| {
+                        ui.label(semibold_text(format!("{r}★"), 13.0, rarity_color(r, mode)));
+                    },
+                );
+                progress_bar(
+                    ui,
+                    p,
+                    cnt as f32 / owned_len as f32,
+                    cnt.to_string(),
+                    Some(rarity_color(r, mode)),
+                );
+            });
+        }
+    });
+}
+
+fn draw_class_card(
+    ui: &mut egui::Ui,
+    p: Palette,
+    images: &mut ImageCache,
+    col_w: f32,
+    owned_len: usize,
+    by_class: &HashMap<&str, usize>,
+) {
+    let inner_cw = (col_w - 48.0).max(200.0);
+    neu_card(p).show(ui, |ui| {
+        ui.set_width(inner_cw);
+        ui.label(semibold_text("Owned by Class", 15.5, p.text));
+        ui.add_space(6.0);
+        for cls in CLASS_LIST {
+            let cnt = by_class.get(cls).copied().unwrap_or(0);
+            let cls_u = class_url(cls);
+            let tid = images.get(&cls_u).map(|t| t.id());
+            ui.horizontal(|ui| {
+                ui.allocate_ui_with_layout(
+                    Vec2::new(104.0, 20.0),
+                    egui::Layout::left_to_right(egui::Align::Center),
+                    |ui| {
+                        if let Some(id) = tid {
+                            let (ir, _) =
+                                ui.allocate_exact_size(Vec2::splat(16.0), egui::Sense::hover());
+                            ui.painter().image(
+                                id,
+                                ir,
+                                Rect::from_min_max(Pos2::ZERO, Pos2::new(1.0, 1.0)),
+                                Color32::WHITE,
+                            );
+                        }
+                        ui.label(cls);
+                    },
+                );
+                progress_bar(ui, p, cnt as f32 / owned_len as f32, cnt.to_string(), None);
+            });
+        }
+    });
 }

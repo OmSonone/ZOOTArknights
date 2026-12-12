@@ -474,6 +474,7 @@ fn styled_pill_button(
         w.active.expansion = 0.0;
 
         let btn = egui::Button::new(semibold_text(label, font_size, text_col))
+            .wrap_mode(egui::TextWrapMode::Extend)
             .corner_radius(CornerRadius::same(radius))
             .min_size(min_size);
         ui.add(btn).on_hover_cursor(egui::CursorIcon::PointingHand)
