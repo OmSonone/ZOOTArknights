@@ -213,6 +213,97 @@ fn draw_nav_icon(painter: &egui::Painter, rect: Rect, tab: PageTab, color: Color
     }
 }
 
+fn draw_sidebar_toggle_button(
+    ui: &mut egui::Ui,
+    p: Palette,
+    collapsed: bool,
+    size: Vec2,
+) -> egui::Response {
+    let (rect, resp) = ui.allocate_exact_size(size, egui::Sense::click());
+    let hovered = resp.hovered();
+    let fill = if hovered {
+        p.surface_hover
+    } else {
+        p.surface_raised
+    };
+    let fg = if hovered { p.text } else { p.text_soft };
+    let painter = ui.painter();
+    painter.rect_filled(rect, CornerRadius::same(8), fill);
+
+    let c = rect.center();
+    let st = Stroke::new(1.5_f32, fg);
+    // Double-chevron or single chevron + vertical sidebar bar
+    let dir = if collapsed { 1.0_f32 } else { -1.0_f32 };
+    let bar_x = c.x - dir * 5.0;
+    painter.line_segment(
+        [Pos2::new(bar_x, c.y - 5.0), Pos2::new(bar_x, c.y + 5.0)],
+        st,
+    );
+    let tip_x = c.x + dir * 4.5;
+    let tail_x = c.x - dir * 0.5;
+    painter.add(egui::Shape::line(
+        vec![
+            Pos2::new(tail_x, c.y - 4.0),
+            Pos2::new(tip_x, c.y),
+            Pos2::new(tail_x, c.y + 4.0),
+        ],
+        st,
+    ));
+
+    let tip = if collapsed {
+        "Expand sidebar"
+    } else {
+        "Collapse sidebar"
+    };
+    resp.on_hover_cursor(egui::CursorIcon::PointingHand)
+        .on_hover_text(tip)
+}
+
+fn draw_theme_icon_button(ui: &mut egui::Ui, p: Palette, mode: ThemeMode) -> egui::Response {
+    let (rect, resp) = ui.allocate_exact_size(Vec2::new(42.0, 34.0), egui::Sense::click());
+    let hovered = resp.hovered();
+    let fill = if hovered {
+        p.surface_hover
+    } else {
+        p.surface_raised
+    };
+    let fg = if hovered { p.text } else { p.text_soft };
+    let painter = ui.painter();
+    painter.rect_filled(rect, CornerRadius::same(9), fill);
+
+    let c = rect.center();
+    let st = Stroke::new(1.5_f32, fg);
+    match mode {
+        ThemeMode::Dark => {
+            // Sun icon (switching to Light mode)
+            painter.circle_stroke(c, 4.0, st);
+            for i in 0..8 {
+                let a = (i as f32) * std::f32::consts::FRAC_PI_4;
+                let (sin, cos) = a.sin_cos();
+                painter.line_segment(
+                    [
+                        Pos2::new(c.x + cos * 6.2, c.y + sin * 6.2),
+                        Pos2::new(c.x + cos * 8.2, c.y + sin * 8.2),
+                    ],
+                    st,
+                );
+            }
+        }
+        ThemeMode::Light => {
+            // Moon crescent icon (switching to Dark mode)
+            painter.circle_filled(c, 6.2, fg);
+            painter.circle_filled(Pos2::new(c.x + 2.8, c.y - 2.4), 5.0, fill);
+        }
+    }
+
+    let tip = match mode {
+        ThemeMode::Light => "Switch to Dark mode",
+        ThemeMode::Dark => "Switch to Light mode",
+    };
+    resp.on_hover_cursor(egui::CursorIcon::PointingHand)
+        .on_hover_text(tip)
+}
+
 pub struct ZootApp {
     tab: PageTab,
     theme: ThemeMode,
@@ -222,6 +313,7 @@ pub struct ZootApp {
     save_path: Option<PathBuf>,
     prefs_path: Option<PathBuf>,
     prefs: DesktopPrefs,
+    sidebar_collapsed: bool,
     cloud: CloudController,
     images: ImageCache,
     roster_state: RosterState,
@@ -315,6 +407,8 @@ impl ZootApp {
             let _ = ipc_tx.send(IpcEvent::OpenUrl(url));
         }
 
+        let sidebar_collapsed = prefs.sidebar_collapsed;
+
         Self {
             tab: PageTab::from_code(&prefs.last_tab),
             theme,
@@ -324,6 +418,7 @@ impl ZootApp {
             save_path,
             prefs_path,
             prefs,
+            sidebar_collapsed,
             cloud,
             images: ImageCache::new(cache_dir),
             roster_state,
@@ -361,6 +456,7 @@ impl ZootApp {
         self.prefs.roster_sort = self.roster_state.sort.as_str().to_string();
         self.prefs.material_tab = self.planner_state.material_tab.as_str().to_string();
         self.prefs.only_missing = self.planner_state.only_missing;
+        self.prefs.sidebar_collapsed = self.sidebar_collapsed;
         if let Some(path) = &self.prefs_path {
             let _ = save_prefs(path, &self.prefs);
         }
@@ -690,18 +786,26 @@ impl eframe::App for ZootApp {
             .count();
         let goals_count = self.app_state.goals.len();
 
-        // Left Sidebar
+        // Left Sidebar (collapsible between full 248px and compact 98px rail)
+        let collapsed = self.sidebar_collapsed;
+        let sidebar_w = if collapsed { 98.0 } else { 248.0 };
+        let card_frame = if collapsed {
+            neu_card(p).inner_margin(Margin::symmetric(12, 20))
+        } else {
+            neu_card(p)
+        };
+
         egui::SidePanel::left("zoot_sidebar")
             .resizable(false)
-            .exact_width(244.0)
+            .exact_width(sidebar_w)
             .frame(egui::Frame::new().fill(p.bg).inner_margin(Margin::same(16)))
             .show(ctx, |ui| {
                 let avail_h = ui.available_height();
-                neu_card(p).show(ui, |ui| {
+                card_frame.show(ui, |ui| {
                     ui.set_min_height((avail_h - 40.0).max(400.0));
                     ui.set_width(ui.available_width());
 
-                    ui.horizontal(|ui| {
+                    if collapsed {
                         let (mark_rect, _) =
                             ui.allocate_exact_size(Vec2::splat(42.0), egui::Sense::hover());
                         ui.painter().rect_filled(
@@ -717,18 +821,55 @@ impl eframe::App for ZootApp {
                         );
                         draw_zoot_mark(ui.painter(), mark_rect.shrink(9.0), p.accent_text);
 
-                        ui.vertical(|ui| {
-                            ui.spacing_mut().item_spacing.y = 1.0;
-                            ui.label(semibold_text("Z O O T", 16.0, p.text));
-                            ui.label(
-                                RichText::new("ZEROTH ORDER\nOIL TANK")
-                                    .color(p.text_faint)
-                                    .size(9.5),
+                        ui.add_space(8.0);
+                        if draw_sidebar_toggle_button(ui, p, true, Vec2::new(42.0, 28.0)).clicked()
+                        {
+                            self.sidebar_collapsed = false;
+                            self.persist_prefs();
+                        }
+                        ui.add_space(14.0);
+                    } else {
+                        ui.horizontal(|ui| {
+                            let (mark_rect, _) =
+                                ui.allocate_exact_size(Vec2::splat(42.0), egui::Sense::hover());
+                            ui.painter().rect_filled(
+                                mark_rect,
+                                CornerRadius::same(14),
+                                p.surface_raised,
+                            );
+                            ui.painter().rect_stroke(
+                                mark_rect,
+                                CornerRadius::same(14),
+                                Stroke::new(1.0_f32, p.line),
+                                egui::StrokeKind::Inside,
+                            );
+                            draw_zoot_mark(ui.painter(), mark_rect.shrink(9.0), p.accent_text);
+
+                            ui.vertical(|ui| {
+                                ui.spacing_mut().item_spacing.y = 1.0;
+                                ui.label(semibold_text("Z O O T", 16.0, p.text));
+                                ui.label(
+                                    RichText::new("ZEROTH ORDER\nOIL TANK")
+                                        .color(p.text_faint)
+                                        .size(9.5),
+                                );
+                            });
+
+                            ui.with_layout(
+                                egui::Layout::right_to_left(egui::Align::Center),
+                                |ui| {
+                                    if draw_sidebar_toggle_button(ui, p, false, Vec2::splat(28.0))
+                                        .clicked()
+                                    {
+                                        self.sidebar_collapsed = true;
+                                        self.persist_prefs();
+                                    }
+                                },
                             );
                         });
-                    });
 
-                    ui.add_space(18.0);
+                        ui.add_space(18.0);
+                    }
 
                     let nav_items: [(PageTab, &str, Option<usize>); 6] = [
                         (
@@ -749,10 +890,13 @@ impl eframe::App for ZootApp {
 
                     for (tab, label, count) in nav_items {
                         let active = self.tab == tab;
-                        let (row_rect, resp) = ui.allocate_exact_size(
-                            Vec2::new(ui.available_width(), 42.0),
-                            egui::Sense::click(),
-                        );
+                        let row_w = if collapsed {
+                            42.0
+                        } else {
+                            ui.available_width()
+                        };
+                        let (row_rect, resp) =
+                            ui.allocate_exact_size(Vec2::new(row_w, 42.0), egui::Sense::click());
                         let bg = if active {
                             p.bg_sunken
                         } else if resp.hovered() {
@@ -771,34 +915,63 @@ impl eframe::App for ZootApp {
                         }
 
                         let icon_col = if active { p.accent_text } else { p.text_soft };
-                        let icon_rect = Rect::from_center_size(
-                            Pos2::new(row_rect.left() + 22.0, row_rect.center().y),
-                            Vec2::splat(16.0),
-                        );
+                        let icon_center = if collapsed {
+                            row_rect.center()
+                        } else {
+                            Pos2::new(row_rect.left() + 22.0, row_rect.center().y)
+                        };
+                        let icon_rect = Rect::from_center_size(icon_center, Vec2::splat(16.0));
                         draw_nav_icon(painter, icon_rect, tab, icon_col);
 
-                        painter.text(
-                            Pos2::new(row_rect.left() + 42.0, row_rect.center().y),
-                            egui::Align2::LEFT_CENTER,
-                            label,
-                            egui::FontId::proportional(14.5),
-                            if active { p.accent_text } else { p.text_soft },
-                        );
-
-                        if let Some(c) = count {
-                            let badge_rect = Rect::from_min_size(
-                                Pos2::new(row_rect.right() - 42.0, row_rect.center().y - 10.0),
-                                Vec2::new(34.0, 20.0),
-                            );
-                            painter.rect_filled(badge_rect, CornerRadius::same(10), p.accent_soft);
+                        if collapsed {
+                            if let Some(c) = count
+                                && c > 0
+                            {
+                                painter.circle_filled(
+                                    Pos2::new(row_rect.right() - 7.0, row_rect.top() + 8.0),
+                                    3.5,
+                                    p.accent,
+                                );
+                            }
+                        } else {
                             painter.text(
-                                badge_rect.center(),
-                                egui::Align2::CENTER_CENTER,
-                                c.to_string(),
-                                egui::FontId::proportional(11.5),
-                                p.accent_text,
+                                Pos2::new(row_rect.left() + 42.0, row_rect.center().y),
+                                egui::Align2::LEFT_CENTER,
+                                label,
+                                egui::FontId::proportional(14.5),
+                                if active { p.accent_text } else { p.text_soft },
                             );
+
+                            if let Some(c) = count {
+                                let badge_rect = Rect::from_min_size(
+                                    Pos2::new(row_rect.right() - 42.0, row_rect.center().y - 10.0),
+                                    Vec2::new(34.0, 20.0),
+                                );
+                                painter.rect_filled(
+                                    badge_rect,
+                                    CornerRadius::same(10),
+                                    p.accent_soft,
+                                );
+                                painter.text(
+                                    badge_rect.center(),
+                                    egui::Align2::CENTER_CENTER,
+                                    c.to_string(),
+                                    egui::FontId::proportional(11.5),
+                                    p.accent_text,
+                                );
+                            }
                         }
+
+                        let resp = resp.on_hover_cursor(egui::CursorIcon::PointingHand);
+                        let resp = if collapsed {
+                            let tip = match count {
+                                Some(c) => format!("{label} ({c})"),
+                                None => label.to_string(),
+                            };
+                            resp.on_hover_text(tip)
+                        } else {
+                            resp
+                        };
 
                         if resp.clicked() && self.tab != tab {
                             self.tab = tab;
@@ -807,22 +980,10 @@ impl eframe::App for ZootApp {
                         ui.add_space(3.0);
                     }
 
-                    let remaining = (ui.available_height() - 114.0).max(16.0);
+                    let footer_reserve = if collapsed { 88.0 } else { 114.0 };
+                    let remaining = (ui.available_height() - footer_reserve).max(16.0);
                     ui.add_space(remaining);
                     neu_divider(ui, p);
-
-                    let theme_lbl = match self.theme {
-                        ThemeMode::Light => "Dark mode",
-                        ThemeMode::Dark => "Light mode",
-                    };
-                    if neu_button(ui, p, theme_lbl, false, ui.available_width(), 34.0).clicked() {
-                        self.theme = match self.theme {
-                            ThemeMode::Light => ThemeMode::Dark,
-                            ThemeMode::Dark => ThemeMode::Light,
-                        };
-                        apply_theme(ctx, self.theme);
-                        self.persist_prefs();
-                    }
 
                     let sync_lbl = match self.cloud.status {
                         CloudStatus::Synced | CloudStatus::Syncing => "Cloud sync",
@@ -834,13 +995,44 @@ impl eframe::App for ZootApp {
                         CloudStatus::Conflict | CloudStatus::Error => p.warning,
                         _ => p.text_faint,
                     };
-                    ui.label(RichText::new(sync_lbl).color(sync_col).small());
-                    ui.hyperlink_to(
-                        RichText::new("Inspired by Krooster")
-                            .color(p.text_faint)
-                            .small(),
-                        "https://krooster.com",
-                    );
+
+                    if collapsed {
+                        if draw_theme_icon_button(ui, p, self.theme).clicked() {
+                            self.theme = match self.theme {
+                                ThemeMode::Light => ThemeMode::Dark,
+                                ThemeMode::Dark => ThemeMode::Light,
+                            };
+                            apply_theme(ctx, self.theme);
+                            self.persist_prefs();
+                        }
+                        ui.add_space(4.0);
+                        let (dot_rect, dot_resp) =
+                            ui.allocate_exact_size(Vec2::new(42.0, 18.0), egui::Sense::hover());
+                        ui.painter().circle_filled(dot_rect.center(), 4.5, sync_col);
+                        dot_resp.on_hover_text(sync_lbl);
+                    } else {
+                        let theme_lbl = match self.theme {
+                            ThemeMode::Light => "Dark mode",
+                            ThemeMode::Dark => "Light mode",
+                        };
+                        if neu_button(ui, p, theme_lbl, false, ui.available_width(), 34.0).clicked()
+                        {
+                            self.theme = match self.theme {
+                                ThemeMode::Light => ThemeMode::Dark,
+                                ThemeMode::Dark => ThemeMode::Light,
+                            };
+                            apply_theme(ctx, self.theme);
+                            self.persist_prefs();
+                        }
+
+                        ui.label(RichText::new(sync_lbl).color(sync_col).small());
+                        ui.hyperlink_to(
+                            RichText::new("Inspired by Krooster")
+                                .color(p.text_faint)
+                                .small(),
+                            "https://krooster.com",
+                        );
+                    }
                 });
             });
 

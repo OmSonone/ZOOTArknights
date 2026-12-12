@@ -37,6 +37,7 @@ pub struct DesktopPrefs {
     pub roster_sort: String,
     pub material_tab: String,
     pub only_missing: bool,
+    pub sidebar_collapsed: bool,
 }
 
 impl Default for DesktopPrefs {
@@ -49,6 +50,7 @@ impl Default for DesktopPrefs {
             roster_sort: "rarity".to_string(),
             material_tab: "farm".to_string(),
             only_missing: false,
+            sidebar_collapsed: false,
         }
     }
 }
