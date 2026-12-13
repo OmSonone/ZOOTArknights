@@ -4,6 +4,7 @@ dist-ssr
 *.local
 .DS_Store
 .cache
+supabase/.temp
 server/.cache
 apps/web/server/.cache
 apps/web/dist
