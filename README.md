@@ -16,7 +16,7 @@ For AI agents working on this repo, read **[AGENTS.md](AGENTS.md)** first.
 
 | Route         | What it does                                                                                                                                |
 | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/`           | **Roster** — all 434 operators with your progress, class/rarity/ownership filters, favourites, `/` search shortcut.                         |
+| `/`           | **Roster** — all 443 operators with your progress, class/rarity/ownership filters, favourites, `/` search shortcut.                         |
 | `/collection` | **Collection** — owned-only stats: coverage, rarity donut, class spread, mastery/module investment, missing 6★ list.                        |
 | `/planner`    | **Planner** — target-state goals (E2 L90 + per-skill masteries + modules), aggregated materials, per-item crafting, depot stock, farm list. |
 | `/input`      | **Input** — per-operator editor (promotion, level, skill level, each mastery, each module, potential, skins) plus JSON save export/import.  |
@@ -152,38 +152,33 @@ is uploaded anywhere. Recognized counts are shown for review before applying.
 | `GET /api/import/health` | server/OCR availability                  |
 
 `npm start` binds to `127.0.0.1` by default so these endpoints are not exposed to the
-LAN (`HOST`/`PORT` can override). A static-only deployment still runs everything except
-import.
+LAN (`HOST`/`PORT` can override). Static deployments automatically fall back to the
+Supabase `yostar-import` Edge Function when configured.
 
 ## Data
 
-`public/data/{operators,items,skins,factions}.json` are generated game-data files
-(434 operators, 98 items). They are produced upstream from:
+`data/{operators,items,skins,factions,manifest}.json` are compiled by
+[tools/compile-data.mjs](tools/compile-data.mjs) from official Arknights Excel tables
+plus live Yostar/Hypergryph version checks (443 operators, 98 items).
 
-- [Kengxxiao/ArknightsGameData](https://github.com/Kengxxiao/ArknightsGameData)
-- [ArknightsAssets/ArknightsGamedata](https://github.com/ArknightsAssets/ArknightsGamedata)
-
-Refresh after a new banner:
+Refresh manually or automatically via `.github/workflows/data-sync.yml` (daily):
 
 ```bash
-npm run update-data   # fetches the latest game data JSON files
+npm run update-data   # compiles data/*.json and checks live Yostar/Hypergryph versions
 ```
 
-Art (avatars, item/skill/module icons, rank badges) is loaded from a CDN at
-runtime, so images need internet. Missing art falls back to a placeholder tile.
+Art (avatars, item/skill/module icons, rank badges) is loaded from a CDN at runtime
+(`VITE_CDN_BASE` / `ZOOT_CDN_BASE` configurable; extracted from official AssetBundles via
+`tools/extract-sprites.py`). Missing art falls back to a placeholder tile.
 
 ## Project layout
 
 ```
-public/data/          generated game data (fetched at runtime, not bundled)
-src/lib/              types, data loading, image URLs, operator rules, planner maths,
-                      storage/migration, import mapping
-src/state/            reducer store, game-data provider, theme, toasts, cloud sync
-src/components/       layout shell, neumorphic primitives, operator/planner widgets
-src/pages/            Roster, Collection, Planner, Input, Import, Profile
-src/styles/           tokens, base, neu primitives, layout, pages, motion
-server/               Yostar login chain, depot OCR, import API, production server
-scripts/update-data.mjs
+data/                 compiled game data + manifest.json (shared by Web and Desktop)
+tools/                compile-data.mjs, update-data.mjs, extract-sprites.py, sync-storage.mjs
+supabase/             Postgres schema/migrations + yostar-import & game-data Edge Functions
+apps/web/             React 19 + Vite web workspace (src/, e2e/, server/)
+apps/desktop/         Native Rust Windows & macOS companion (zoot-core, zoot-gui, packaging)
 ```
 
 ## Save file
