@@ -50,8 +50,41 @@ const assetsIdx = args.indexOf("--assets");
 const assetsDir = assetsIdx >= 0 && args[assetsIdx + 1] ? path.resolve(args[assetsIdx + 1]) : null;
 const skipData = args.includes("--skip-data");
 
+function normalizeDestination(rawUrl) {
+  try {
+    const parsed = new URL(rawUrl);
+    return `${parsed.origin.toLowerCase()}${parsed.pathname.replace(/\/+$/, "")}`;
+  } catch {
+    return rawUrl.trim().replace(/\/+$/, "").toLowerCase();
+  }
+}
+
+function loadHashCache(filePath, expectedDestination) {
+  if (!fs.existsSync(filePath)) return {};
+  try {
+    const parsed = JSON.parse(fs.readFileSync(filePath, "utf8"));
+    if (
+      parsed &&
+      typeof parsed === "object" &&
+      !Array.isArray(parsed) &&
+      typeof parsed.destination === "string" &&
+      normalizeDestination(parsed.destination) === expectedDestination &&
+      parsed.hashes &&
+      typeof parsed.hashes === "object" &&
+      !Array.isArray(parsed.hashes)
+    ) {
+      return { ...parsed.hashes };
+    }
+    console.log("Discarding cached upload hashes (missing or mismatched destination URL).");
+  } catch {
+    console.warn("Discarding unreadable upload hash cache.");
+  }
+  return {};
+}
+
+const destinationId = normalizeDestination(SUPABASE_URL);
 const cachePath = path.join(ROOT, ".cache", "storage-sync-hashes.json");
-const hashCache = fs.existsSync(cachePath) ? JSON.parse(fs.readFileSync(cachePath, "utf8")) : {};
+const hashCache = loadHashCache(cachePath, destinationId);
 
 function sha256(buf) {
   return crypto.createHash("sha256").update(buf).digest("hex");
@@ -165,6 +198,9 @@ try {
   }
 } finally {
   fs.mkdirSync(path.dirname(cachePath), { recursive: true });
-  fs.writeFileSync(cachePath, JSON.stringify(hashCache, null, 2) + "\n");
+  fs.writeFileSync(
+    cachePath,
+    JSON.stringify({ destination: destinationId, hashes: hashCache }, null, 2) + "\n",
+  );
 }
 console.log(`Storage sync complete (${uploadedCount} new/updated objects uploaded).`);
