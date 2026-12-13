@@ -7,6 +7,7 @@ pub mod operator;
 pub mod planner;
 pub mod storage;
 pub mod types;
+pub mod updater;
 
 #[cfg(test)]
 mod tests {
@@ -364,6 +365,7 @@ mod tests {
             material_tab: "all".to_string(),
             only_missing: true,
             sidebar_collapsed: true,
+            auto_check_updates: false,
         };
         save_prefs(&prefs_path, &prefs).expect("save prefs");
         let loaded_prefs = load_prefs(&prefs_path);

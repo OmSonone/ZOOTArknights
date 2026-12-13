@@ -3,8 +3,12 @@ use crate::deep_link::{IpcEvent, IpcServer};
 use crate::image_cache::ImageCache;
 use crate::theme::{
     Palette, ThemeMode, apply_theme, badge_pill, draw_zoot_mark, icon_close_button, install_fonts,
-    modal_backdrop, neu_button, neu_card, neu_divider, palette, primary_button, secondary_button,
-    semibold_text,
+    modal_backdrop, neu_button, neu_card, neu_divider, neu_well, palette, primary_button,
+    progress_bar, secondary_button, semibold_text,
+};
+use crate::updater_ui::{
+    CURRENT_VERSION, UpdateController, UpdatePollOutcome, UpdateStatus, format_bytes,
+    format_download_progress,
 };
 use crate::views::collection::{CollectionAction, CollectionState, show_collection};
 use crate::views::import::{ImportAction, ImportViewState, show_import};
@@ -316,6 +320,7 @@ pub struct ZootApp {
     prefs: DesktopPrefs,
     sidebar_collapsed: bool,
     cloud: CloudController,
+    updater: UpdateController,
     images: ImageCache,
     roster_state: RosterState,
     collection_state: CollectionState,
@@ -416,6 +421,7 @@ impl ZootApp {
         });
 
         let cloud = CloudController::new(cloud_session_path, &app_state);
+        let updater = UpdateController::new(prefs.auto_check_updates, &cc.egui_ctx);
 
         let roster_state = RosterState {
             hide_cn_only: prefs.hide_cn_only,
@@ -447,6 +453,7 @@ impl ZootApp {
             prefs,
             sidebar_collapsed,
             cloud,
+            updater,
             images: ImageCache::new(cache_dir),
             roster_state,
             collection_state: CollectionState::default(),
@@ -805,6 +812,16 @@ impl eframe::App for ZootApp {
             self.set_toast(msg);
         }
 
+        match self.updater.poll(ctx) {
+            UpdatePollOutcome::None => {}
+            UpdatePollOutcome::Toast(msg) => self.set_toast(msg),
+            UpdatePollOutcome::QuitToApply => {
+                self.persist_local_only();
+                self.persist_prefs();
+                ctx.send_viewport_cmd(ViewportCommand::Close);
+            }
+        }
+
         // Drag-and-drop save JSON file import
         let dropped = ctx.input(|i| i.raw.dropped_files.clone());
         if let Some(file) = dropped.into_iter().find(|f| {
@@ -1030,10 +1047,41 @@ impl eframe::App for ZootApp {
                         ui.add_space(3.0);
                     }
 
-                    let footer_reserve = if collapsed { 88.0 } else { 114.0 };
+                    let update_avail = self
+                        .updater
+                        .available_update()
+                        .map(|u| u.latest_version.clone());
+                    let footer_reserve = match (collapsed, update_avail.is_some()) {
+                        (true, true) => 122.0,
+                        (true, false) => 88.0,
+                        (false, true) => 152.0,
+                        (false, false) => 114.0,
+                    };
                     let remaining = (ui.available_height() - footer_reserve).max(16.0);
                     ui.add_space(remaining);
                     neu_divider(ui, p);
+
+                    if let Some(ver) = &update_avail {
+                        if collapsed {
+                            let upd_resp = neu_button(ui, p, "Upd", true, 42.0, 28.0)
+                                .on_hover_text(format!("Update available: v{ver}"));
+                            if upd_resp.clicked() {
+                                self.updater.modal_open = true;
+                            }
+                        } else if neu_button(
+                            ui,
+                            p,
+                            format!("Update to v{ver}"),
+                            true,
+                            ui.available_width(),
+                            32.0,
+                        )
+                        .clicked()
+                        {
+                            self.updater.modal_open = true;
+                        }
+                        ui.add_space(4.0);
+                    }
 
                     let sync_lbl = match self.cloud.status {
                         CloudStatus::Synced | CloudStatus::Syncing => "Cloud sync",
@@ -1093,6 +1141,158 @@ impl eframe::App for ZootApp {
                     ui.label(RichText::new(msg).color(p.text).strong());
                 });
             });
+        }
+
+        // App Update Modal Dialog
+        if self.updater.modal_open {
+            let mut open = !ctx.input(|i| i.key_pressed(egui::Key::Escape));
+            if modal_backdrop(ctx, "app_update_backdrop") {
+                open = false;
+            }
+            if matches!(
+                self.updater.status,
+                UpdateStatus::Downloading { .. } | UpdateStatus::Installing(_)
+            ) {
+                open = true;
+            }
+
+            let mut trigger_install = false;
+            let mut open_url: Option<String> = None;
+
+            egui::Window::new("Update ZOOT")
+                .id(egui::Id::new("app_update_modal"))
+                .order(egui::Order::Foreground)
+                .title_bar(false)
+                .frame(neu_card(p))
+                .collapsible(false)
+                .resizable(false)
+                .anchor(egui::Align2::CENTER_CENTER, Vec2::ZERO)
+                .default_width(480.0)
+                .show(ctx, |ui| {
+                    ui.set_width(440.0);
+                    ui.spacing_mut().item_spacing = Vec2::new(10.0, 10.0);
+
+                    ui.horizontal(|ui| {
+                        ui.label(semibold_text("Software Update", 17.0, p.text));
+                        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                            if !matches!(
+                                self.updater.status,
+                                UpdateStatus::Downloading { .. } | UpdateStatus::Installing(_)
+                            ) && icon_close_button(ui, p, "Close (Esc)").clicked()
+                            {
+                                open = false;
+                            }
+                        });
+                    });
+
+                    match &self.updater.status {
+                        UpdateStatus::Available(info) => {
+                            ui.horizontal(|ui| {
+                                badge_pill(
+                                    ui,
+                                    format!("v{CURRENT_VERSION} -> v{}", info.latest_version),
+                                    p.accent_soft,
+                                    p.accent_text,
+                                );
+                                if let Some(asset) = &info.asset {
+                                    ui.label(
+                                        RichText::new(format!(
+                                            "{} ({})",
+                                            asset.name,
+                                            format_bytes(asset.size)
+                                        ))
+                                        .color(p.text_soft)
+                                        .small(),
+                                    );
+                                }
+                            });
+
+                            if !info.notes.is_empty() {
+                                neu_well(p).show(ui, |ui| {
+                                    ui.set_width(416.0);
+                                    egui::ScrollArea::vertical()
+                                        .id_salt("update_notes_scroll")
+                                        .max_height(180.0)
+                                        .show(ui, |ui| {
+                                            ui.label(
+                                                RichText::new(&info.notes)
+                                                    .color(p.text_soft)
+                                                    .small(),
+                                            );
+                                        });
+                                });
+                            }
+
+                            ui.label(
+                                RichText::new(self.updater.target.description())
+                                    .color(p.text_faint)
+                                    .small(),
+                            );
+
+                            ui.add_space(6.0);
+                            ui.horizontal_wrapped(|ui| {
+                                let can_install = info.asset.is_some()
+                                    && self.updater.target.can_auto_apply();
+                                ui.add_enabled_ui(can_install, |ui| {
+                                    if primary_button(ui, p, "Download & Install").clicked() {
+                                        trigger_install = true;
+                                    }
+                                });
+                                if secondary_button(ui, p, "Open on GitHub").clicked() {
+                                    open_url = Some(info.html_url.clone());
+                                }
+                                if secondary_button(ui, p, "Later").clicked() {
+                                    open = false;
+                                }
+                            });
+                        }
+                        UpdateStatus::Downloading {
+                            info,
+                            downloaded,
+                            total,
+                        } => {
+                            ui.label(semibold_text(
+                                format!("Downloading ZOOT v{}…", info.latest_version),
+                                14.5,
+                                p.text,
+                            ));
+                            let (frac, lbl) = format_download_progress(
+                                &info.latest_version,
+                                *downloaded,
+                                *total,
+                            );
+                            progress_bar(ui, p, frac, lbl, None);
+                            ui.label(
+                                RichText::new(
+                                    "ZOOT will close and reopen automatically once the update is verified.",
+                                )
+                                .color(p.text_soft)
+                                .small(),
+                            );
+                        }
+                        UpdateStatus::Installing(ver) => {
+                            ui.label(semibold_text(
+                                format!("Installing ZOOT v{ver}…"),
+                                14.5,
+                                p.accent_text,
+                            ));
+                            progress_bar(ui, p, 1.0, "Restarting…", None);
+                        }
+                        _ => {
+                            open = false;
+                        }
+                    }
+                });
+
+            if trigger_install {
+                self.updater.start_install(ctx);
+            }
+            if let Some(url) = open_url {
+                ctx.open_url(egui::OpenUrl::new_tab(url));
+            }
+            if !open {
+                self.updater.modal_open = false;
+            }
         }
 
         // Cloud Conflict Dialog (mirrors src/state/cloud.tsx)
@@ -1324,6 +1524,8 @@ impl eframe::App for ZootApp {
                                         &data,
                                         &mut self.images,
                                         &self.cloud,
+                                        &self.updater,
+                                        self.prefs.auto_check_updates,
                                         self.save_path.as_deref(),
                                         has_custom,
                                         p,
@@ -1495,6 +1697,16 @@ impl eframe::App for ZootApp {
                                             self.set_toast(
                                                 "Signed out. Your save stays local.",
                                             );
+                                        }
+                                        ProfileAction::CheckUpdates => {
+                                            self.updater.start_check(true, ctx);
+                                        }
+                                        ProfileAction::OpenUpdateModal => {
+                                            self.updater.modal_open = true;
+                                        }
+                                        ProfileAction::ToggleAutoUpdates(enabled) => {
+                                            self.prefs.auto_check_updates = enabled;
+                                            self.persist_prefs();
                                         }
                                     }
                                 }
