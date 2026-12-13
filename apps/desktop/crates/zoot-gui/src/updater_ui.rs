@@ -13,7 +13,6 @@ pub const CURRENT_VERSION: &str = env!("CARGO_PKG_VERSION");
 #[derive(Debug, Clone)]
 pub enum UpdateStatus {
     Idle,
-    Checking,
     UpToDate,
     Available(UpdateInfo),
     Downloading {
@@ -26,23 +25,8 @@ pub enum UpdateStatus {
 }
 
 impl UpdateStatus {
-    pub fn badge_label(&self) -> &'static str {
-        match self {
-            Self::Idle => "Not checked",
-            Self::Checking => "Checking…",
-            Self::UpToDate => "Up to date",
-            Self::Available(_) => "Update ready",
-            Self::Downloading { .. } => "Downloading…",
-            Self::Installing(_) => "Restarting…",
-            Self::Error(_) => "Check failed",
-        }
-    }
-
-    pub fn is_busy(&self) -> bool {
-        matches!(
-            self,
-            Self::Checking | Self::Downloading { .. } | Self::Installing(_)
-        )
+    pub fn is_installing_or_downloading(&self) -> bool {
+        matches!(self, Self::Downloading { .. } | Self::Installing(_))
     }
 }
 
@@ -64,6 +48,8 @@ enum UpdateMsg {
 
 pub struct UpdateController {
     pub status: UpdateStatus,
+    pub is_checking: bool,
+    pub check_error: Option<String>,
     pub modal_open: bool,
     pub target: InstallTarget,
     pub last_checked: Option<Instant>,
@@ -74,6 +60,8 @@ impl UpdateController {
     pub fn new(auto_check: bool, ctx: &egui::Context) -> Self {
         let mut ctrl = Self {
             status: UpdateStatus::Idle,
+            is_checking: false,
+            check_error: None,
             modal_open: false,
             target: detect_install_target(),
             last_checked: None,
@@ -85,6 +73,10 @@ impl UpdateController {
         ctrl
     }
 
+    pub fn is_busy(&self) -> bool {
+        self.is_checking || self.status.is_installing_or_downloading()
+    }
+
     pub fn available_update(&self) -> Option<&UpdateInfo> {
         match &self.status {
             UpdateStatus::Available(info) | UpdateStatus::Downloading { info, .. } => Some(info),
@@ -92,11 +84,39 @@ impl UpdateController {
         }
     }
 
+    pub fn can_install_update(&self) -> bool {
+        self.available_update()
+            .is_some_and(|info| info.can_auto_install(&self.target))
+    }
+
+    pub fn badge_label(&self) -> &'static str {
+        if self.is_checking {
+            return "Checking…";
+        }
+        match &self.status {
+            UpdateStatus::Idle => "Not checked",
+            UpdateStatus::UpToDate => "Up to date",
+            UpdateStatus::Available(_) => {
+                if self.can_install_update() {
+                    "Update ready"
+                } else {
+                    "Update available"
+                }
+            }
+            UpdateStatus::Downloading { .. } => "Downloading…",
+            UpdateStatus::Installing(_) => "Restarting…",
+            UpdateStatus::Error(_) => "Check failed",
+        }
+    }
+
     pub fn start_check(&mut self, manual: bool, ctx: &egui::Context) {
-        if self.status.is_busy() {
+        if self.is_busy() {
             return;
         }
-        self.status = UpdateStatus::Checking;
+        // Preserve any previously discovered update while checking so transient network/rate-limit
+        // failures never take away the install action.
+        self.is_checking = true;
+        self.check_error = None;
         let (tx, rx) = mpsc::channel();
         self.rx = Some(rx);
         let ui_ctx = ctx.clone();
@@ -116,19 +136,28 @@ impl UpdateController {
             UpdateStatus::Available(i) => i.clone(),
             _ => return,
         };
+        if !info.can_auto_install(&self.target) {
+            let reason = if !self.target.can_auto_apply() {
+                self.target.description().to_string()
+            } else if info.asset.is_none() || info.asset_kind.is_none() {
+                "No downloadable installer/archive was attached to this release for this platform."
+                    .to_string()
+            } else {
+                "Release asset is missing a SHA-256 digest required for automatic installation."
+                    .to_string()
+            };
+            self.check_error = Some(reason);
+            return;
+        }
         let Some(asset) = info.asset.clone() else {
-            self.status = UpdateStatus::Error(
-                "No downloadable installer/archive was attached to this release yet.".to_string(),
-            );
             return;
         };
         let Some(kind) = info.asset_kind else {
-            self.status =
-                UpdateStatus::Error("Release asset does not match this platform.".to_string());
             return;
         };
 
         let target = self.target.clone();
+        self.check_error = None;
         self.status = UpdateStatus::Downloading {
             info: info.clone(),
             downloaded: 0,
@@ -176,10 +205,12 @@ impl UpdateController {
                 match msg {
                     UpdateMsg::Checked { manual, result } => {
                         self.last_checked = Some(Instant::now());
+                        self.is_checking = false;
                         clear_rx = true;
                         match result {
                             Ok(UpdateCheckResult::UpToDate { .. }) => {
                                 self.status = UpdateStatus::UpToDate;
+                                self.check_error = None;
                                 if manual {
                                     outcome = UpdatePollOutcome::Toast(format!(
                                         "ZOOT v{CURRENT_VERSION} is up to date"
@@ -189,18 +220,29 @@ impl UpdateController {
                             Ok(UpdateCheckResult::Available(info)) => {
                                 let info = *info;
                                 let ver = info.latest_version.clone();
+                                let can_install = info.can_auto_install(&self.target);
                                 self.status = UpdateStatus::Available(info);
-                                outcome = UpdatePollOutcome::Toast(format!(
-                                    "ZOOT v{ver} is available — click Update in the sidebar or Profile"
-                                ));
+                                self.check_error = None;
+                                outcome = UpdatePollOutcome::Toast(if can_install {
+                                    format!(
+                                        "ZOOT v{ver} is ready to install — click Update in the sidebar or Profile"
+                                    )
+                                } else {
+                                    format!(
+                                        "ZOOT v{ver} is available on GitHub — open from the sidebar or Profile"
+                                    )
+                                });
                             }
                             Err(err) => {
                                 if manual {
-                                    self.status = UpdateStatus::Error(err.clone());
+                                    self.check_error = Some(err.clone());
+                                    if !matches!(self.status, UpdateStatus::Available(_)) {
+                                        self.status = UpdateStatus::Error(err.clone());
+                                    }
                                     outcome = UpdatePollOutcome::Toast(format!(
                                         "Update check failed: {err}"
                                     ));
-                                } else {
+                                } else if !matches!(self.status, UpdateStatus::Available(_)) {
                                     // Background startup checks stay quiet when offline/rate-limited.
                                     self.status = UpdateStatus::Idle;
                                 }
@@ -224,6 +266,7 @@ impl UpdateController {
                     UpdateMsg::InstallFailed(info, err) => {
                         clear_rx = true;
                         self.status = UpdateStatus::Available(*info);
+                        self.check_error = Some(err.clone());
                         outcome = UpdatePollOutcome::Toast(format!("Update failed: {err}"));
                     }
                 }
