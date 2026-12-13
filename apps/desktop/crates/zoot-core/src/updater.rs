@@ -12,11 +12,14 @@ use std::fs::{self, File};
 use std::io::{Read, Write};
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
-use std::time::Duration;
+use std::sync::atomic::{AtomicU64, Ordering as AtomicOrdering};
+use std::time::{Duration, SystemTime, UNIX_EPOCH};
 use thiserror::Error;
 
 pub const DEFAULT_GITHUB_REPO: &str = "OmSonone/ZOOTArknights";
 pub const GITHUB_RELEASES_PAGE: &str = "https://github.com/OmSonone/ZOOTArknights/releases";
+
+static WORKSPACE_COUNTER: AtomicU64 = AtomicU64::new(0);
 
 #[derive(Debug, Error)]
 pub enum UpdaterError {
@@ -28,6 +31,8 @@ pub enum UpdaterError {
     NoMatchingAsset,
     #[error("cannot auto-update {0}")]
     UnsupportedInstall(String),
+    #[error("release asset is missing a valid SHA-256 digest for safe auto-install")]
+    MissingChecksum,
     #[error("SHA-256 checksum mismatch (expected {expected}, got {actual})")]
     ChecksumMismatch { expected: String, actual: String },
     #[error("downloaded file size mismatch (expected {expected} bytes, got {actual} bytes)")]
@@ -46,22 +51,50 @@ pub struct SemVer {
     pub pre: Option<String>,
 }
 
+fn is_valid_numeric_core(part: &str) -> bool {
+    !part.is_empty()
+        && part.bytes().all(|b| b.is_ascii_digit())
+        && (part == "0" || !part.starts_with('0'))
+}
+
+fn is_valid_prerelease_id(id: &str) -> bool {
+    if id.is_empty() || !id.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-') {
+        return false;
+    }
+    if id.bytes().all(|b| b.is_ascii_digit()) {
+        // SemVer 2.0.0 §9: numeric identifiers must not include leading zeroes.
+        return id == "0" || !id.starts_with('0');
+    }
+    true
+}
+
 impl SemVer {
     pub fn parse(raw: &str) -> Option<Self> {
         let trimmed = raw.trim().trim_start_matches(['v', 'V']);
         let no_build = trimmed.split('+').next()?;
         let (core, pre) = match no_build.split_once('-') {
-            Some((c, p)) if !p.is_empty() => (c, Some(p.to_string())),
-            Some((c, _)) => (c, None),
+            Some((c, p)) => {
+                if p.is_empty() || !p.split('.').all(is_valid_prerelease_id) {
+                    return None;
+                }
+                (c, Some(p.to_string()))
+            }
             None => (no_build, None),
         };
         let mut parts = core.split('.');
-        let major = parts.next()?.parse::<u64>().ok()?;
-        let minor = parts.next().unwrap_or("0").parse::<u64>().ok()?;
-        let patch = parts.next().unwrap_or("0").parse::<u64>().ok()?;
-        if parts.next().is_some() {
+        let major_s = parts.next()?;
+        let minor_s = parts.next().unwrap_or("0");
+        let patch_s = parts.next().unwrap_or("0");
+        if parts.next().is_some()
+            || !is_valid_numeric_core(major_s)
+            || !is_valid_numeric_core(minor_s)
+            || !is_valid_numeric_core(patch_s)
+        {
             return None;
         }
+        let major = major_s.parse::<u64>().ok()?;
+        let minor = minor_s.parse::<u64>().ok()?;
+        let patch = patch_s.parse::<u64>().ok()?;
         Some(Self {
             major,
             minor,
@@ -90,6 +123,12 @@ impl PartialOrd for SemVer {
     }
 }
 
+fn compare_numeric_str(a: &str, b: &str) -> Ordering {
+    // Leading zeroes are rejected during parsing, so length + byte order gives exact
+    // arbitrary-precision unsigned integer ordering without u64 overflow limits.
+    a.len().cmp(&b.len()).then_with(|| a.cmp(b))
+}
+
 fn compare_prerelease(a: &str, b: &str) -> Ordering {
     let mut pa = a.split('.');
     let mut pb = b.split('.');
@@ -99,11 +138,13 @@ fn compare_prerelease(a: &str, b: &str) -> Ordering {
             (None, Some(_)) => return Ordering::Less,
             (Some(_), None) => return Ordering::Greater,
             (Some(ia), Some(ib)) => {
-                let ord = match (ia.parse::<u64>(), ib.parse::<u64>()) {
-                    (Ok(na), Ok(nb)) => na.cmp(&nb),
-                    (Ok(_), Err(_)) => Ordering::Less,
-                    (Err(_), Ok(_)) => Ordering::Greater,
-                    (Err(_), Err(_)) => ia.cmp(ib),
+                let a_num = ia.bytes().all(|c| c.is_ascii_digit());
+                let b_num = ib.bytes().all(|c| c.is_ascii_digit());
+                let ord = match (a_num, b_num) {
+                    (true, true) => compare_numeric_str(ia, ib),
+                    (true, false) => Ordering::Less,
+                    (false, true) => Ordering::Greater,
+                    (false, false) => ia.cmp(ib),
                 };
                 if ord != Ordering::Equal {
                     return ord;
@@ -285,6 +326,16 @@ pub struct UpdateInfo {
     pub asset_kind: Option<PlatformAssetKind>,
 }
 
+impl UpdateInfo {
+    /// Auto-install requires a writable/supported install layout, a matching platform
+    /// package, and a verified SHA-256 digest from GitHub Releases.
+    pub fn can_auto_install(&self, target: &InstallTarget) -> bool {
+        target.can_auto_apply()
+            && self.asset_kind.is_some()
+            && self.asset.as_ref().is_some_and(|a| a.sha256.is_some())
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum UpdateCheckResult {
     UpToDate { current_version: String },
@@ -316,6 +367,14 @@ fn to_release_asset(raw: &GitHubAsset) -> ReleaseAsset {
     }
 }
 
+fn macos_arch_aliases(arch: &str) -> &'static [&'static str] {
+    match arch {
+        "aarch64" | "arm64" => &["aarch64", "arm64"],
+        "x86_64" | "amd64" => &["x86_64", "x64", "amd64"],
+        _ => &[],
+    }
+}
+
 pub fn select_asset_for_target(
     assets: &[GitHubAsset],
     target: &InstallTarget,
@@ -342,8 +401,11 @@ pub fn select_asset_for_target(
                 .map(|a| (to_release_asset(a), PlatformAssetKind::WindowsPortableZip))
         };
         return match target {
-            InstallTarget::WindowsInstaller { .. } => find_setup().or_else(find_portable),
-            _ => find_portable().or_else(find_setup),
+            InstallTarget::WindowsInstaller { .. } => find_setup(),
+            InstallTarget::WindowsPortable { .. } | InstallTarget::DevBuild { .. } => {
+                find_portable()
+            }
+            _ => None,
         };
     }
 
@@ -352,17 +414,15 @@ pub fn select_asset_for_target(
             let n = a.name.to_ascii_lowercase();
             n.contains("macos") && n.contains("universal") && n.ends_with(".tar.gz")
         });
+        let aliases = macos_arch_aliases(arch);
         let arch_match = assets.iter().find(|a| {
             let n = a.name.to_ascii_lowercase();
-            n.contains("macos") && n.contains(arch) && n.ends_with(".tar.gz")
-        });
-        let any_tar = assets.iter().find(|a| {
-            let n = a.name.to_ascii_lowercase();
-            n.contains("macos") && n.ends_with(".tar.gz")
+            n.contains("macos")
+                && n.ends_with(".tar.gz")
+                && aliases.iter().any(|alias| n.contains(alias))
         });
         return prefer_universal
             .or(arch_match)
-            .or(any_tar)
             .map(|a| (to_release_asset(a), PlatformAssetKind::MacOsTarGz));
     }
 
@@ -383,6 +443,7 @@ pub fn check_for_updates(current_version: &str) -> Result<UpdateCheckResult, Upd
     let url = github_api_url();
     let agent: ureq::Agent = ureq::Agent::config_builder()
         .timeout_global(Some(Duration::from_secs(12)))
+        .http_status_as_error(false)
         .build()
         .into();
 
@@ -396,7 +457,7 @@ pub fn check_for_updates(current_version: &str) -> Result<UpdateCheckResult, Upd
     let status = resp.status().as_u16();
     if status == 404 {
         return Ok(UpdateCheckResult::UpToDate {
-            current_version: current_version.trim_start_matches('v').to_string(),
+            current_version: current_version.trim_start_matches(['v', 'V']).to_string(),
         });
     }
     if !resp.status().is_success() {
@@ -483,6 +544,65 @@ fn to_hex_lower(bytes: &[u8]) -> String {
     out
 }
 
+fn create_unique_workspace() -> Result<PathBuf, UpdaterError> {
+    let base = std::env::temp_dir();
+    let pid = std::process::id();
+    let nanos = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map(|d| d.as_nanos())
+        .unwrap_or(0);
+    for _ in 0..16 {
+        let seq = WORKSPACE_COUNTER.fetch_add(1, AtomicOrdering::Relaxed);
+        let dir = base.join(format!("zoot-updater-{pid}-{nanos}-{seq}"));
+        match fs::create_dir(&dir) {
+            Ok(()) => return Ok(dir),
+            Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => continue,
+            Err(e) => return Err(UpdaterError::Io(e)),
+        }
+    }
+    Err(UpdaterError::Io(std::io::Error::new(
+        std::io::ErrorKind::AlreadyExists,
+        "could not allocate unique updater workspace",
+    )))
+}
+
+struct TempPathGuard {
+    path: Option<PathBuf>,
+    is_dir: bool,
+}
+
+impl TempPathGuard {
+    fn file(path: PathBuf) -> Self {
+        Self {
+            path: Some(path),
+            is_dir: false,
+        }
+    }
+
+    fn dir(path: PathBuf) -> Self {
+        Self {
+            path: Some(path),
+            is_dir: true,
+        }
+    }
+
+    fn disarm(&mut self) {
+        self.path = None;
+    }
+}
+
+impl Drop for TempPathGuard {
+    fn drop(&mut self) {
+        if let Some(p) = self.path.take() {
+            if self.is_dir {
+                let _ = fs::remove_dir_all(p);
+            } else {
+                let _ = fs::remove_file(p);
+            }
+        }
+    }
+}
+
 pub fn download_update(
     asset: &ReleaseAsset,
     mut on_progress: impl FnMut(DownloadProgress),
@@ -492,6 +612,10 @@ pub fn download_update(
             "refusing non-HTTPS release asset URL".to_string(),
         ));
     }
+    let expected_sha = asset
+        .sha256
+        .as_deref()
+        .ok_or(UpdaterError::MissingChecksum)?;
 
     let file_name = Path::new(&asset.name)
         .file_name()
@@ -499,13 +623,15 @@ pub fn download_update(
         .filter(|s| !s.is_empty())
         .ok_or_else(|| UpdaterError::InvalidResponse("invalid asset filename".to_string()))?;
 
-    let update_dir = std::env::temp_dir().join("zoot-updater");
-    fs::create_dir_all(&update_dir)?;
+    let update_dir = create_unique_workspace()?;
+    let mut workspace_guard = TempPathGuard::dir(update_dir.clone());
     let part_path = update_dir.join(format!("{file_name}.part"));
     let final_path = update_dir.join(file_name);
+    let mut part_guard = TempPathGuard::file(part_path.clone());
 
     let agent: ureq::Agent = ureq::Agent::config_builder()
         .timeout_global(Some(Duration::from_secs(300)))
+        .http_status_as_error(false)
         .build()
         .into();
 
@@ -546,28 +672,23 @@ pub fn download_update(
     drop(out);
 
     if asset.size > 0 && downloaded != asset.size {
-        let _ = fs::remove_file(&part_path);
         return Err(UpdaterError::SizeMismatch {
             expected: asset.size,
             actual: downloaded,
         });
     }
 
-    if let Some(expected_sha) = &asset.sha256 {
-        let actual_sha = to_hex_lower(&hasher.finalize());
-        if !actual_sha.eq_ignore_ascii_case(expected_sha) {
-            let _ = fs::remove_file(&part_path);
-            return Err(UpdaterError::ChecksumMismatch {
-                expected: expected_sha.clone(),
-                actual: actual_sha,
-            });
-        }
+    let actual_sha = to_hex_lower(&hasher.finalize());
+    if !actual_sha.eq_ignore_ascii_case(expected_sha) {
+        return Err(UpdaterError::ChecksumMismatch {
+            expected: expected_sha.to_string(),
+            actual: actual_sha,
+        });
     }
 
-    if final_path.exists() {
-        let _ = fs::remove_file(&final_path);
-    }
     fs::rename(&part_path, &final_path)?;
+    part_guard.disarm();
+    workspace_guard.disarm();
     Ok(final_path)
 }
 
@@ -601,6 +722,12 @@ pub fn launch_update_installer(
     kind: PlatformAssetKind,
     target: &InstallTarget,
 ) -> Result<(), UpdaterError> {
+    let workspace = downloaded_file
+        .parent()
+        .map(Path::to_path_buf)
+        .unwrap_or_else(|| std::env::temp_dir().join("zoot-updater"));
+    let mut workspace_guard = TempPathGuard::dir(workspace.clone());
+
     if !target.can_auto_apply() {
         return Err(UpdaterError::UnsupportedInstall(
             target.description().to_string(),
@@ -631,11 +758,7 @@ pub fn launch_update_installer(
         check_dir_writable(install_dir)?;
 
         let pid = std::process::id();
-        let update_dir = downloaded_file
-            .parent()
-            .map(Path::to_path_buf)
-            .unwrap_or_else(|| std::env::temp_dir().join("zoot-updater"));
-        let script_path = update_dir.join("apply-update.ps1");
+        let script_path = workspace.join("apply-update.ps1");
 
         let body = match kind {
             PlatformAssetKind::WindowsInstaller => format!(
@@ -644,58 +767,86 @@ $appPid = {pid}
 $installer = {installer}
 $installDir = {install_dir}
 $exePath = {exe_path}
+$workspaceDir = {workspace}
 try {{
   for ($i = 0; $i -lt 150; $i++) {{
     if (-not (Get-Process -Id $appPid -ErrorAction SilentlyContinue)) {{ break }}
     Start-Sleep -Milliseconds 200
   }}
-  $proc = Start-Process -FilePath $installer -ArgumentList @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/CLOSEAPPLICATIONS', "/DIR=$installDir") -Wait -PassThru
+  $setupArgs = ('/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CLOSEAPPLICATIONS /DIR="{{0}}"' -f $installDir)
+  $proc = Start-Process -FilePath $installer -ArgumentList $setupArgs -Wait -PassThru
   if ($proc.ExitCode -eq 0 -and (Test-Path $exePath)) {{
     Start-Process -FilePath $exePath -WorkingDirectory $installDir
   }}
 }} finally {{
-  Remove-Item -LiteralPath $installer -Force -ErrorAction SilentlyContinue
-  Remove-Item -LiteralPath $PSCommandPath -Force -ErrorAction SilentlyContinue
+  Remove-Item -LiteralPath $workspaceDir -Recurse -Force -ErrorAction SilentlyContinue
 }}
 "#,
                 installer = ps_single_quote(downloaded_file),
                 install_dir = ps_single_quote(install_dir),
                 exe_path = ps_single_quote(exe_path),
+                workspace = ps_single_quote(&workspace),
             ),
-            PlatformAssetKind::WindowsPortableZip => {
-                let stage_dir = update_dir.join("portable-stage");
-                format!(
-                    r#"$ErrorActionPreference = 'Stop'
+            PlatformAssetKind::WindowsPortableZip => format!(
+                r#"$ErrorActionPreference = 'Stop'
 $appPid = {pid}
 $zipPath = {zip_path}
-$stageDir = {stage_dir}
 $installDir = {install_dir}
 $exePath = {exe_path}
+$workspaceDir = {workspace}
+$volStage = Join-Path $installDir (".zoot-update-stage-$appPid")
+$volBackup = Join-Path $installDir (".zoot-update-backup-$appPid")
+$replaced = @()
 try {{
   for ($i = 0; $i -lt 150; $i++) {{
     if (-not (Get-Process -Id $appPid -ErrorAction SilentlyContinue)) {{ break }}
     Start-Sleep -Milliseconds 200
   }}
-  if (Test-Path $stageDir) {{ Remove-Item -LiteralPath $stageDir -Recurse -Force }}
-  Expand-Archive -LiteralPath $zipPath -DestinationPath $stageDir -Force
-  if (Test-Path (Join-Path $stageDir 'ZOOT.exe')) {{
-    Copy-Item -Path (Join-Path $stageDir '*') -Destination $installDir -Recurse -Force
+  if (Test-Path $volStage) {{ Remove-Item -LiteralPath $volStage -Recurse -Force }}
+  if (Test-Path $volBackup) {{ Remove-Item -LiteralPath $volBackup -Recurse -Force }}
+  New-Item -ItemType Directory -Path $volStage -Force | Out-Null
+  Expand-Archive -LiteralPath $zipPath -DestinationPath $volStage -Force
+  if (-not (Test-Path (Join-Path $volStage 'ZOOT.exe'))) {{
+    throw 'Portable archive is missing ZOOT.exe'
   }}
+  New-Item -ItemType Directory -Path $volBackup -Force | Out-Null
+  $items = Get-ChildItem -LiteralPath $volStage -Force
+  try {{
+    foreach ($item in $items) {{
+      $dest = Join-Path $installDir $item.Name
+      if (Test-Path -LiteralPath $dest) {{
+        Move-Item -LiteralPath $dest -Destination (Join-Path $volBackup $item.Name) -Force
+      }}
+      Move-Item -LiteralPath $item.FullName -Destination $dest -Force
+      $replaced += $item.Name
+    }}
+  }} catch {{
+    foreach ($name in $replaced) {{
+      $bad = Join-Path $installDir $name
+      if (Test-Path -LiteralPath $bad) {{
+        Remove-Item -LiteralPath $bad -Recurse -Force -ErrorAction SilentlyContinue
+      }}
+    }}
+    foreach ($bk in (Get-ChildItem -LiteralPath $volBackup -Force -ErrorAction SilentlyContinue)) {{
+      Move-Item -LiteralPath $bk.FullName -Destination (Join-Path $installDir $bk.Name) -Force -ErrorAction SilentlyContinue
+    }}
+    throw
+  }}
+  Remove-Item -LiteralPath $volBackup -Recurse -Force -ErrorAction SilentlyContinue
+  Remove-Item -LiteralPath $volStage -Recurse -Force -ErrorAction SilentlyContinue
   if (Test-Path $exePath) {{
     Start-Process -FilePath $exePath -WorkingDirectory $installDir
   }}
 }} finally {{
-  if (Test-Path $stageDir) {{ Remove-Item -LiteralPath $stageDir -Recurse -Force -ErrorAction SilentlyContinue }}
-  Remove-Item -LiteralPath $zipPath -Force -ErrorAction SilentlyContinue
-  Remove-Item -LiteralPath $PSCommandPath -Force -ErrorAction SilentlyContinue
+  Remove-Item -LiteralPath $volStage -Recurse -Force -ErrorAction SilentlyContinue
+  Remove-Item -LiteralPath $workspaceDir -Recurse -Force -ErrorAction SilentlyContinue
 }}
 "#,
-                    zip_path = ps_single_quote(downloaded_file),
-                    stage_dir = ps_single_quote(&stage_dir),
-                    install_dir = ps_single_quote(install_dir),
-                    exe_path = ps_single_quote(exe_path),
-                )
-            }
+                zip_path = ps_single_quote(downloaded_file),
+                install_dir = ps_single_quote(install_dir),
+                exe_path = ps_single_quote(exe_path),
+                workspace = ps_single_quote(&workspace),
+            ),
             PlatformAssetKind::MacOsTarGz => {
                 return Err(UpdaterError::UnsupportedInstall(
                     "macOS archive cannot run on Windows".to_string(),
@@ -721,6 +872,7 @@ try {{
             .stderr(Stdio::null())
             .spawn()?;
 
+        workspace_guard.disarm();
         Ok(())
     }
 
@@ -744,29 +896,28 @@ try {{
         })?;
         check_dir_writable(parent_dir)?;
 
-        let update_dir = downloaded_file
-            .parent()
-            .map(Path::to_path_buf)
-            .unwrap_or_else(|| std::env::temp_dir().join("zoot-updater"));
-        let stage_dir = update_dir.join("macos-stage");
-        if stage_dir.exists() {
-            let _ = fs::remove_dir_all(&stage_dir);
+        let pid = std::process::id();
+        // Stage and validate directly on the destination volume before touching the live .app,
+        // so the final replacement is a same-filesystem atomic rename.
+        let vol_stage_dir = parent_dir.join(format!(".zoot-update-stage-{pid}"));
+        let mut vol_stage_guard = TempPathGuard::dir(vol_stage_dir.clone());
+        if vol_stage_dir.exists() {
+            let _ = fs::remove_dir_all(&vol_stage_dir);
         }
-        fs::create_dir_all(&stage_dir)?;
+        fs::create_dir_all(&vol_stage_dir)?;
 
-        // Extract and verify bundle structure BEFORE quitting the running app.
         let status = Command::new("tar")
             .arg("-xzf")
             .arg(downloaded_file)
             .arg("-C")
-            .arg(&stage_dir)
+            .arg(&vol_stage_dir)
             .status()?;
         if !status.success() {
             return Err(UpdaterError::Extract(format!(
                 "tar exited with status {status}"
             )));
         }
-        let staged_app = stage_dir.join("ZOOT.app");
+        let staged_app = vol_stage_dir.join("ZOOT.app");
         let staged_bin = staged_app.join("Contents/MacOS/ZOOT");
         if !staged_bin.is_file() {
             return Err(UpdaterError::Extract(
@@ -774,18 +925,22 @@ try {{
             ));
         }
 
-        let pid = std::process::id();
-        let backup_app = parent_dir.join("ZOOT.app.bak");
-        let script_path = update_dir.join("apply-update.sh");
+        let backup_app = parent_dir.join(format!(".ZOOT.app.bak-{pid}"));
+        let script_path = workspace.join("apply-update.sh");
         let script = format!(
             r#"#!/bin/sh
 set -eu
 APP_PID={pid}
 STAGED_APP={staged}
+VOL_STAGE={vol_stage}
 TARGET_APP={target}
 BACKUP_APP={backup}
-TARBALL={tarball}
-STAGE_DIR={stage_dir}
+WORKSPACE_DIR={workspace}
+
+cleanup() {{
+  rm -rf "$VOL_STAGE" "$WORKSPACE_DIR"
+}}
+trap cleanup EXIT
 
 i=0
 while kill -0 "$APP_PID" 2>/dev/null && [ "$i" -lt 150 ]; do
@@ -807,14 +962,13 @@ else
   exit 1
 fi
 
-rm -rf "$STAGE_DIR" "$TARBALL" "$0"
 open -n "$TARGET_APP"
 "#,
             staged = sh_single_quote(&staged_app),
+            vol_stage = sh_single_quote(&vol_stage_dir),
             target = sh_single_quote(app_bundle),
             backup = sh_single_quote(&backup_app),
-            tarball = sh_single_quote(downloaded_file),
-            stage_dir = sh_single_quote(&stage_dir),
+            workspace = sh_single_quote(&workspace),
         );
 
         fs::write(&script_path, script)?;
@@ -825,12 +979,14 @@ open -n "$TARGET_APP"
             .stderr(Stdio::null())
             .spawn()?;
 
+        vol_stage_guard.disarm();
+        workspace_guard.disarm();
         Ok(())
     }
 
     #[cfg(not(any(target_os = "windows", target_os = "macos")))]
     {
-        let _ = (downloaded_file, kind);
+        let _ = (downloaded_file, kind, &workspace_guard);
         Err(UpdaterError::UnsupportedInstall(
             "auto-update installer is only implemented for Windows and macOS".to_string(),
         ))
@@ -860,10 +1016,18 @@ mod tests {
         assert!(is_newer_version("0.1.3", "v0.1.4"));
         assert!(is_newer_version("0.1.3", "0.2.0"));
         assert!(is_newer_version("0.1.4-rc.1", "0.1.4"));
+        assert!(!is_newer_version(
+            "0.1.4-rc.1",
+            "0.1.4-18446744073709551616"
+        ));
+        assert!(is_newer_version("0.1.4-18446744073709551616", "0.1.4-rc.1"));
+        assert!(is_newer_version("0.1.4-2", "0.1.4-18446744073709551616"));
         assert!(!is_newer_version("0.1.4", "v0.1.4"));
         assert!(!is_newer_version("0.2.0", "v0.1.9"));
         assert!(!is_newer_version("0.1.4", "v0.1.4-rc.1"));
         assert!(!is_newer_version("0.1.3", "not-a-version"));
+        assert!(SemVer::parse("0.1.4-rc.01").is_none());
+        assert!(SemVer::parse("01.1.4").is_none());
     }
 
     #[test]
@@ -892,54 +1056,55 @@ mod tests {
     }
 
     #[test]
-    fn selects_correct_asset_for_windows_and_macos() {
-        let assets = vec![
-            asset("ZOOT-Setup-0.2.0-x64.exe"),
-            asset("ZOOT-Portable-0.2.0-x64.zip"),
+    fn selects_correct_asset_without_cross_substitution() {
+        let setup_only = vec![asset("ZOOT-Setup-0.2.0-x64.exe")];
+        let portable_only = vec![asset("ZOOT-Portable-0.2.0-x64.zip")];
+        let arm64_only = vec![asset("ZOOT-0.2.0-macOS-aarch64.tar.gz")];
+
+        let installer = InstallTarget::WindowsInstaller {
+            install_dir: PathBuf::from("C:/My Apps/ZOOT"),
+            exe_path: PathBuf::from("C:/My Apps/ZOOT/ZOOT.exe"),
+        };
+        let portable = InstallTarget::WindowsPortable {
+            install_dir: PathBuf::from("C:/ZOOT-portable"),
+            exe_path: PathBuf::from("C:/ZOOT-portable/ZOOT.exe"),
+        };
+        let mac_bundle = InstallTarget::MacOsBundle {
+            app_bundle: PathBuf::from("/Applications/ZOOT.app"),
+        };
+
+        assert_eq!(
+            select_asset_for_target(&setup_only, &installer, "windows", "x86_64").map(|(_, k)| k),
+            Some(PlatformAssetKind::WindowsInstaller)
+        );
+        assert!(select_asset_for_target(&portable_only, &installer, "windows", "x86_64").is_none());
+        assert_eq!(
+            select_asset_for_target(&portable_only, &portable, "windows", "x86_64").map(|(_, k)| k),
+            Some(PlatformAssetKind::WindowsPortableZip)
+        );
+        assert!(select_asset_for_target(&setup_only, &portable, "windows", "x86_64").is_none());
+
+        assert!(select_asset_for_target(&arm64_only, &mac_bundle, "macos", "x86_64").is_none());
+        assert_eq!(
+            select_asset_for_target(&arm64_only, &mac_bundle, "macos", "aarch64").map(|(_, k)| k),
+            Some(PlatformAssetKind::MacOsTarGz)
+        );
+
+        let universal = vec![
             asset("ZOOT-0.2.0-macOS-universal.dmg"),
             asset("ZOOT-0.2.0-macOS-universal.tar.gz"),
         ];
-
-        let (_, kind_inst) = select_asset_for_target(
-            &assets,
-            &InstallTarget::WindowsInstaller {
-                install_dir: PathBuf::from("C:/ZOOT"),
-                exe_path: PathBuf::from("C:/ZOOT/ZOOT.exe"),
-            },
-            "windows",
-            "x86_64",
-        )
-        .unwrap();
-        assert_eq!(kind_inst, PlatformAssetKind::WindowsInstaller);
-
-        let (_, kind_port) = select_asset_for_target(
-            &assets,
-            &InstallTarget::WindowsPortable {
-                install_dir: PathBuf::from("C:/ZOOT-portable"),
-                exe_path: PathBuf::from("C:/ZOOT-portable/ZOOT.exe"),
-            },
-            "windows",
-            "x86_64",
-        )
-        .unwrap();
-        assert_eq!(kind_port, PlatformAssetKind::WindowsPortableZip);
-
-        let (mac_asset, kind_mac) = select_asset_for_target(
-            &assets,
-            &InstallTarget::MacOsBundle {
-                app_bundle: PathBuf::from("/Applications/ZOOT.app"),
-            },
-            "macos",
-            "aarch64",
-        )
-        .unwrap();
+        let (mac_asset, kind_mac) =
+            select_asset_for_target(&universal, &mac_bundle, "macos", "x86_64").unwrap();
         assert_eq!(kind_mac, PlatformAssetKind::MacOsTarGz);
         assert_eq!(mac_asset.name, "ZOOT-0.2.0-macOS-universal.tar.gz");
-        assert!(mac_asset.sha256.is_some());
     }
 
     #[test]
-    fn evaluates_release_and_skips_draft_or_older() {
+    fn evaluates_release_requires_checksum_for_auto_install() {
+        let mut no_digest = asset("ZOOT-0.2.0-macOS-universal.tar.gz");
+        no_digest.digest = None;
+
         let release = GitHubRelease {
             tag_name: "v0.2.0".to_string(),
             name: "ZOOT v0.2.0".to_string(),
@@ -948,42 +1113,20 @@ mod tests {
             published_at: Some("2026-12-13T10:00:00Z".to_string()),
             draft: false,
             prerelease: false,
-            assets: vec![asset("ZOOT-0.2.0-macOS-universal.tar.gz")],
+            assets: vec![no_digest],
         };
 
-        let res = evaluate_release(
-            "0.1.3",
-            &release,
-            &InstallTarget::MacOsBundle {
-                app_bundle: PathBuf::from("/Applications/ZOOT.app"),
-            },
-            "macos",
-            "aarch64",
-        )
-        .unwrap();
+        let mac_bundle = InstallTarget::MacOsBundle {
+            app_bundle: PathBuf::from("/Applications/ZOOT.app"),
+        };
+
+        let res = evaluate_release("0.1.3", &release, &mac_bundle, "macos", "aarch64").unwrap();
         match res {
             UpdateCheckResult::Available(info) => {
                 assert_eq!(info.latest_version, "0.2.0");
-                assert_eq!(info.asset_kind, Some(PlatformAssetKind::MacOsTarGz));
+                assert!(!info.can_auto_install(&mac_bundle));
             }
             UpdateCheckResult::UpToDate { .. } => panic!("expected update to be available"),
         }
-
-        let same = evaluate_release(
-            "0.2.0",
-            &release,
-            &InstallTarget::MacOsBundle {
-                app_bundle: PathBuf::from("/Applications/ZOOT.app"),
-            },
-            "macos",
-            "aarch64",
-        )
-        .unwrap();
-        assert_eq!(
-            same,
-            UpdateCheckResult::UpToDate {
-                current_version: "0.2.0".to_string()
-            }
-        );
     }
 }

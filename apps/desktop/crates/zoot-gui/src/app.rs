@@ -1229,10 +1229,20 @@ impl eframe::App for ZootApp {
                                     .small(),
                             );
 
+                            let can_install = info.can_auto_install(&self.updater.target);
+                            if !can_install {
+                                let hint = if !self.updater.target.can_auto_apply() {
+                                    "In-place auto-update is disabled for this install layout. Download the release manually on GitHub."
+                                } else if info.asset.is_none() || info.asset_kind.is_none() {
+                                    "No matching installer/archive for this installation type is attached to this release yet."
+                                } else {
+                                    "Release asset is missing a SHA-256 digest; open GitHub to verify and download manually."
+                                };
+                                ui.label(RichText::new(hint).color(p.warning).small());
+                            }
+
                             ui.add_space(6.0);
                             ui.horizontal_wrapped(|ui| {
-                                let can_install = info.asset.is_some()
-                                    && self.updater.target.can_auto_apply();
                                 ui.add_enabled_ui(can_install, |ui| {
                                     if primary_button(ui, p, "Download & Install").clicked() {
                                         trigger_install = true;

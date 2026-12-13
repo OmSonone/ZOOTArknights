@@ -627,16 +627,19 @@ pub fn show_profile(
                 ui.horizontal(|ui| {
                     ui.label(semibold_text("App Updates", 16.0, p.text));
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                        let (bg, fg) = match &updater.status {
-                            UpdateStatus::UpToDate => (p.success_soft, p.success),
-                            UpdateStatus::Available(_)
-                            | UpdateStatus::Checking
-                            | UpdateStatus::Downloading { .. }
-                            | UpdateStatus::Installing(_) => (p.accent_soft, p.accent_text),
-                            UpdateStatus::Error(_) => (p.warning_soft, p.warning),
-                            UpdateStatus::Idle => (p.bg_sunken, p.text_soft),
+                        let (bg, fg) = if updater.is_checking {
+                            (p.accent_soft, p.accent_text)
+                        } else {
+                            match &updater.status {
+                                UpdateStatus::UpToDate => (p.success_soft, p.success),
+                                UpdateStatus::Available(_)
+                                | UpdateStatus::Downloading { .. }
+                                | UpdateStatus::Installing(_) => (p.accent_soft, p.accent_text),
+                                UpdateStatus::Error(_) => (p.warning_soft, p.warning),
+                                UpdateStatus::Idle => (p.bg_sunken, p.text_soft),
+                            }
                         };
-                        badge_pill(ui, updater.status.badge_label(), bg, fg);
+                        badge_pill(ui, updater.badge_label(), bg, fg);
                     });
                 });
                 ui.add_space(4.0);
@@ -652,23 +655,35 @@ pub fn show_profile(
 
                 match &updater.status {
                     UpdateStatus::Available(info) => {
+                        let can_install = info.can_auto_install(&updater.target);
                         neu_well(p).show(ui, |ui| {
                             ui.set_width((inner_w - 20.0).max(200.0));
-                            ui.label(semibold_text(
-                                format!(
-                                    "ZOOT v{} is ready to install",
-                                    info.latest_version
-                                ),
-                                14.0,
-                                p.accent_text,
-                            ));
+                            let heading = if can_install {
+                                format!("ZOOT v{} is ready to install", info.latest_version)
+                            } else {
+                                format!("ZOOT v{} is available on GitHub", info.latest_version)
+                            };
+                            ui.label(semibold_text(heading, 14.0, p.accent_text));
                             if let Some(asset) = &info.asset {
+                                let sha_note = if asset.sha256.is_some() {
+                                    ""
+                                } else {
+                                    " · missing SHA-256 digest"
+                                };
                                 ui.label(
                                     RichText::new(format!(
-                                        "{} ({})",
+                                        "{} ({}){sha_note}",
                                         asset.name,
                                         format_bytes(asset.size)
                                     ))
+                                    .color(p.text_soft)
+                                    .small(),
+                                );
+                            } else {
+                                ui.label(
+                                    RichText::new(
+                                        "No auto-update package matches this installation type.",
+                                    )
                                     .color(p.text_soft)
                                     .small(),
                                 );
@@ -693,6 +708,13 @@ pub fn show_profile(
                     _ => {}
                 }
 
+                if let Some(err) = &updater.check_error
+                    && !matches!(updater.status, UpdateStatus::Error(_))
+                {
+                    ui.label(RichText::new(err).color(p.warning).small());
+                    ui.add_space(4.0);
+                }
+
                 let mut auto_chk = auto_check_updates;
                 if neu_switch_row(
                     ui,
@@ -708,21 +730,21 @@ pub fn show_profile(
 
                 ui.add_space(8.0);
                 ui.horizontal_wrapped(|ui| {
-                    let busy = updater.status.is_busy();
+                    let busy = updater.is_busy();
                     ui.add_enabled_ui(!busy, |ui| {
                         if secondary_button(ui, p, "Check for Updates").clicked() {
                             action = ProfileAction::CheckUpdates;
                         }
                     });
-                    if let UpdateStatus::Available(info) = &updater.status
-                        && primary_button(
-                            ui,
-                            p,
-                            format!("Install v{}…", info.latest_version),
-                        )
-                        .clicked()
-                    {
-                        action = ProfileAction::OpenUpdateModal;
+                    if let UpdateStatus::Available(info) = &updater.status {
+                        let btn_label = if info.can_auto_install(&updater.target) {
+                            format!("Install v{}…", info.latest_version)
+                        } else {
+                            format!("View v{}…", info.latest_version)
+                        };
+                        if primary_button(ui, p, btn_label).clicked() {
+                            action = ProfileAction::OpenUpdateModal;
+                        }
                     }
                 });
             });
