@@ -9,7 +9,7 @@ MANIFEST="${DESKTOP_DIR}/Cargo.toml"
 
 if [[ -z "${VERSION}" ]]; then
   VERSION="$(sed -n 's/^version *= *"\([^"]*\)".*/\1/p' "${MANIFEST}" | head -n 1)"
-  VERSION="${VERSION:-0.1.2}"
+  VERSION="${VERSION:-0.1.3}"
 fi
 VERSION="${VERSION#v}"
 
