@@ -189,6 +189,10 @@ def select_target_bundles(ab_infos: list[dict]) -> list[tuple[str, str]]:
             selected.append(("classes", name))
         elif name == "arts/specialized_hub.ab":
             selected.append(("rank", name))
+        elif name == "arts/number_hub.ab":
+            selected.append(("rank_num", name))
+        elif name == "ui/pages/uni_equip_page.ab":
+            selected.append(("equip_stage", name))
         elif name == "arts/elite_hub.ab":
             selected.append(("elite", name))
         elif name == "arts/potential_hub.ab":
@@ -196,39 +200,56 @@ def select_target_bundles(ab_infos: list[dict]) -> list[tuple[str, str]]:
     return selected
 
 
+def safe_stem(name: str) -> str:
+    return (
+        name.replace("#", "_")
+        .replace("+", "p")
+        .replace("[", "_")
+        .replace("]", "_")
+        .replace(" ", "_")
+        .replace("'", "_")
+    )
+
+
 def target_rel_path(category: str, sprite_name: str, needed: dict[str, set[str]] | None) -> str | None:
     if category == "avatars":
         if needed and sprite_name not in needed["avatars"]:
             return None
-        return f"avatars/{sprite_name}.webp"
+        return f"avatars/{safe_stem(sprite_name)}.webp"
     if category == "skills":
         clean = sprite_name[len("skill_icon_") :] if sprite_name.startswith("skill_icon_") else sprite_name
         if needed and clean not in needed["skills"]:
             return None
-        return f"skills/{clean}.webp"
+        return f"skills/{safe_stem(clean)}.webp"
     if category == "items":
         if needed and sprite_name not in needed["items"]:
             return None
-        return f"items/{sprite_name}.webp"
+        return f"items/{safe_stem(sprite_name)}.webp"
     if category == "equip_img":
         if needed and sprite_name not in needed["equip_img"]:
             return None
-        return f"equip/{sprite_name}.webp"
+        return f"equip/{safe_stem(sprite_name)}.webp"
     if category == "equip_type":
         low = sprite_name.lower()
         if needed and low not in needed["equip_type"]:
             return None
-        return f"equip/{low}.webp"
+        return f"equip/{safe_stem(low)}.webp"
     if category == "subclass":
         if needed and sprite_name not in needed["subclass"]:
             return None
-        return f"subclass/{sprite_name}.webp"
+        return f"subclass/{safe_stem(sprite_name)}.webp"
     if category == "classes":
         cls = CLASS_MAP.get(sprite_name)
         return f"classes/class_{cls}.webp" if cls else None
     if category == "rank":
         m = re.fullmatch(r"specialized_([123])", sprite_name)
         return f"rank/m-{m.group(1)}.webp" if m else None
+    if category == "rank_num":
+        m = re.fullmatch(r"solid_([1-7])", sprite_name)
+        return f"rank/{m.group(1)}.webp" if m else None
+    if category == "equip_stage":
+        m = re.fullmatch(r"(?:img_)?(stg[123])", sprite_name)
+        return f"equip/img_{m.group(1)}.webp" if m else None
     if category == "elite":
         m = re.fullmatch(r"elite_([012])", sprite_name)
         return f"elite/{m.group(1)}_s_box.webp" if m else None

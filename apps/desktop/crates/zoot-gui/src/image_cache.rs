@@ -7,8 +7,10 @@ use std::fs;
 use std::path::PathBuf;
 use std::sync::{Arc, Condvar, Mutex, OnceLock, mpsc};
 use std::time::Duration;
+use zoot_core::cloud::discover_supabase_config;
 
-const DEFAULT_CDN_BASE: &str = "https://d3gqz3mx7fd4v.cloudfront.net/images";
+const DEFAULT_CDN_BASE: &str =
+    "https://kjaqndxaluanpaaijtge.supabase.co/storage/v1/object/public/game-assets/images";
 
 fn cdn_base() -> &'static str {
     static BASE: OnceLock<String> = OnceLock::new();
@@ -18,10 +20,18 @@ fn cdn_base() -> &'static str {
         {
             return v.trim().trim_end_matches('/').to_string();
         }
-        option_env!("ZOOT_BUNDLED_CDN_BASE")
-            .unwrap_or(DEFAULT_CDN_BASE)
-            .trim_end_matches('/')
-            .to_string()
+        if let Some(bundled) = option_env!("ZOOT_BUNDLED_CDN_BASE")
+            && !bundled.trim().is_empty()
+        {
+            return bundled.trim().trim_end_matches('/').to_string();
+        }
+        if let Some(cfg) = discover_supabase_config() {
+            return format!(
+                "{}/storage/v1/object/public/game-assets/images",
+                cfg.url.trim_end_matches('/')
+            );
+        }
+        DEFAULT_CDN_BASE.to_string()
     })
 }
 
@@ -29,12 +39,8 @@ fn encode_asset_id(value: &str) -> String {
     let mut out = String::with_capacity(value.len());
     for ch in value.chars() {
         match ch {
-            '#' => out.push_str("%23"),
-            '+' => out.push_str("%2B"),
-            '[' => out.push_str("%5B"),
-            ']' => out.push_str("%5D"),
-            ' ' => out.push_str("%20"),
-            '\'' => out.push_str("%27"),
+            '#' | '[' | ']' | ' ' | '\'' => out.push('_'),
+            '+' => out.push('p'),
             _ => out.push(ch),
         }
     }

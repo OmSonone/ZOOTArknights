@@ -1,14 +1,7 @@
 import { CDN_BASE } from "./constants";
 
-/** Encode the characters that appear in Arknights asset ids and break URLs. */
-const enc = (value: string): string =>
-  value
-    .replace(/#/g, "%23")
-    .replace(/\+/g, "%2B")
-    .replace(/\[/g, "%5B")
-    .replace(/\]/g, "%5D")
-    .replace(/ /g, "%20")
-    .replace(/'/g, "%27");
+/** Sanitize asset ids to match ZOOT Supabase Storage WebP filenames. */
+const enc = (value: string): string => value.replace(/[#[\] ']/g, "_").replace(/\+/g, "p");
 
 const url = (path: string): string => `${CDN_BASE}/${path}`;
 
