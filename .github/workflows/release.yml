@@ -56,12 +56,19 @@ jobs:
         run: |
           $tag = if ("${{ github.event_name }}" -eq "workflow_dispatch") { "${{ inputs.tag }}" } else { "${{ github.ref_name }}" }
           $hasSupabase = (-not [string]::IsNullOrWhiteSpace($env:VITE_SUPABASE_URL)) -and (-not [string]::IsNullOrWhiteSpace($env:VITE_SUPABASE_ANON_KEY))
+          if ($hasSupabase -or "${{ github.event_name }}" -eq "workflow_dispatch") {
+            "should_upload=true" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+            exit 0
+          }
           $hasExisting = $false
           try {
             $json = gh release view $tag --json assets 2>$null | ConvertFrom-Json
-            if ($json -and $json.assets -and $json.assets.Count -gt 0) { $hasExisting = $true }
+            if ($LASTEXITCODE -eq 0 -and $json -and $json.assets -and $json.assets.Count -gt 0) {
+              $hasExisting = $true
+            }
           } catch {}
-          if (-not $hasSupabase -and $hasExisting -and "${{ github.event_name }}" -ne "workflow_dispatch") {
+          $global:LASTEXITCODE = 0
+          if ($hasExisting) {
             "should_upload=false" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
           } else {
             "should_upload=true" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
