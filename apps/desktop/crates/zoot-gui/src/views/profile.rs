@@ -2,8 +2,11 @@ use crate::cloud_sync::{CloudController, CloudStatus};
 use crate::image_cache::{ImageCache, avatar_url};
 use crate::theme::{
     Palette, ThemeMode, badge_pill, compact_button, danger_button, field_label, neu_button,
-    neu_card, neu_divider, neu_input, neu_well, primary_button, rarity_color, secondary_button,
-    seg_pill, semibold_text,
+    neu_card, neu_divider, neu_input, neu_switch_row, neu_well, primary_button, progress_bar,
+    rarity_color, secondary_button, seg_pill, semibold_text,
+};
+use crate::updater_ui::{
+    CURRENT_VERSION, UpdateController, UpdateStatus, format_bytes, format_download_progress,
 };
 use crate::views::roster::paint_portrait;
 use eframe::egui::{self, Margin, RichText, Vec2};
@@ -37,6 +40,9 @@ pub enum ProfileAction {
     CloudCompleteManual(String),
     CloudSyncNow,
     CloudSignOut,
+    CheckUpdates,
+    OpenUpdateModal,
+    ToggleAutoUpdates(bool),
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -47,6 +53,8 @@ pub fn show_profile(
     data: &GameData,
     images: &mut ImageCache,
     cloud: &CloudController,
+    updater: &UpdateController,
+    auto_check_updates: bool,
     save_path: Option<&Path>,
     has_custom_save_path: bool,
     p: Palette,
@@ -607,6 +615,114 @@ pub fn show_profile(
                         } else {
                             view_state.reset_armed = true;
                         }
+                    }
+                });
+            });
+
+            ui.add_space(12.0);
+
+            // 4. App Updates Card (GitHub Releases in-app updater)
+            neu_card(p).show(ui, |ui| {
+                ui.set_width(inner_w);
+                ui.horizontal(|ui| {
+                    ui.label(semibold_text("App Updates", 16.0, p.text));
+                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                        let (bg, fg) = match &updater.status {
+                            UpdateStatus::UpToDate => (p.success_soft, p.success),
+                            UpdateStatus::Available(_)
+                            | UpdateStatus::Checking
+                            | UpdateStatus::Downloading { .. }
+                            | UpdateStatus::Installing(_) => (p.accent_soft, p.accent_text),
+                            UpdateStatus::Error(_) => (p.warning_soft, p.warning),
+                            UpdateStatus::Idle => (p.bg_sunken, p.text_soft),
+                        };
+                        badge_pill(ui, updater.status.badge_label(), bg, fg);
+                    });
+                });
+                ui.add_space(4.0);
+                ui.label(
+                    RichText::new(format!(
+                        "Installed v{CURRENT_VERSION} · {}",
+                        updater.target.description()
+                    ))
+                    .color(p.text_soft)
+                    .small(),
+                );
+                ui.add_space(6.0);
+
+                match &updater.status {
+                    UpdateStatus::Available(info) => {
+                        neu_well(p).show(ui, |ui| {
+                            ui.set_width((inner_w - 20.0).max(200.0));
+                            ui.label(semibold_text(
+                                format!(
+                                    "ZOOT v{} is ready to install",
+                                    info.latest_version
+                                ),
+                                14.0,
+                                p.accent_text,
+                            ));
+                            if let Some(asset) = &info.asset {
+                                ui.label(
+                                    RichText::new(format!(
+                                        "{} ({})",
+                                        asset.name,
+                                        format_bytes(asset.size)
+                                    ))
+                                    .color(p.text_soft)
+                                    .small(),
+                                );
+                            }
+                        });
+                        ui.add_space(6.0);
+                    }
+                    UpdateStatus::Downloading {
+                        info,
+                        downloaded,
+                        total,
+                    } => {
+                        let (frac, lbl) =
+                            format_download_progress(&info.latest_version, *downloaded, *total);
+                        progress_bar(ui, p, frac, lbl, None);
+                        ui.add_space(6.0);
+                    }
+                    UpdateStatus::Error(err) => {
+                        ui.label(RichText::new(err).color(p.warning).small());
+                        ui.add_space(4.0);
+                    }
+                    _ => {}
+                }
+
+                let mut auto_chk = auto_check_updates;
+                if neu_switch_row(
+                    ui,
+                    p,
+                    &mut auto_chk,
+                    "Check for updates on startup",
+                    "Checks GitHub Releases automatically without interrupting your session.",
+                )
+                .changed()
+                {
+                    action = ProfileAction::ToggleAutoUpdates(auto_chk);
+                }
+
+                ui.add_space(8.0);
+                ui.horizontal_wrapped(|ui| {
+                    let busy = updater.status.is_busy();
+                    ui.add_enabled_ui(!busy, |ui| {
+                        if secondary_button(ui, p, "Check for Updates").clicked() {
+                            action = ProfileAction::CheckUpdates;
+                        }
+                    });
+                    if let UpdateStatus::Available(info) = &updater.status
+                        && primary_button(
+                            ui,
+                            p,
+                            format!("Install v{}…", info.latest_version),
+                        )
+                        .clicked()
+                    {
+                        action = ProfileAction::OpenUpdateModal;
                     }
                 });
             });

@@ -38,6 +38,7 @@ pub struct DesktopPrefs {
     pub material_tab: String,
     pub only_missing: bool,
     pub sidebar_collapsed: bool,
+    pub auto_check_updates: bool,
 }
 
 impl Default for DesktopPrefs {
@@ -51,6 +52,7 @@ impl Default for DesktopPrefs {
             material_tab: "farm".to_string(),
             only_missing: false,
             sidebar_collapsed: false,
+            auto_check_updates: true,
         }
     }
 }

@@ -5,6 +5,7 @@ mod cloud_sync;
 mod deep_link;
 mod image_cache;
 mod theme;
+mod updater_ui;
 mod views;
 
 use app::ZootApp;
