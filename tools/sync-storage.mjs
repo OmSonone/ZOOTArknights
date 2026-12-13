@@ -57,6 +57,18 @@ function sha256(buf) {
   return crypto.createHash("sha256").update(buf).digest("hex");
 }
 
+const MAX_RETRIES = 5;
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function summarizeErrorBody(raw) {
+  const titleMatch = raw.match(/<title>([^<]+)<\/title>/i);
+  if (titleMatch) return titleMatch[1].trim();
+  return raw.replace(/\s+/g, " ").trim().slice(0, 240);
+}
+
 async function uploadFile(bucket, objectPath, filePath, contentType) {
   const buf = fs.readFileSync(filePath);
   const digest = sha256(buf);
@@ -66,70 +78,93 @@ async function uploadFile(bucket, objectPath, filePath, contentType) {
   }
 
   const endpoint = `${SUPABASE_URL}/storage/v1/object/${bucket}/${objectPath.split("/").map(encodeURIComponent).join("/")}`;
-  const res = await fetch(endpoint, {
-    method: "PUT",
-    headers: {
-      Authorization: `Bearer ${SERVICE_KEY}`,
-      apikey: SERVICE_KEY,
-      "Content-Type": contentType,
-      "x-upsert": "true",
-      "Cache-Control": bucket === "game-assets" ? "public, max-age=31536000, immutable" : "public, max-age=300",
-    },
-    body: buf,
-  });
+  let lastError = null;
+  for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
+    try {
+      const res = await fetch(endpoint, {
+        method: "PUT",
+        headers: {
+          Authorization: `Bearer ${SERVICE_KEY}`,
+          apikey: SERVICE_KEY,
+          "Content-Type": contentType,
+          "x-upsert": "true",
+          "Cache-Control": bucket === "game-assets" ? "public, max-age=31536000, immutable" : "public, max-age=300",
+        },
+        body: buf,
+        signal: AbortSignal.timeout(30_000),
+      });
 
-  if (!res.ok) {
-    const errText = await res.text().catch(() => "");
-    throw new Error(`Upload failed (${res.status}) for ${cacheKey}: ${errText}`);
+      if (res.ok) {
+        hashCache[cacheKey] = digest;
+        return true;
+      }
+
+      const errText = summarizeErrorBody(await res.text().catch(() => ""));
+      const retryable = res.status === 429 || res.status >= 500;
+      lastError = new Error(`Upload failed (${res.status}) for ${cacheKey}: ${errText}`);
+      if (!retryable || attempt === MAX_RETRIES) {
+        throw lastError;
+      }
+    } catch (err) {
+      lastError = err;
+      if (attempt === MAX_RETRIES || (err.message?.startsWith("Upload failed (") && !/Upload failed \((429|5\d\d)\)/.test(err.message))) {
+        throw err;
+      }
+    }
+
+    const delayMs = 1000 * 2 ** (attempt - 1) + Math.floor(Math.random() * 400);
+    console.warn(`  retrying ${cacheKey} (${attempt}/${MAX_RETRIES}) in ${delayMs}ms: ${lastError.message}`);
+    await sleep(delayMs);
   }
-  hashCache[cacheKey] = digest;
-  return true;
+  throw lastError;
 }
 
 let uploadedCount = 0;
 
-if (!skipData) {
-  const dataDir = path.join(ROOT, "data");
-  for (const name of ["operators.json", "items.json", "skins.json", "factions.json", "manifest.json"]) {
-    const p = path.join(dataDir, name);
-    if (!fs.existsSync(p)) continue;
-    if (await uploadFile("game-data", name, p, "application/json; charset=utf-8")) {
-      uploadedCount++;
-      console.log(`Uploaded game-data/${name}`);
-    }
-  }
-}
-
-if (assetsDir && fs.existsSync(assetsDir)) {
-  const files = [];
-  const walk = (dir) => {
-    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-      const full = path.join(dir, entry.name);
-      if (entry.isDirectory()) walk(full);
-      else if (entry.isFile() && /\.(webp|png)$/i.test(entry.name)) files.push(full);
-    }
-  };
-  walk(assetsDir);
-
-  let idx = 0;
-  const CONCURRENCY = 8;
-  async function worker() {
-    while (idx < files.length) {
-      const file = files[idx++];
-      const rel = path.relative(assetsDir, file).replace(/\\/g, "/");
-      const objectPath = rel.startsWith("images/") ? rel : `images/${rel}`;
-      const mime = file.endsWith(".png") ? "image/png" : "image/webp";
-      if (await uploadFile("game-assets", objectPath, file, mime)) {
+try {
+  if (!skipData) {
+    const dataDir = path.join(ROOT, "data");
+    for (const name of ["operators.json", "items.json", "skins.json", "factions.json", "manifest.json"]) {
+      const p = path.join(dataDir, name);
+      if (!fs.existsSync(p)) continue;
+      if (await uploadFile("game-data", name, p, "application/json; charset=utf-8")) {
         uploadedCount++;
-        if (uploadedCount % 50 === 0) {
-          console.log(`  uploaded ${uploadedCount} files…`);
-        }
+        console.log(`Uploaded game-data/${name}`);
       }
     }
   }
-  await Promise.all(Array.from({ length: CONCURRENCY }, () => worker()));
-}
 
-fs.mkdirSync(path.dirname(cachePath), { recursive: true });
-fs.writeFileSync(cachePath, JSON.stringify(hashCache, null, 2) + "\n");
+  if (assetsDir && fs.existsSync(assetsDir)) {
+    const files = [];
+    const walk = (dir) => {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) walk(full);
+        else if (entry.isFile() && /\.(webp|png)$/i.test(entry.name)) files.push(full);
+      }
+    };
+    walk(assetsDir);
+
+    let idx = 0;
+    const CONCURRENCY = 4;
+    async function worker() {
+      while (idx < files.length) {
+        const file = files[idx++];
+        const rel = path.relative(assetsDir, file).replace(/\\/g, "/");
+        const objectPath = rel.startsWith("images/") ? rel : `images/${rel}`;
+        const mime = file.endsWith(".png") ? "image/png" : "image/webp";
+        if (await uploadFile("game-assets", objectPath, file, mime)) {
+          uploadedCount++;
+          if (uploadedCount % 50 === 0) {
+            console.log(`  uploaded ${uploadedCount} files…`);
+          }
+        }
+      }
+    }
+    await Promise.all(Array.from({ length: CONCURRENCY }, () => worker()));
+  }
+} finally {
+  fs.mkdirSync(path.dirname(cachePath), { recursive: true });
+  fs.writeFileSync(cachePath, JSON.stringify(hashCache, null, 2) + "\n");
+}
 console.log(`Storage sync complete (${uploadedCount} new/updated objects uploaded).`);

@@ -48,9 +48,25 @@ jobs:
         if: steps.check_secrets.outputs.configured == 'true'
         run: python tools/extract-sprites.py --out .cache/game-assets/images --only-needed
 
+      - name: Restore uploaded sprite hash cache
+        if: steps.check_secrets.outputs.configured == 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/storage-sync-hashes.json
+          key: asset-sync-hashes-${{ github.run_id }}
+          restore-keys: |
+            asset-sync-hashes-
+
       - name: Upload new/changed sprites to Supabase Storage
         if: steps.check_secrets.outputs.configured == 'true'
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: node tools/sync-storage.mjs --skip-data --assets .cache/game-assets/images
+
+      - name: Save uploaded sprite hash cache
+        if: always() && steps.check_secrets.outputs.configured == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/storage-sync-hashes.json
+          key: asset-sync-hashes-${{ github.run_id }}
