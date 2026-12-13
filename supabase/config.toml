@@ -1,0 +1,5 @@
+[functions.yostar-import]
+verify_jwt = false
+
+[functions.game-data]
+verify_jwt = false

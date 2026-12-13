@@ -1,11 +1,22 @@
 import type { FactionData, GameData, Item, OperatorData, Skin } from "./types";
 
-const DATA_BASE = `${import.meta.env.BASE_URL}data`;
+const BUNDLED_DATA_BASE = `${import.meta.env.BASE_URL}data`;
+const REMOTE_DATA_BASE = (import.meta.env.VITE_DATA_BASE_URL as string | undefined)?.replace(/\/+$/, "");
 
 let cache: Promise<GameData> | null = null;
 
 async function fetchJson<T>(name: string): Promise<T> {
-  const response = await fetch(`${DATA_BASE}/${name}.json`, { cache: "force-cache" });
+  if (REMOTE_DATA_BASE) {
+    try {
+      const remoteRes = await fetch(`${REMOTE_DATA_BASE}/${name}.json`, { cache: "no-cache" });
+      if (remoteRes.ok) {
+        return (await remoteRes.json()) as T;
+      }
+    } catch {
+      // Fall back cleanly to bundled local /data assets.
+    }
+  }
+  const response = await fetch(`${BUNDLED_DATA_BASE}/${name}.json`, { cache: "force-cache" });
   if (!response.ok) {
     throw new Error(`Could not load data/${name}.json (HTTP ${response.status})`);
   }
@@ -13,8 +24,9 @@ async function fetchJson<T>(name: string): Promise<T> {
 }
 
 /**
- * Loads the four generated game-data files once per session and keeps them in memory.
- * The JSON lives in `public/data` so it never inflates the JS bundle.
+ * Loads the four game-data files once per session and keeps them in memory.
+ * Prefers `VITE_DATA_BASE_URL` (e.g. Supabase Storage) when configured and
+ * falls back cleanly to the bundled `/data` files.
  */
 export function loadGameData(): Promise<GameData> {
   cache ??= (async () => {

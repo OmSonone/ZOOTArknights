@@ -55,4 +55,6 @@ export const LEGACY_STORAGE_KEY = "arknights-adda.state.v1";
 export const LEGACY_THEME_KEY = "arknights-adda.theme";
 export const SAVE_VERSION = 1;
 
-export const CDN_BASE = "https://d3gqz3mx7fd4v.cloudfront.net/images";
+export const CDN_BASE =
+  (import.meta.env.VITE_CDN_BASE as string | undefined)?.replace(/\/+$/, "") ||
+  "https://d3gqz3mx7fd4v.cloudfront.net/images";

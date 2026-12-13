@@ -203,8 +203,8 @@
     "sortId": 29
   },
   "pinus": {
-    "powerName": "Pinus Sylvestris Knightclub",
-    "powerCode": "Pinus Sylvestris",
+    "powerName": "Pinus Sylvestris",
+    "powerCode": "Pinus Sylvestris Knightclub",
     "powerLevel": 1,
     "isRaw": false,
     "sortId": 30

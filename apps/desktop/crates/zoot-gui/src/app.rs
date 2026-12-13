@@ -19,7 +19,9 @@ use eframe::egui::{
 use std::path::PathBuf;
 use std::sync::mpsc;
 use std::time::{Duration, Instant};
-use zoot_core::data::{discover_data_dir, load_game_data};
+use zoot_core::data::{
+    discover_data_dir, has_complete_data_dir, load_game_data, refresh_remote_game_data,
+};
 use zoot_core::storage::{
     DesktopPrefs, backup_path_for, create_default_state, load_prefs, load_save_from_path,
     load_save_with_backup, parse_save, save_prefs, save_to_path, serialize_save,
@@ -323,6 +325,7 @@ pub struct ZootApp {
     profile_state: ProfileViewState,
     ipc_rx: mpsc::Receiver<IpcEvent>,
     ipc_server: Option<IpcServer>,
+    data_rx: Option<mpsc::Receiver<GameData>>,
     toast: Option<(String, Instant)>,
 }
 
@@ -383,9 +386,34 @@ impl ZootApp {
             None => (create_default_state(), None),
         };
 
-        let data = discover_data_dir()
-            .and_then(|dir| load_game_data(&dir))
+        let hot_data_dir = proj_dirs
+            .as_ref()
+            .map(|dirs| dirs.data_local_dir().join("game-data"));
+        let bundled_dir = discover_data_dir().ok();
+        let data_dir = hot_data_dir
+            .as_ref()
+            .filter(|d| has_complete_data_dir(d))
+            .cloned()
+            .or_else(|| bundled_dir.clone());
+        let data = data_dir
+            .as_deref()
+            .map(load_game_data)
+            .unwrap_or_else(|| Err(zoot_core::data::DataError::NotFound))
             .map_err(|e| e.to_string());
+
+        let data_rx = hot_data_dir.map(|cache_dir| {
+            let (tx, rx) = mpsc::channel();
+            let ui_ctx = cc.egui_ctx.clone();
+            std::thread::spawn(move || {
+                if let Ok(Some(updated)) =
+                    refresh_remote_game_data(&cache_dir, bundled_dir.as_deref())
+                {
+                    let _ = tx.send(updated);
+                    ui_ctx.request_repaint();
+                }
+            });
+            rx
+        });
 
         let cloud = CloudController::new(cloud_session_path, &app_state);
 
@@ -428,6 +456,7 @@ impl ZootApp {
             profile_state: ProfileViewState::default(),
             ipc_rx,
             ipc_server,
+            data_rx,
             toast: initial_toast,
         }
     }
@@ -750,6 +779,20 @@ impl eframe::App for ZootApp {
                     ctx.send_viewport_cmd(ViewportCommand::Minimized(false));
                     ctx.send_viewport_cmd(ViewportCommand::Focus);
                 }
+            }
+        }
+
+        if let Some(rx) = &self.data_rx {
+            match rx.try_recv() {
+                Ok(updated) => {
+                    self.data = Ok(updated);
+                    self.data_rx = None;
+                    self.set_toast("Game data updated from ZOOT backend.");
+                }
+                Err(mpsc::TryRecvError::Disconnected) => {
+                    self.data_rx = None;
+                }
+                Err(mpsc::TryRecvError::Empty) => {}
             }
         }
 

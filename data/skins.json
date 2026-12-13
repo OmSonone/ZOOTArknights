@@ -3113,6 +3113,12 @@
       "skinName": null,
       "avatarId": "char_4213_skybx_2",
       "sortId": -1
+    },
+    {
+      "skinId": "char_4213_skybx@epoque#62",
+      "skinName": "探天",
+      "avatarId": "char_4213_skybx_epoque#62",
+      "sortId": 146
     }
   ],
   "char_4218_aigis": [
@@ -3720,7 +3726,7 @@
     },
     {
       "skinId": "char_336_folivo@wild#11",
-      "skinName": "新地形",
+      "skinName": "Unseen Terrain",
       "avatarId": "char_336_folivo_wild#11",
       "sortId": 343
     }
@@ -9169,19 +9175,25 @@
   ],
   "char_1037_amiya3": [
     {
-      "skinId": "char_1037_amiya3@sale#13",
-      "skinName": "Solo Around The World",
-      "avatarId": "char_1037_amiya3_sale#13",
-      "sortId": 18
-    },
-    {
       "skinId": "char_1037_amiya3#2",
       "skinName": null,
       "avatarId": "char_1037_amiya3_2",
       "sortId": -1
+    },
+    {
+      "skinId": "char_1037_amiya3@sale#13",
+      "skinName": "Solo Around The World",
+      "avatarId": "char_1037_amiya3_sale#13",
+      "sortId": 18
     }
   ],
   "char_1001_amiya2": [
+    {
+      "skinId": "char_1001_amiya2#2",
+      "skinName": null,
+      "avatarId": "char_1001_amiya2_2",
+      "sortId": -1
+    },
     {
       "skinId": "char_1001_amiya2@sale#16",
       "skinName": "In A Myriad of Universes",
@@ -9193,12 +9205,6 @@
       "skinName": "触及星辰",
       "avatarId": "char_1001_amiya2_casc#1",
       "sortId": 445
-    },
-    {
-      "skinId": "char_1001_amiya2#2",
-      "skinName": null,
-      "avatarId": "char_1001_amiya2_2",
-      "sortId": -1
     }
   ]
 }
