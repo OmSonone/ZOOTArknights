@@ -1,0 +1,84 @@
+name: Daily Game Data Sync
+
+on:
+  schedule:
+    # Run daily at 06:00 UTC to pick up Yostar & Hypergryph game updates
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync-game-data:
+    name: Refresh Game Data & Verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: apps/desktop
+
+      - name: Install workspace dependencies
+        run: npm ci
+
+      - name: Refresh game data from official tables and live Yostar endpoints
+        run: npm run update-data
+
+      - name: Check whether core game data changed
+        id: data_diff
+        run: |
+          if git diff --quiet -- data/operators.json data/items.json data/skins.json data/factions.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run Web & Desktop unit tests
+        if: steps.data_diff.outputs.changed == 'true'
+        run: |
+          npm test
+          cargo test --manifest-path apps/desktop/Cargo.toml --workspace
+
+      - name: Format data files consistently
+        if: steps.data_diff.outputs.changed == 'true'
+        run: npx prettier --write data/*.json
+
+      - name: Publish updated game data to Supabase Storage (when configured)
+        if: steps.data_diff.outputs.changed == 'true' && secrets.SUPABASE_URL != '' && secrets.SUPABASE_SERVICE_ROLE_KEY != ''
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          for file in operators.json items.json skins.json factions.json manifest.json; do
+            curl -sf -X PUT \
+              "${SUPABASE_URL%/}/storage/v1/object/game-data/${file}" \
+              -H "Authorization: Bearer ${SUPABASE_SERVICE_ROLE_KEY}" \
+              -H "apikey: ${SUPABASE_SERVICE_ROLE_KEY}" \
+              -H "Content-Type: application/json" \
+              -H "x-upsert: true" \
+              --data-binary "@data/${file}"
+          done
+
+      - name: Open automated PR when game data changes
+        if: steps.data_diff.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          commit-message: "chore(data): daily Yostar/Hypergryph game data sync"
+          title: "chore(data): update operator, item, and skin data"
+          body: |
+            Automated daily refresh of `data/*.json` via `tools/update-data.mjs`.
+
+            - Verified Web unit tests (`npm test`)
+            - Verified Desktop core tests (`cargo test`)
+          branch: automation/daily-game-data
+          delete-branch: true

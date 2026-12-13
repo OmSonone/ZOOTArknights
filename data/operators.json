@@ -11,13 +11,12 @@
     },
     "isCnOnly": false,
     "factions": ["rhodes"],
-    "pools": ["Free", "Recruitment"],
+    "pools": ["Recruitment", "Standard"],
     "skillData": [],
     "moduleData": [],
     "potentials": ["Improves Talent", "Improves Talent", "Improves Talent", "Improves Talent", "Improves Talent"],
     "skillLevels": [],
-    "eliteLevels": [],
-    "releaseDateCn": "2019-05-01"
+    "eliteLevels": []
   },
   "char_286_cast3": {
     "id": "char_286_cast3",
@@ -31,13 +30,12 @@
     },
     "isCnOnly": false,
     "factions": ["rhodes"],
-    "pools": ["Recruitment"],
+    "pools": ["Recruitment", "Standard"],
     "skillData": [],
     "moduleData": [],
     "potentials": ["Improves Talent", "Improves Talent", "Improves Talent", "Improves Talent", "Improves Talent"],
     "skillLevels": [],
-    "eliteLevels": [],
-    "releaseDateCn": "2019-05-01"
+    "eliteLevels": []
   },
   "char_4220_kormr": {
     "id": "char_4220_kormr",
@@ -51,18 +49,17 @@
     },
     "isCnOnly": true,
     "factions": ["sees"],
-    "factionsHidden": ["laterano"],
-    "pools": ["Limited", "Free"],
+    "pools": ["Free", "Limited"],
     "skillData": [],
     "moduleData": [],
     "potentials": ["天赋效果加强", "天赋效果加强", "天赋效果加强", "天赋效果加强", "天赋效果加强"],
     "skillLevels": [],
     "eliteLevels": [],
-    "releaseDateCn": "2026-09-03"
+    "factionsHidden": ["laterano"]
   },
   "char_376_therex": {
     "id": "char_376_therex",
-    "name": "Thermal-EX",
+    "name": "THRM-EX",
     "cnName": "THRM-EX",
     "rarity": 1,
     "class": "Specialist",
@@ -72,17 +69,16 @@
     },
     "isCnOnly": false,
     "factions": ["rhodes"],
-    "pools": ["Free", "Recruitment"],
+    "pools": ["Recruitment", "Standard"],
     "skillData": [],
     "moduleData": [],
     "potentials": ["Improves Talent", "Improves Talent", "Improves Talent", "Improves Talent", "Improves Talent"],
     "skillLevels": [],
-    "eliteLevels": [],
-    "releaseDateCn": "2020-04-26"
+    "eliteLevels": []
   },
   "char_4000_jnight": {
     "id": "char_4000_jnight",
-    "name": "\"Justice Knight\"",
+    "name": "'Justice Knight'",
     "cnName": "正义骑士号",
     "rarity": 1,
     "class": "Sniper",
@@ -92,13 +88,12 @@
     },
     "isCnOnly": false,
     "factions": ["pinus", "kazimierz"],
-    "pools": ["Recruitment"],
+    "pools": ["Recruitment", "Standard"],
     "skillData": [],
     "moduleData": [],
     "potentials": ["Improves Talent", "Improves Talent", "Improves Talent", "Improves Talent", "Improves Talent"],
     "skillLevels": [],
-    "eliteLevels": [],
-    "releaseDateCn": "2021-10-29"
+    "eliteLevels": []
   },
   "char_4077_palico": {
     "id": "char_4077_palico",
@@ -112,13 +107,12 @@
     },
     "isCnOnly": false,
     "factions": ["rhodes"],
-    "pools": ["Limited", "Free"],
+    "pools": ["Free", "Limited"],
     "skillData": [],
     "moduleData": [],
     "potentials": ["Improves Talent", "Improves Talent", "Improves Talent", "Improves Talent", "Improves Talent"],
     "skillLevels": [],
-    "eliteLevels": [],
-    "releaseDateCn": "2023-03-04"
+    "eliteLevels": []
   },
   "char_4091_ulika": {
     "id": "char_4091_ulika",
@@ -137,8 +131,7 @@
     "moduleData": [],
     "potentials": ["Improves Talent", "Improves Talent", "Improves Talent", "Improves Talent", "Improves Talent"],
     "skillLevels": [],
-    "eliteLevels": [],
-    "releaseDateCn": "2023-03-27"
+    "eliteLevels": []
   },
   "char_4093_frston": {
     "id": "char_4093_frston",
@@ -152,13 +145,12 @@
     },
     "isCnOnly": false,
     "factions": ["rhodes"],
-    "pools": ["Recruitment"],
+    "pools": ["Recruitment", "Standard"],
     "skillData": [],
     "moduleData": [],
     "potentials": ["Improves Talent", "Improves Talent", "Improves Talent", "Improves Talent", "Improves Talent"],
     "skillLevels": [],
-    "eliteLevels": [],
-    "releaseDateCn": "2023-05-19"
+    "eliteLevels": []
   },
   "char_4136_phonor": {
     "id": "char_4136_phonor",
@@ -172,13 +164,12 @@
     },
     "isCnOnly": false,
     "factions": ["rhodes"],
-    "pools": ["Recruitment"],
+    "pools": ["Recruitment", "Standard"],
     "skillData": [],
     "moduleData": [],
     "potentials": ["Improves Talent", "Improves Talent", "Improves Talent", "Improves Talent", "Improves Talent"],
     "skillLevels": [],
-    "eliteLevels": [],
-    "releaseDateCn": "2024-04-30"
+    "eliteLevels": []
   },
   "char_4188_confes": {
     "id": "char_4188_confes",
@@ -192,13 +183,12 @@
     },
     "isCnOnly": false,
     "factions": ["laterano"],
-    "pools": ["Recruitment"],
+    "pools": ["Recruitment", "Standard"],
     "skillData": [],
     "moduleData": [],
     "potentials": ["Improves Talent", "Improves Talent", "Improves Talent", "Improves Talent", "Improves Talent"],
     "skillLevels": [],
-    "eliteLevels": [],
-    "releaseDateCn": "2025-04-30"
+    "eliteLevels": []
   },
   "char_4227_gallus": {
     "id": "char_4227_gallus",
@@ -208,17 +198,16 @@
     "class": "Caster",
     "branch": {
       "id": "corecaster",
-      "name": "Core"
+      "name": "Core Caster"
     },
     "isCnOnly": false,
     "factions": ["rhodes"],
-    "pools": ["Recruitment"],
+    "pools": ["Recruitment", "Standard"],
     "skillData": [],
     "moduleData": [],
     "potentials": ["Improves Talent", "Improves Talent", "Improves Talent", "Improves Talent", "Improves Talent"],
     "skillLevels": [],
-    "eliteLevels": [],
-    "releaseDateCn": "2026-04-28"
+    "eliteLevels": []
   },
   "char_4215_buddy": {
     "id": "char_4215_buddy",
@@ -232,13 +221,12 @@
     },
     "isCnOnly": false,
     "factions": ["rhodes"],
-    "pools": ["Limited", "Free"],
+    "pools": ["Free", "Limited"],
     "skillData": [],
     "moduleData": [],
     "potentials": ["Improves Talent", "Improves Talent", "Improves Talent", "Improves Talent", "Improves Talent"],
     "skillLevels": [],
-    "eliteLevels": [],
-    "releaseDateCn": "2026-05-27"
+    "eliteLevels": []
   },
   "char_502_nblade": {
     "id": "char_502_nblade",
@@ -252,14 +240,13 @@
     },
     "isCnOnly": false,
     "factions": ["action4", "rhodes"],
-    "factionsHidden": ["higashi"],
-    "pools": ["Recruitment"],
+    "pools": ["Recruitment", "Standard"],
     "skillData": [],
     "moduleData": [],
     "potentials": ["DP Cost -1", "Redeployment Time -5 sec", "ATK +9", "ATK +9", "DP Cost -1"],
     "skillLevels": [],
     "eliteLevels": [],
-    "releaseDateCn": "2019-05-01"
+    "factionsHidden": ["higashi"]
   },
   "char_500_noirc": {
     "id": "char_500_noirc",
@@ -273,14 +260,13 @@
     },
     "isCnOnly": false,
     "factions": ["action4", "rhodes"],
-    "factionsHidden": ["higashi"],
-    "pools": ["Recruitment"],
+    "pools": ["Recruitment", "Standard"],
     "skillData": [],
     "moduleData": [],
     "potentials": ["DP Cost -1", "Max HP +45", "Redeployment Time -5 sec", "Max HP +45", "DP Cost -1"],
     "skillLevels": [],
     "eliteLevels": [],
-    "releaseDateCn": "2019-05-01"
+    "factionsHidden": ["higashi"]
   },
   "char_503_rang": {
     "id": "char_503_rang",
@@ -294,13 +280,12 @@
     },
     "isCnOnly": false,
     "factions": ["action4", "rhodes"],
-    "pools": ["Recruitment"],
+    "pools": ["Recruitment", "Standard"],
     "skillData": [],
     "moduleData": [],
     "potentials": ["DP Cost -1", "ASPD +6", "ASPD +6", "Redeployment Time -5 sec", "DP Cost -1"],
     "skillLevels": [],
-    "eliteLevels": [],
-    "releaseDateCn": "2019-05-01"
+    "eliteLevels": []
   },
   "char_501_durin": {
     "id": "char_501_durin",
@@ -310,17 +295,16 @@
     "class": "Caster",
     "branch": {
       "id": "corecaster",
-      "name": "Core"
+      "name": "Core Caster"
     },
     "isCnOnly": false,
     "factions": ["action4", "rhodes"],
-    "pools": ["Free", "Recruitment"],
+    "pools": ["Recruitment", "Standard"],
     "skillData": [],
     "moduleData": [],
     "potentials": ["DP Cost -1", "Max HP +50", "Redeployment Time -5 sec", "Max HP +50", "DP Cost -1"],
     "skillLevels": [],
-    "eliteLevels": [],
-    "releaseDateCn": "2019-05-01"
+    "eliteLevels": []
   },
   "char_009_12fce": {
     "id": "char_009_12fce",
@@ -330,17 +314,16 @@
     "class": "Caster",
     "branch": {
       "id": "splashcaster",
-      "name": "Splash"
+      "name": "Splash Caster"
     },
     "isCnOnly": false,
     "factions": ["rhodes"],
-    "pools": ["Free", "Recruitment"],
+    "pools": ["Recruitment", "Standard"],
     "skillData": [],
     "moduleData": [],
     "potentials": ["DP Cost -1", "ATK +12", "Redeployment Time -5 sec", "ATK +12", "DP Cost -1"],
     "skillLevels": [],
-    "eliteLevels": [],
-    "releaseDateCn": "2019-05-01"
+    "eliteLevels": []
   },
   "char_123_fang": {
     "id": "char_123_fang",
@@ -354,8 +337,7 @@
     },
     "isCnOnly": false,
     "factions": ["reserve1", "rhodes"],
-    "factionsHidden": ["kazimierz"],
-    "pools": ["Kernel", "Kernel CN", "Free", "Standard", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skcom_charge_cost[1]",
@@ -467,7 +449,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2019-05-01"
+    "factionsHidden": ["kazimierz"]
   },
   "char_240_wyvern": {
     "id": "char_240_wyvern",
@@ -481,7 +463,7 @@
     },
     "isCnOnly": false,
     "factions": ["blacksteel", "columbia"],
-    "pools": ["Kernel", "Kernel CN", "Standard", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_wyvern_1",
@@ -592,8 +574,7 @@
         "name": "Elite 1",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-05-01"
+    ]
   },
   "char_192_falco": {
     "id": "char_192_falco",
@@ -607,7 +588,7 @@
     },
     "isCnOnly": false,
     "factions": ["laterano"],
-    "pools": ["Kernel", "Kernel CN", "Free", "Standard", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skcom_quickattack[1]",
@@ -718,8 +699,7 @@
         "name": "Elite 1",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-05-01"
+    ]
   },
   "char_208_melan": {
     "id": "char_208_melan",
@@ -733,8 +713,7 @@
     },
     "isCnOnly": false,
     "factions": ["reserve4", "rhodes"],
-    "factionsHidden": ["victoria"],
-    "pools": ["Kernel", "Kernel CN", "Free", "Standard", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skcom_atk_up[1]",
@@ -846,7 +825,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2019-05-01"
+    "factionsHidden": ["victoria"]
   },
   "char_281_popka": {
     "id": "char_281_popka",
@@ -860,8 +839,7 @@
     },
     "isCnOnly": false,
     "factions": ["reserve6", "rhodes"],
-    "factionsHidden": ["rim"],
-    "pools": ["Kernel", "Kernel CN", "Standard", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skcom_atk_up[1]",
@@ -973,7 +951,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2019-05-01"
+    "factionsHidden": ["rim"]
   },
   "char_209_ardign": {
     "id": "char_209_ardign",
@@ -987,8 +965,7 @@
     },
     "isCnOnly": false,
     "factions": ["reserve4", "rhodes"],
-    "factionsHidden": ["leithanien"],
-    "pools": ["Kernel", "Kernel CN", "Standard"],
+    "pools": ["Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skcom_heal_self[1]",
@@ -1100,7 +1077,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2019-05-01"
+    "factionsHidden": ["leithanien"]
   },
   "char_122_beagle": {
     "id": "char_122_beagle",
@@ -1114,8 +1091,7 @@
     },
     "isCnOnly": false,
     "factions": ["reserve1", "rhodes"],
-    "factionsHidden": ["bolivar"],
-    "pools": ["Kernel", "Kernel CN", "Free", "Standard", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skcom_def_up[1]",
@@ -1227,7 +1203,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2019-05-01"
+    "factionsHidden": ["bolivar"]
   },
   "char_284_spot": {
     "id": "char_284_spot",
@@ -1241,8 +1217,7 @@
     },
     "isCnOnly": false,
     "factions": ["reserve6", "rhodes"],
-    "factionsHidden": ["sargon"],
-    "pools": ["Kernel", "Kernel CN", "Standard", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_spot_1",
@@ -1354,7 +1329,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2019-05-01"
+    "factionsHidden": ["sargon"]
   },
   "char_124_kroos": {
     "id": "char_124_kroos",
@@ -1368,8 +1343,7 @@
     },
     "isCnOnly": false,
     "factions": ["reserve1", "rhodes"],
-    "factionsHidden": ["rim"],
-    "pools": ["Kernel", "Kernel CN", "Free", "Standard", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_kroos_1",
@@ -1481,7 +1455,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2019-05-01"
+    "factionsHidden": ["rim"]
   },
   "char_211_adnach": {
     "id": "char_211_adnach",
@@ -1495,8 +1469,7 @@
     },
     "isCnOnly": false,
     "factions": ["reserve4", "rhodes"],
-    "factionsHidden": ["laterano"],
-    "pools": ["Free", "Recruitment"],
+    "pools": ["Recruitment", "Standard"],
     "skillData": [
       {
         "skillId": "skcom_atk_up[1]",
@@ -1608,7 +1581,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2019-05-01"
+    "factionsHidden": ["laterano"]
   },
   "char_121_lava": {
     "id": "char_121_lava",
@@ -1618,12 +1591,11 @@
     "class": "Caster",
     "branch": {
       "id": "splashcaster",
-      "name": "Splash"
+      "name": "Splash Caster"
     },
     "isCnOnly": false,
     "factions": ["reserve1", "rhodes"],
-    "factionsHidden": ["victoria"],
-    "pools": ["Kernel", "Kernel CN", "Free", "Standard", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skcom_magic_rage[1]",
@@ -1735,7 +1707,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2019-05-01"
+    "factionsHidden": ["victoria"]
   },
   "char_120_hibisc": {
     "id": "char_120_hibisc",
@@ -1749,8 +1721,7 @@
     },
     "isCnOnly": false,
     "factions": ["reserve1", "rhodes"],
-    "factionsHidden": ["victoria"],
-    "pools": ["Kernel", "Kernel CN", "Free", "Standard", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skcom_heal_up[1]",
@@ -1862,7 +1833,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2019-05-01"
+    "factionsHidden": ["victoria"]
   },
   "char_212_ansel": {
     "id": "char_212_ansel",
@@ -1876,8 +1847,7 @@
     },
     "isCnOnly": false,
     "factions": ["reserve4", "rhodes"],
-    "factionsHidden": ["rim"],
-    "pools": ["Kernel", "Kernel CN", "Free", "Standard", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skcom_range_extend",
@@ -1989,7 +1959,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2019-05-01"
+    "factionsHidden": ["rim"]
   },
   "char_210_stward": {
     "id": "char_210_stward",
@@ -1999,12 +1969,11 @@
     "class": "Caster",
     "branch": {
       "id": "corecaster",
-      "name": "Core"
+      "name": "Core Caster"
     },
     "isCnOnly": false,
     "factions": ["reserve4", "rhodes"],
-    "factionsHidden": ["kjerag"],
-    "pools": ["Kernel", "Kernel CN", "Standard", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_stward_1",
@@ -2116,7 +2085,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2019-05-01"
+    "factionsHidden": ["kjerag"]
   },
   "char_278_orchid": {
     "id": "char_278_orchid",
@@ -2130,8 +2099,7 @@
     },
     "isCnOnly": false,
     "factions": ["reserve6", "rhodes"],
-    "factionsHidden": ["columbia"],
-    "pools": ["Kernel", "Kernel CN", "Free", "Standard", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skcom_quickattack[1]",
@@ -2243,7 +2211,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2019-05-01"
+    "factionsHidden": ["columbia"]
   },
   "char_141_nights": {
     "id": "char_141_nights",
@@ -2253,11 +2221,11 @@
     "class": "Caster",
     "branch": {
       "id": "corecaster",
-      "name": "Core"
+      "name": "Core Caster"
     },
     "isCnOnly": false,
     "factions": ["victoria"],
-    "pools": ["Kernel", "Kernel CN", "Standard", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skcom_atk_up[2]",
@@ -2599,8 +2567,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-05-01"
+    ]
   },
   "char_109_fmout": {
     "id": "char_109_fmout",
@@ -2610,11 +2577,11 @@
     "class": "Caster",
     "branch": {
       "id": "splashcaster",
-      "name": "Splash"
+      "name": "Splash Caster"
     },
     "isCnOnly": false,
     "factions": ["sami"],
-    "pools": ["Kernel", "Kernel CN", "Standard", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skcom_magic_rage[2]",
@@ -2956,8 +2923,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-05-01"
+    ]
   },
   "char_253_greyy": {
     "id": "char_253_greyy",
@@ -2967,11 +2933,11 @@
     "class": "Caster",
     "branch": {
       "id": "splashcaster",
-      "name": "Splash"
+      "name": "Splash Caster"
     },
     "isCnOnly": false,
     "factions": ["bolivar"],
-    "pools": ["Kernel", "Kernel CN", "Standard", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skcom_magic_rage[2]",
@@ -3313,8 +3279,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-05-01"
+    ]
   },
   "char_4051_akkord": {
     "id": "char_4051_akkord",
@@ -3324,7 +3289,7 @@
     "class": "Caster",
     "branch": {
       "id": "blastcaster",
-      "name": "Blast"
+      "name": "Blast Caster"
     },
     "isCnOnly": false,
     "factions": ["leithanien"],
@@ -3670,8 +3635,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2025-10-31"
+    ]
   },
   "char_328_cammou": {
     "id": "char_328_cammou",
@@ -3681,11 +3645,11 @@
     "class": "Caster",
     "branch": {
       "id": "funnel",
-      "name": "Mech-accord"
+      "name": "Mech-accord Caster"
     },
     "isCnOnly": false,
     "factions": ["rhodes"],
-    "pools": ["Kernel", "Kernel CN", "Standard", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skcom_atk_up[2]",
@@ -4027,8 +3991,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2020-07-08"
+    ]
   },
   "char_469_indigo": {
     "id": "char_469_indigo",
@@ -4038,11 +4001,11 @@
     "class": "Caster",
     "branch": {
       "id": "mystic",
-      "name": "Mystic"
+      "name": "Mystic Caster"
     },
     "isCnOnly": false,
     "factions": ["iberia"],
-    "pools": ["Kernel", "Kernel CN", "Standard", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_indigo_1",
@@ -4384,8 +4347,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2021-05-28"
+    ]
   },
   "char_4004_pudd": {
     "id": "char_4004_pudd",
@@ -4395,7 +4357,7 @@
     "class": "Caster",
     "branch": {
       "id": "chain",
-      "name": "Chain"
+      "name": "Chain Caster"
     },
     "isCnOnly": false,
     "factions": ["columbia"],
@@ -4741,8 +4703,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2021-10-29"
+    ]
   },
   "char_235_jesica": {
     "id": "char_235_jesica",
@@ -4756,8 +4717,7 @@
     },
     "isCnOnly": false,
     "factions": ["blacksteel", "columbia"],
-    "factionsHidden": ["victoria"],
-    "pools": ["Kernel", "Kernel CN", "Free", "Standard", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_jesica_1",
@@ -5100,7 +5060,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2019-05-01"
+    "factionsHidden": ["victoria"]
   },
   "char_126_shotst": {
     "id": "char_126_shotst",
@@ -5114,7 +5074,7 @@
     },
     "isCnOnly": false,
     "factions": ["kazimierz"],
-    "pools": ["Kernel", "Kernel CN", "Standard", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_shotst_1",
@@ -5456,8 +5416,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-05-01"
+    ]
   },
   "char_190_clour": {
     "id": "char_190_clour",
@@ -5471,7 +5430,7 @@
     },
     "isCnOnly": false,
     "factions": ["siracusa"],
-    "pools": ["Kernel", "Kernel CN", "Standard", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skcom_atk_up[2]",
@@ -5813,8 +5772,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-10-15"
+    ]
   },
   "char_133_mm": {
     "id": "char_133_mm",
@@ -5828,7 +5786,7 @@
     },
     "isCnOnly": false,
     "factions": ["victoria"],
-    "pools": ["Kernel", "Kernel CN", "Standard", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_mm_1",
@@ -6170,8 +6128,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-11-19"
+    ]
   },
   "char_118_yuki": {
     "id": "char_118_yuki",
@@ -6185,7 +6142,7 @@
     },
     "isCnOnly": false,
     "factions": ["higashi"],
-    "pools": ["Kernel", "Kernel CN", "Standard", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_yuki_1",
@@ -6527,8 +6484,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-05-01"
+    ]
   },
   "char_440_pinecn": {
     "id": "char_440_pinecn",
@@ -6542,7 +6498,7 @@
     },
     "isCnOnly": false,
     "factions": ["columbia"],
-    "pools": ["Kernel", "Kernel CN", "Standard", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_pinecn_1",
@@ -6884,8 +6840,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2020-12-15"
+    ]
   },
   "char_302_glaze": {
     "id": "char_302_glaze",
@@ -6899,7 +6854,7 @@
     },
     "isCnOnly": false,
     "factions": ["laterano"],
-    "pools": ["Kernel", "Kernel CN", "Standard", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_glaze_1",
@@ -7241,8 +7196,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-12-11"
+    ]
   },
   "char_366_acdrop": {
     "id": "char_366_acdrop",
@@ -7256,7 +7210,7 @@
     },
     "isCnOnly": false,
     "factions": ["columbia"],
-    "pools": ["Kernel", "Kernel CN", "Standard", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_acdrop_1",
@@ -7598,8 +7552,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2020-08-24"
+    ]
   },
   "char_4062_totter": {
     "id": "char_4062_totter",
@@ -7613,7 +7566,7 @@
     },
     "isCnOnly": false,
     "factions": ["sargon"],
-    "pools": ["Kernel", "Kernel CN", "Standard"],
+    "pools": ["Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_totter_1",
@@ -7955,8 +7908,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2022-10-09"
+    ]
   },
   "char_4100_caper": {
     "id": "char_4100_caper",
@@ -8312,8 +8264,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2023-10-31"
+    ]
   },
   "char_198_blackd": {
     "id": "char_198_blackd",
@@ -8669,8 +8620,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-05-01"
+    ]
   },
   "char_149_scave": {
     "id": "char_149_scave",
@@ -8684,7 +8634,7 @@
     },
     "isCnOnly": false,
     "factions": ["sweep", "rhodes"],
-    "pools": ["Kernel", "Kernel CN", "Standard", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skcom_charge_cost[2]",
@@ -9026,8 +8976,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-05-01"
+    ]
   },
   "char_290_vigna": {
     "id": "char_290_vigna",
@@ -9041,7 +8990,7 @@
     },
     "isCnOnly": false,
     "factions": ["columbia"],
-    "pools": ["Kernel", "Kernel CN", "Standard", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_vigna_1",
@@ -9383,8 +9332,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-05-01"
+    ]
   },
   "char_151_myrtle": {
     "id": "char_151_myrtle",
@@ -9398,7 +9346,7 @@
     },
     "isCnOnly": false,
     "factions": ["rhodes"],
-    "pools": ["Kernel", "Kernel CN", "Standard", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skcom_assist_cost[2]",
@@ -9740,8 +9688,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-05-01"
+    ]
   },
   "char_452_bstalk": {
     "id": "char_452_bstalk",
@@ -9755,7 +9702,7 @@
     },
     "isCnOnly": false,
     "factions": ["columbia"],
-    "pools": ["Kernel", "Kernel CN", "Standard", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_bstalk_1",
@@ -10097,8 +10044,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2020-12-29"
+    ]
   },
   "char_4208_wintim": {
     "id": "char_4208_wintim",
@@ -10454,8 +10400,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2025-09-29"
+    ]
   },
   "char_130_doberm": {
     "id": "char_130_doberm",
@@ -10469,8 +10414,7 @@
     },
     "isCnOnly": false,
     "factions": ["rhodes"],
-    "factionsHidden": ["bolivar"],
-    "pools": ["Kernel", "Kernel CN", "Standard", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_doberm_1",
@@ -10813,7 +10757,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2019-05-01"
+    "factionsHidden": ["bolivar"]
   },
   "char_289_gyuki": {
     "id": "char_289_gyuki",
@@ -10827,7 +10771,7 @@
     },
     "isCnOnly": false,
     "factions": ["higashi"],
-    "pools": ["Kernel", "Kernel CN", "Standard", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skcom_heal_self[2]",
@@ -11169,8 +11113,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-05-01"
+    ]
   },
   "char_159_peacok": {
     "id": "char_159_peacok",
@@ -11526,8 +11469,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2020-03-30"
+    ]
   },
   "char_193_frostl": {
     "id": "char_193_frostl",
@@ -11541,8 +11483,7 @@
     },
     "isCnOnly": false,
     "factions": ["rhodes"],
-    "factionsHidden": ["columbia"],
-    "pools": ["Kernel", "Kernel CN", "Standard", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_frostl_1",
@@ -11885,7 +11826,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2019-05-01"
+    "factionsHidden": ["columbia"]
   },
   "char_127_estell": {
     "id": "char_127_estell",
@@ -11899,7 +11840,7 @@
     },
     "isCnOnly": false,
     "factions": ["sargon"],
-    "pools": ["Recruitment"],
+    "pools": ["Recruitment", "Standard"],
     "skillData": [
       {
         "skillId": "skcom_atk_up[2]",
@@ -12241,8 +12182,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-05-01"
+    ]
   },
   "char_185_frncat": {
     "id": "char_185_frncat",
@@ -12256,7 +12196,7 @@
     },
     "isCnOnly": false,
     "factions": ["victoria"],
-    "pools": ["Kernel", "Kernel CN", "Standard", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_frncat_1",
@@ -12598,8 +12538,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-05-01"
+    ]
   },
   "char_301_cutter": {
     "id": "char_301_cutter",
@@ -12613,7 +12552,7 @@
     },
     "isCnOnly": false,
     "factions": ["columbia"],
-    "pools": ["Kernel", "Kernel CN", "Standard", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_cutter_1",
@@ -12955,8 +12894,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2020-04-20"
+    ]
   },
   "char_337_utage": {
     "id": "char_337_utage",
@@ -12970,7 +12908,7 @@
     },
     "isCnOnly": false,
     "factions": ["higashi"],
-    "pools": ["Kernel", "Kernel CN", "Standard", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_utage_1",
@@ -13312,8 +13250,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2020-03-15"
+    ]
   },
   "char_271_spikes": {
     "id": "char_271_spikes",
@@ -13327,7 +13264,7 @@
     },
     "isCnOnly": false,
     "factions": ["laterano"],
-    "pools": ["Kernel", "Kernel CN", "Standard", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_spikes_1",
@@ -13669,8 +13606,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2020-09-23"
+    ]
   },
   "char_4067_lolxh": {
     "id": "char_4067_lolxh",
@@ -13684,7 +13620,7 @@
     },
     "isCnOnly": false,
     "factions": ["yan"],
-    "pools": ["Limited", "Free"],
+    "pools": ["Free", "Limited"],
     "skillData": [
       {
         "skillId": "skchr_lolxh_1",
@@ -14026,8 +13962,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2022-09-13"
+    ]
   },
   "char_4063_quartz": {
     "id": "char_4063_quartz",
@@ -14383,8 +14318,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2022-10-31"
+    ]
   },
   "char_491_humus": {
     "id": "char_491_humus",
@@ -14398,8 +14332,7 @@
     },
     "isCnOnly": false,
     "factions": ["rhodes"],
-    "factionsHidden": ["columbia"],
-    "pools": ["Kernel", "Kernel CN", "Standard"],
+    "pools": ["Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_humus_1",
@@ -14742,7 +14675,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2023-04-03"
+    "factionsHidden": ["columbia"]
   },
   "char_445_wscoot": {
     "id": "char_445_wscoot",
@@ -15098,8 +15031,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2025-04-03"
+    ]
   },
   "char_237_gravel": {
     "id": "char_237_gravel",
@@ -15113,7 +15045,7 @@
     },
     "isCnOnly": false,
     "factions": ["kazimierz"],
-    "pools": ["Kernel", "Kernel CN", "Standard", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_gravel_1",
@@ -15455,8 +15387,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-05-01"
+    ]
   },
   "char_272_strong": {
     "id": "char_272_strong",
@@ -15470,7 +15401,7 @@
     },
     "isCnOnly": false,
     "factions": ["lungmen"],
-    "pools": ["Kernel", "Kernel CN", "Standard", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_strong_1",
@@ -15812,8 +15743,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2020-08-10"
+    ]
   },
   "char_236_rope": {
     "id": "char_236_rope",
@@ -15827,8 +15757,7 @@
     },
     "isCnOnly": false,
     "factions": ["lungmen"],
-    "factionsHidden": ["rim"],
-    "pools": ["Kernel", "Kernel CN", "Standard", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_rope_1",
@@ -16171,7 +16100,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2019-05-01"
+    "factionsHidden": ["rim"]
   },
   "char_4170_hdbell": {
     "id": "char_4170_hdbell",
@@ -16181,7 +16110,7 @@
     "class": "Specialist",
     "branch": {
       "id": "dispatcher",
-      "name": "Dispatcher - 调度者"
+      "name": "调度者"
     },
     "isCnOnly": true,
     "factions": ["minos"],
@@ -16453,8 +16382,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2026-10-29"
+    ]
   },
   "char_117_myrrh": {
     "id": "char_117_myrrh",
@@ -16468,7 +16396,7 @@
     },
     "isCnOnly": false,
     "factions": ["rhodes"],
-    "pools": ["Kernel", "Kernel CN", "Standard", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_myrrh_1",
@@ -16810,8 +16738,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-05-01"
+    ]
   },
   "char_187_ccheal": {
     "id": "char_187_ccheal",
@@ -16825,7 +16752,6 @@
     },
     "isCnOnly": false,
     "factions": ["rhodes"],
-    "factionsHidden": ["sargon"],
     "pools": ["Free"],
     "skillData": [
       {
@@ -17169,7 +17095,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2019-05-01"
+    "factionsHidden": ["sargon"]
   },
   "char_298_susuro": {
     "id": "char_298_susuro",
@@ -17183,8 +17109,7 @@
     },
     "isCnOnly": false,
     "factions": ["rhodes"],
-    "factionsHidden": ["siracusa"],
-    "pools": ["Kernel", "Kernel CN", "Standard", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skcom_heal_up[2]",
@@ -17527,7 +17452,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2019-09-10"
+    "factionsHidden": ["siracusa"]
   },
   "char_181_flower": {
     "id": "char_181_flower",
@@ -17537,12 +17462,11 @@
     "class": "Medic",
     "branch": {
       "id": "ringhealer",
-      "name": "Multi-target"
+      "name": "Multi-target Medic"
     },
     "isCnOnly": false,
     "factions": ["rhodes"],
-    "factionsHidden": ["minos"],
-    "pools": ["Kernel", "Kernel CN", "Standard", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skcom_heal_up[2]",
@@ -17885,7 +17809,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2019-05-01"
+    "factionsHidden": ["minos"]
   },
   "char_385_finlpp": {
     "id": "char_385_finlpp",
@@ -17899,7 +17823,7 @@
     },
     "isCnOnly": false,
     "factions": ["yan"],
-    "pools": ["Recruitment"],
+    "pools": ["Free", "Recruitment"],
     "skillData": [
       {
         "skillId": "skchr_finlpp_1",
@@ -18241,8 +18165,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2020-02-28"
+    ]
   },
   "char_4041_chnut": {
     "id": "char_4041_chnut",
@@ -18252,11 +18175,11 @@
     "class": "Medic",
     "branch": {
       "id": "wandermedic",
-      "name": "Wandering"
+      "name": "Wandering Medic"
     },
     "isCnOnly": false,
     "factions": ["rhodes"],
-    "pools": ["Kernel", "Kernel CN", "Standard"],
+    "pools": ["Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_chnut_1",
@@ -18598,8 +18521,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2022-04-13"
+    ]
   },
   "char_199_yak": {
     "id": "char_199_yak",
@@ -18613,7 +18535,7 @@
     },
     "isCnOnly": false,
     "factions": ["karlan", "kjerag"],
-    "pools": ["Kernel", "Kernel CN", "Standard", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_yak_1",
@@ -18955,8 +18877,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-05-01"
+    ]
   },
   "char_150_snakek": {
     "id": "char_150_snakek",
@@ -18970,7 +18891,7 @@
     },
     "isCnOnly": false,
     "factions": ["columbia"],
-    "pools": ["Kernel", "Kernel CN", "Standard", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skcom_def_up[2]",
@@ -19312,8 +19233,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-05-01"
+    ]
   },
   "char_381_bubble": {
     "id": "char_381_bubble",
@@ -19327,7 +19247,7 @@
     },
     "isCnOnly": false,
     "factions": ["sargon"],
-    "pools": ["Kernel", "Kernel CN", "Standard", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skcom_def_up[2]",
@@ -19669,8 +19589,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2020-10-12"
+    ]
   },
   "char_4130_luton": {
     "id": "char_4130_luton",
@@ -19684,7 +19603,7 @@
     },
     "isCnOnly": false,
     "factions": ["bolivar"],
-    "pools": ["Kernel", "Kernel CN", "Standard"],
+    "pools": ["Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_luton_1",
@@ -20026,8 +19945,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2024-04-09"
+    ]
   },
   "char_196_sunbr": {
     "id": "char_196_sunbr",
@@ -20041,7 +19959,7 @@
     },
     "isCnOnly": false,
     "factions": ["student", "ursus"],
-    "pools": ["Kernel", "Kernel CN", "Standard", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_sunbr_1",
@@ -20383,8 +20301,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-05-01"
+    ]
   },
   "char_260_durnar": {
     "id": "char_260_durnar",
@@ -20398,7 +20315,6 @@
     },
     "isCnOnly": false,
     "factions": ["rhodes"],
-    "factionsHidden": ["columbia"],
     "pools": ["Free"],
     "skillData": [
       {
@@ -20742,7 +20658,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2019-05-01"
+    "factionsHidden": ["columbia"]
   },
   "char_110_deepcl": {
     "id": "char_110_deepcl",
@@ -20756,7 +20672,7 @@
     },
     "isCnOnly": false,
     "factions": ["egir"],
-    "pools": ["Kernel", "Kernel CN", "Standard"],
+    "pools": ["Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_deepcl_1",
@@ -21098,8 +21014,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-05-01"
+    ]
   },
   "char_183_skgoat": {
     "id": "char_183_skgoat",
@@ -21113,7 +21028,7 @@
     },
     "isCnOnly": false,
     "factions": ["leithanien"],
-    "pools": ["Kernel", "Kernel CN", "Standard", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skcom_atk_up[2]",
@@ -21455,8 +21370,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-05-01"
+    ]
   },
   "char_258_podego": {
     "id": "char_258_podego",
@@ -21470,8 +21384,7 @@
     },
     "isCnOnly": false,
     "factions": ["rhodes"],
-    "factionsHidden": ["bolivar"],
-    "pools": ["Kernel", "Kernel CN", "Standard", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_podego_1",
@@ -21814,7 +21727,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2020-06-16"
+    "factionsHidden": ["bolivar"]
   },
   "char_484_robrta": {
     "id": "char_484_robrta",
@@ -21828,7 +21741,7 @@
     },
     "isCnOnly": false,
     "factions": ["columbia"],
-    "pools": ["Kernel", "Kernel CN", "Standard"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_robrta_1",
@@ -22170,8 +22083,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2021-09-16"
+    ]
   },
   "char_355_ethan": {
     "id": "char_355_ethan",
@@ -22527,8 +22439,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-05-01"
+    ]
   },
   "char_277_sqrrel": {
     "id": "char_277_sqrrel",
@@ -22542,7 +22453,7 @@
     },
     "isCnOnly": false,
     "factions": ["lungmen"],
-    "pools": ["Kernel", "Kernel CN", "Free", "Standard", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_sqrrel_1",
@@ -22884,8 +22795,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-05-01"
+    ]
   },
   "char_4107_vrdant": {
     "id": "char_4107_vrdant",
@@ -22899,7 +22809,7 @@
     },
     "isCnOnly": false,
     "factions": ["victoria"],
-    "pools": ["Kernel", "Kernel CN", "Standard"],
+    "pools": ["Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_vrdant_1",
@@ -23241,8 +23151,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2023-09-29"
+    ]
   },
   "char_4165_ctrail": {
     "id": "char_4165_ctrail",
@@ -23524,8 +23433,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2024-10-30"
+    ]
   },
   "char_128_plosis": {
     "id": "char_128_plosis",
@@ -23535,12 +23443,11 @@
     "class": "Medic",
     "branch": {
       "id": "ringhealer",
-      "name": "Multi-target"
+      "name": "Multi-target Medic"
     },
     "isCnOnly": false,
     "factions": ["rhine", "columbia"],
-    "factionsHidden": ["rhodes"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skcom_heal_up[3]",
@@ -23887,7 +23794,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2019-05-01"
+    "factionsHidden": ["rhodes"]
   },
   "char_275_breeze": {
     "id": "char_275_breeze",
@@ -23897,7 +23804,7 @@
     "class": "Medic",
     "branch": {
       "id": "ringhealer",
-      "name": "Multi-target"
+      "name": "Multi-target Medic"
     },
     "isCnOnly": false,
     "factions": ["victoria"],
@@ -24247,8 +24154,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-05-01"
+    ]
   },
   "char_4163_rosesa": {
     "id": "char_4163_rosesa",
@@ -24258,7 +24164,7 @@
     "class": "Medic",
     "branch": {
       "id": "ringhealer",
-      "name": "Multi-target"
+      "name": "Multi-target Medic"
     },
     "isCnOnly": false,
     "factions": ["iberia"],
@@ -24608,8 +24514,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2024-12-04"
+    ]
   },
   "char_115_headbr": {
     "id": "char_115_headbr",
@@ -24623,7 +24528,7 @@
     },
     "isCnOnly": false,
     "factions": ["student", "ursus"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skcom_charge_cost[3]",
@@ -24969,8 +24874,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-05-01"
+    ]
   },
   "char_102_texas": {
     "id": "char_102_texas",
@@ -24984,8 +24888,7 @@
     },
     "isCnOnly": false,
     "factions": ["penguin", "lungmen"],
-    "factionsHidden": ["siracusa"],
-    "pools": ["Kernel", "Kernel CN", "Free", "Recruitment"],
+    "pools": ["Free", "Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skcom_charge_cost[3]",
@@ -25332,7 +25235,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2019-05-01"
+    "factionsHidden": ["siracusa"]
   },
   "char_349_chiave": {
     "id": "char_349_chiave",
@@ -25346,7 +25249,7 @@
     },
     "isCnOnly": false,
     "factions": ["chiave", "siracusa"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skcom_charge_cost[3]",
@@ -25692,8 +25595,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2020-07-27"
+    ]
   },
   "char_488_buildr": {
     "id": "char_488_buildr",
@@ -26053,8 +25955,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2023-07-27"
+    ]
   },
   "char_4023_rfalcn": {
     "id": "char_4023_rfalcn",
@@ -26414,8 +26315,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2024-01-29"
+    ]
   },
   "char_4199_makiri": {
     "id": "char_4199_makiri",
@@ -26775,8 +26675,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2025-07-31"
+    ]
   },
   "char_261_sddrag": {
     "id": "char_261_sddrag",
@@ -26790,8 +26689,7 @@
     },
     "isCnOnly": false,
     "factions": ["victoria"],
-    "factionsHidden": ["tara"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skcom_quickattack[3]",
@@ -27138,7 +27036,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2019-05-01"
+    "factionsHidden": ["tara", "victoria"]
   },
   "char_496_wildmn": {
     "id": "char_496_wildmn",
@@ -27498,12 +27396,11 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2021-10-29"
+    ]
   },
   "char_1036_fang2": {
     "id": "char_1036_fang2",
-    "name": "Fang the Fire-sharpened",
+    "name": "Fang the Fire-Sharpened",
     "cnName": "历阵锐枪芬",
     "rarity": 5,
     "class": "Vanguard",
@@ -27513,7 +27410,6 @@
     },
     "isCnOnly": false,
     "factions": ["rhodes"],
-    "factionsHidden": ["kazimierz"],
     "pools": ["Standard"],
     "skillData": [
       {
@@ -27861,7 +27757,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2024-04-30"
+    "factionsHidden": ["kazimierz"]
   },
   "char_401_elysm": {
     "id": "char_401_elysm",
@@ -27875,8 +27771,7 @@
     },
     "isCnOnly": false,
     "factions": ["rhodes"],
-    "factionsHidden": ["iberia"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skcom_assist_cost[3]",
@@ -28223,7 +28118,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2020-04-30"
+    "factionsHidden": ["iberia"]
   },
   "char_4119_wanqin": {
     "id": "char_4119_wanqin",
@@ -28583,8 +28478,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2024-01-29"
+    ]
   },
   "char_4237_jcinta": {
     "id": "char_4237_jcinta",
@@ -28603,7 +28497,7 @@
       {
         "skillId": "skcom_assist_cost[3]",
         "iconId": null,
-        "skillName": "支援号令·γ型",
+        "skillName": "Support γ",
         "masteries": [
           {
             "masteryLevel": 1,
@@ -28944,8 +28838,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2026-07-30"
+    ]
   },
   "char_476_blkngt": {
     "id": "char_476_blkngt",
@@ -29305,8 +29198,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2022-01-23"
+    ]
   },
   "char_4147_mitm": {
     "id": "char_4147_mitm",
@@ -29666,8 +29558,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2024-07-05"
+    ]
   },
   "char_497_ctable": {
     "id": "char_497_ctable",
@@ -29681,7 +29572,6 @@
     },
     "isCnOnly": false,
     "factions": ["rhodes"],
-    "factionsHidden": ["bolivar"],
     "pools": ["Standard"],
     "skillData": [
       {
@@ -30029,7 +29919,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2022-08-08"
+    "factionsHidden": ["bolivar"]
   },
   "char_4017_puzzle": {
     "id": "char_4017_puzzle",
@@ -30389,8 +30279,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2022-12-14"
+    ]
   },
   "char_4144_chilc": {
     "id": "char_4144_chilc",
@@ -30750,8 +30639,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2024-08-30"
+    ]
   },
   "char_4052_surfer": {
     "id": "char_4052_surfer",
@@ -31111,8 +30999,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2025-01-21"
+    ]
   },
   "char_308_swire": {
     "id": "char_308_swire",
@@ -31126,7 +31013,7 @@
     },
     "isCnOnly": false,
     "factions": ["lgd", "lungmen"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_swire_1",
@@ -31472,8 +31359,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-05-01"
+    ]
   },
   "char_265_sophia": {
     "id": "char_265_sophia",
@@ -31833,8 +31719,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2020-10-12"
+    ]
   },
   "char_4106_bryota": {
     "id": "char_4106_bryota",
@@ -32194,8 +32079,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2023-07-27"
+    ]
   },
   "char_4125_rdoc": {
     "id": "char_4125_rdoc",
@@ -32555,8 +32439,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2024-03-06"
+    ]
   },
   "char_4245_alga": {
     "id": "char_4245_alga",
@@ -32916,8 +32799,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2026-10-29"
+    ]
   },
   "char_106_franka": {
     "id": "char_106_franka",
@@ -33277,8 +33159,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-05-01"
+    ]
   },
   "char_131_flameb": {
     "id": "char_131_flameb",
@@ -33638,8 +33519,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-10-15"
+    ]
   },
   "char_154_morgan": {
     "id": "char_154_morgan",
@@ -33999,8 +33879,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2023-04-03"
+    ]
   },
   "char_4142_laios": {
     "id": "char_4142_laios",
@@ -34360,8 +34239,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2024-08-30"
+    ]
   },
   "char_155_tiger": {
     "id": "char_155_tiger",
@@ -34375,7 +34253,7 @@
     },
     "isCnOnly": false,
     "factions": ["glasgow", "victoria"],
-    "pools": ["Free", "Recruitment"],
+    "pools": ["Recruitment", "Standard"],
     "skillData": [
       {
         "skillId": "skchr_tiger_1",
@@ -34721,8 +34599,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-05-01"
+    ]
   },
   "char_415_flint": {
     "id": "char_415_flint",
@@ -34736,7 +34613,7 @@
     },
     "isCnOnly": false,
     "factions": ["sargon"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_flint_1",
@@ -35082,8 +34959,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2020-08-24"
+    ]
   },
   "char_157_dagda": {
     "id": "char_157_dagda",
@@ -35443,8 +35319,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2022-10-09"
+    ]
   },
   "char_140_whitew": {
     "id": "char_140_whitew",
@@ -35804,8 +35679,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-05-01"
+    ]
   },
   "char_294_ayer": {
     "id": "char_294_ayer",
@@ -35819,7 +35693,7 @@
     },
     "isCnOnly": false,
     "factions": ["rim"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_ayer_1",
@@ -36165,8 +36039,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2020-07-08"
+    ]
   },
   "char_194_leto": {
     "id": "char_194_leto",
@@ -36526,8 +36399,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2023-12-02"
+    ]
   },
   "char_4083_chimes": {
     "id": "char_4083_chimes",
@@ -36887,8 +36759,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2023-02-09"
+    ]
   },
   "char_252_bibeak": {
     "id": "char_252_bibeak",
@@ -37248,8 +37119,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2020-03-15"
+    ]
   },
   "char_459_tachak": {
     "id": "char_459_tachak",
@@ -37263,7 +37133,7 @@
     },
     "isCnOnly": false,
     "factions": ["rainbow"],
-    "pools": ["Limited", "Free"],
+    "pools": ["Free", "Limited"],
     "skillData": [
       {
         "skillId": "skchr_tachak_1",
@@ -37609,8 +37479,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2021-03-05"
+    ]
   },
   "char_143_ghost": {
     "id": "char_143_ghost",
@@ -37624,7 +37493,7 @@
     },
     "isCnOnly": false,
     "factions": ["abyssal", "egir"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skcom_atk_up[3]",
@@ -37970,8 +37839,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-05-01"
+    ]
   },
   "char_356_broca": {
     "id": "char_356_broca",
@@ -37985,7 +37853,7 @@
     },
     "isCnOnly": false,
     "factions": ["chiave", "siracusa"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_broca_1",
@@ -38331,8 +38199,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-05-01"
+    ]
   },
   "char_4126_fuze": {
     "id": "char_4126_fuze",
@@ -38346,7 +38213,7 @@
     },
     "isCnOnly": false,
     "factions": ["rainbow"],
-    "pools": ["Limited", "Free"],
+    "pools": ["Free", "Limited"],
     "skillData": [
       {
         "skillId": "skchr_fuze_1",
@@ -38692,8 +38559,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2024-03-06"
+    ]
   },
   "char_4166_varkis": {
     "id": "char_4166_varkis",
@@ -39053,8 +38919,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2026-01-06"
+    ]
   },
   "char_274_astesi": {
     "id": "char_274_astesi",
@@ -39068,7 +38933,7 @@
     },
     "isCnOnly": false,
     "factions": ["columbia"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_astesi_1",
@@ -39414,8 +39279,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-05-01"
+    ]
   },
   "char_333_sidero": {
     "id": "char_333_sidero",
@@ -39775,8 +39639,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2020-04-20"
+    ]
   },
   "char_475_akafyu": {
     "id": "char_475_akafyu",
@@ -39790,7 +39653,7 @@
     },
     "isCnOnly": false,
     "factions": ["higashi"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_akafyu_1",
@@ -40136,8 +39999,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2021-04-29"
+    ]
   },
   "char_1030_noirc2": {
     "id": "char_1030_noirc2",
@@ -40151,7 +40013,6 @@
     },
     "isCnOnly": false,
     "factions": ["action4", "rhodes"],
-    "factionsHidden": ["higashi"],
     "pools": ["Limited"],
     "skillData": [
       {
@@ -40499,7 +40360,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2023-03-04"
+    "factionsHidden": ["higashi"]
   },
   "char_421_crow": {
     "id": "char_421_crow",
@@ -40513,7 +40374,7 @@
     },
     "isCnOnly": false,
     "factions": ["bolivar"],
-    "pools": ["Kernel", "Kernel CN"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_crow_1",
@@ -40859,8 +40720,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2021-07-31"
+    ]
   },
   "char_4066_highmo": {
     "id": "char_4066_highmo",
@@ -41220,8 +41080,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2022-09-26"
+    ]
   },
   "char_486_takila": {
     "id": "char_486_takila",
@@ -41581,8 +41440,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2021-07-31"
+    ]
   },
   "char_4131_odda": {
     "id": "char_4131_odda",
@@ -41943,7 +41801,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2024-04-09"
+    "factionsHidden": ["babel"]
   },
   "char_4187_graceb": {
     "id": "char_4187_graceb",
@@ -41953,11 +41811,10 @@
     "class": "Guard",
     "branch": {
       "id": "primguard",
-      "name": "Primal"
+      "name": "Primal Guard"
     },
     "isCnOnly": false,
     "factions": ["bolivar"],
-    "factionsHidden": ["laterano"],
     "pools": ["Standard"],
     "skillData": [
       {
@@ -42231,11 +42088,11 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2025-04-30"
+    "factionsHidden": ["laterano"]
   },
   "char_4185_amoris": {
     "id": "char_4185_amoris",
-    "name": "Yūtenji Nyamu",
+    "name": "Nyamu Yūtenji",
     "cnName": "祐天寺若麦",
     "rarity": 5,
     "class": "Guard",
@@ -42245,7 +42102,7 @@
     },
     "isCnOnly": false,
     "factions": ["mujica"],
-    "pools": ["Limited", "Free"],
+    "pools": ["Free", "Limited"],
     "skillData": [
       {
         "skillId": "skchr_amoris_1",
@@ -42591,8 +42448,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2025-09-02"
+    ]
   },
   "char_394_hadiya": {
     "id": "char_394_hadiya",
@@ -42879,7 +42735,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2025-10-31"
+    "factionsHidden": ["columbia"]
   },
   "char_1049_catap2": {
     "id": "char_1049_catap2",
@@ -42893,7 +42749,6 @@
     },
     "isCnOnly": false,
     "factions": ["reserve6", "rhodes"],
-    "factionsHidden": ["kazimierz"],
     "pools": ["Limited"],
     "skillData": [
       {
@@ -43241,7 +43096,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2026-05-27"
+    "factionsHidden": ["kazimierz"]
   },
   "char_129_bluep": {
     "id": "char_129_bluep",
@@ -43255,7 +43110,7 @@
     },
     "isCnOnly": false,
     "factions": ["iberia"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_bluep_1",
@@ -43601,8 +43456,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-05-01"
+    ]
   },
   "char_204_platnm": {
     "id": "char_204_platnm",
@@ -43616,7 +43470,7 @@
     },
     "isCnOnly": false,
     "factions": ["kazimierz"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skcom_atk_up[3]",
@@ -43962,8 +43816,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-05-01"
+    ]
   },
   "char_367_swllow": {
     "id": "char_367_swllow",
@@ -43977,7 +43830,7 @@
     },
     "isCnOnly": false,
     "factions": ["rhodes"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_swllow_1",
@@ -44323,8 +44176,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-12-11"
+    ]
   },
   "char_365_aprl": {
     "id": "char_365_aprl",
@@ -44338,7 +44190,7 @@
     },
     "isCnOnly": false,
     "factions": ["rim"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_aprl_1",
@@ -44684,8 +44536,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2020-09-23"
+    ]
   },
   "char_1021_kroos2": {
     "id": "char_1021_kroos2",
@@ -44699,7 +44550,6 @@
     },
     "isCnOnly": false,
     "factions": ["rhodes"],
-    "factionsHidden": ["rim"],
     "pools": ["Free"],
     "skillData": [
       {
@@ -45047,7 +44897,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2022-01-23"
+    "factionsHidden": ["rim"]
   },
   "char_498_inside": {
     "id": "char_498_inside",
@@ -45407,8 +45257,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2023-06-02"
+    ]
   },
   "char_219_meteo": {
     "id": "char_219_meteo",
@@ -45422,7 +45271,7 @@
     },
     "isCnOnly": false,
     "factions": ["rhodes"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_meteo_1",
@@ -45768,8 +45617,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-05-01"
+    ]
   },
   "char_379_sesa": {
     "id": "char_379_sesa",
@@ -45783,7 +45631,7 @@
     },
     "isCnOnly": false,
     "factions": ["sargon"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skcom_atk_up[3]",
@@ -46129,8 +45977,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2020-03-15"
+    ]
   },
   "char_4078_bdhkgt": {
     "id": "char_4078_bdhkgt",
@@ -46490,8 +46337,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2023-01-14"
+    ]
   },
   "char_279_excu": {
     "id": "char_279_excu",
@@ -46505,7 +46351,7 @@
     },
     "isCnOnly": false,
     "factions": ["laterano"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_excu_1",
@@ -46851,8 +46697,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-10-15"
+    ]
   },
   "char_346_aosta": {
     "id": "char_346_aosta",
@@ -46866,7 +46711,7 @@
     },
     "isCnOnly": false,
     "factions": ["chiave", "siracusa"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skcom_quickattack[3]",
@@ -47212,8 +47057,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2020-10-12"
+    ]
   },
   "char_4203_kichi": {
     "id": "char_4203_kichi",
@@ -47573,8 +47417,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2025-07-31"
+    ]
   },
   "char_4213_skybx": {
     "id": "char_4213_skybx",
@@ -47860,8 +47703,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2025-12-04"
+    ]
   },
   "char_4218_aigis": {
     "id": "char_4218_aigis",
@@ -47875,7 +47717,6 @@
     },
     "isCnOnly": true,
     "factions": ["sees"],
-    "factionsHidden": ["laterano"],
     "pools": ["Limited"],
     "skillData": [
       {
@@ -48223,7 +48064,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2026-09-03"
+    "factionsHidden": ["laterano"]
   },
   "char_002_amiya": {
     "id": "char_002_amiya",
@@ -48233,11 +48074,10 @@
     "class": "Caster",
     "branch": {
       "id": "corecaster",
-      "name": "Core"
+      "name": "Core Caster"
     },
     "isCnOnly": false,
     "factions": ["rhodes"],
-    "factionsHidden": ["rim"],
     "pools": ["Free"],
     "skillData": [
       {
@@ -48649,7 +48489,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2019-05-01"
+    "factionsHidden": ["rim", "babel"]
   },
   "char_405_absin": {
     "id": "char_405_absin",
@@ -48659,7 +48499,7 @@
     "class": "Caster",
     "branch": {
       "id": "corecaster",
-      "name": "Core"
+      "name": "Core Caster"
     },
     "isCnOnly": false,
     "factions": ["student", "ursus"],
@@ -49009,8 +48849,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2020-06-16"
+    ]
   },
   "char_411_tomimi": {
     "id": "char_411_tomimi",
@@ -49020,7 +48859,7 @@
     "class": "Caster",
     "branch": {
       "id": "corecaster",
-      "name": "Core"
+      "name": "Core Caster"
     },
     "isCnOnly": false,
     "factions": ["sargon"],
@@ -49370,8 +49209,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2020-08-24"
+    ]
   },
   "char_466_qanik": {
     "id": "char_466_qanik",
@@ -49381,7 +49219,7 @@
     "class": "Caster",
     "branch": {
       "id": "corecaster",
-      "name": "Core"
+      "name": "Core Caster"
     },
     "isCnOnly": false,
     "factions": ["sami"],
@@ -49731,8 +49569,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2022-10-31"
+    ]
   },
   "char_166_skfire": {
     "id": "char_166_skfire",
@@ -49742,7 +49579,7 @@
     "class": "Caster",
     "branch": {
       "id": "splashcaster",
-      "name": "Splash"
+      "name": "Splash Caster"
     },
     "isCnOnly": false,
     "factions": ["victoria"],
@@ -50092,8 +49929,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-05-01"
+    ]
   },
   "char_306_leizi": {
     "id": "char_306_leizi",
@@ -50103,11 +49939,11 @@
     "class": "Caster",
     "branch": {
       "id": "chain",
-      "name": "Chain"
+      "name": "Chain Caster"
     },
     "isCnOnly": false,
     "factions": ["yan"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skcom_atk_up[3]",
@@ -50453,8 +50289,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2020-02-23"
+    ]
   },
   "char_135_halo": {
     "id": "char_135_halo",
@@ -50464,7 +50299,7 @@
     "class": "Caster",
     "branch": {
       "id": "chain",
-      "name": "Chain"
+      "name": "Chain Caster"
     },
     "isCnOnly": false,
     "factions": ["rhine", "columbia"],
@@ -50814,8 +50649,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2022-07-03"
+    ]
   },
   "char_344_beewax": {
     "id": "char_344_beewax",
@@ -50825,11 +50659,11 @@
     "class": "Caster",
     "branch": {
       "id": "phalanx",
-      "name": "Phalanx"
+      "name": "Phalanx Caster"
     },
     "isCnOnly": false,
     "factions": ["sargon"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_beewax_1",
@@ -51175,8 +51009,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2020-07-27"
+    ]
   },
   "char_373_lionhd": {
     "id": "char_373_lionhd",
@@ -51186,11 +51019,11 @@
     "class": "Caster",
     "branch": {
       "id": "splashcaster",
-      "name": "Splash"
+      "name": "Splash Caster"
     },
     "isCnOnly": false,
     "factions": ["rim"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skcom_atk_up[3]",
@@ -51536,8 +51369,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2020-06-16"
+    ]
   },
   "char_341_sntlla": {
     "id": "char_341_sntlla",
@@ -51547,7 +51379,7 @@
     "class": "Caster",
     "branch": {
       "id": "splashcaster",
-      "name": "Splash"
+      "name": "Splash Caster"
     },
     "isCnOnly": false,
     "factions": ["sami"],
@@ -51897,8 +51729,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2023-07-05"
+    ]
   },
   "char_4031_liesel": {
     "id": "char_4031_liesel",
@@ -51908,11 +51739,10 @@
     "class": "Caster",
     "branch": {
       "id": "splashcaster",
-      "name": "Splash"
+      "name": "Splash Caster"
     },
     "isCnOnly": false,
     "factions": ["siracusa"],
-    "factionsHidden": ["leithanien"],
     "pools": ["Standard"],
     "skillData": [
       {
@@ -52260,7 +52090,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2026-03-09"
+    "factionsHidden": ["leithanien"]
   },
   "char_388_mint": {
     "id": "char_388_mint",
@@ -52270,7 +52100,7 @@
     "class": "Caster",
     "branch": {
       "id": "phalanx",
-      "name": "Phalanx"
+      "name": "Phalanx Caster"
     },
     "isCnOnly": false,
     "factions": ["victoria"],
@@ -52620,8 +52450,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2020-09-23"
+    ]
   },
   "char_338_iris": {
     "id": "char_338_iris",
@@ -52631,11 +52460,11 @@
     "class": "Caster",
     "branch": {
       "id": "mystic",
-      "name": "Mystic"
+      "name": "Mystic Caster"
     },
     "isCnOnly": false,
     "factions": ["victoria"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_iris_1",
@@ -52981,8 +52810,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2020-12-29"
+    ]
   },
   "char_297_hamoni": {
     "id": "char_297_hamoni",
@@ -52992,7 +52820,7 @@
     "class": "Caster",
     "branch": {
       "id": "mystic",
-      "name": "Mystic"
+      "name": "Mystic Caster"
     },
     "isCnOnly": false,
     "factions": ["tara", "victoria"],
@@ -53342,8 +53170,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2022-12-14"
+    ]
   },
   "char_4110_delphn": {
     "id": "char_4110_delphn",
@@ -53353,7 +53180,7 @@
     "class": "Caster",
     "branch": {
       "id": "mystic",
-      "name": "Mystic"
+      "name": "Mystic Caster"
     },
     "isCnOnly": false,
     "factions": ["victoria"],
@@ -53703,8 +53530,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2023-09-29"
+    ]
   },
   "char_1011_lava2": {
     "id": "char_1011_lava2",
@@ -53714,11 +53540,10 @@
     "class": "Caster",
     "branch": {
       "id": "splashcaster",
-      "name": "Splash"
+      "name": "Splash Caster"
     },
     "isCnOnly": false,
     "factions": ["rhodes"],
-    "factionsHidden": ["victoria"],
     "pools": ["Free"],
     "skillData": [
       {
@@ -54066,7 +53891,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2021-02-03"
+    "factionsHidden": ["victoria"]
   },
   "char_489_serum": {
     "id": "char_489_serum",
@@ -54076,7 +53901,7 @@
     "class": "Caster",
     "branch": {
       "id": "blastcaster",
-      "name": "Blast"
+      "name": "Blast Caster"
     },
     "isCnOnly": false,
     "factions": ["columbia"],
@@ -54426,8 +54251,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2021-10-29"
+    ]
   },
   "char_446_aroma": {
     "id": "char_446_aroma",
@@ -54437,11 +54261,10 @@
     "class": "Caster",
     "branch": {
       "id": "blastcaster",
-      "name": "Blast"
+      "name": "Blast Caster"
     },
     "isCnOnly": false,
     "factions": ["siracusa"],
-    "factionsHidden": ["columbia"],
     "pools": ["Standard"],
     "skillData": [
       {
@@ -54789,7 +54612,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2024-04-09"
+    "factionsHidden": ["columbia"]
   },
   "char_4013_kjera": {
     "id": "char_4013_kjera",
@@ -54799,11 +54622,10 @@
     "class": "Caster",
     "branch": {
       "id": "funnel",
-      "name": "Mech-accord"
+      "name": "Mech-accord Caster"
     },
     "isCnOnly": false,
     "factions": ["kjerag"],
-    "factionsHidden": ["karlan"],
     "pools": ["Free"],
     "skillData": [
       {
@@ -55151,7 +54973,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2021-12-20"
+    "factionsHidden": ["karlan", "kjerag"]
   },
   "char_4040_rockr": {
     "id": "char_4040_rockr",
@@ -55161,7 +54983,7 @@
     "class": "Caster",
     "branch": {
       "id": "funnel",
-      "name": "Mech-accord"
+      "name": "Mech-accord Caster"
     },
     "isCnOnly": false,
     "factions": ["victoria"],
@@ -55511,8 +55333,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2022-04-13"
+    ]
   },
   "char_4054_malist": {
     "id": "char_4054_malist",
@@ -55522,7 +55343,7 @@
     "class": "Caster",
     "branch": {
       "id": "funnel",
-      "name": "Mech-accord"
+      "name": "Mech-accord Caster"
     },
     "isCnOnly": false,
     "factions": ["sargon"],
@@ -55872,8 +55693,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2022-08-08"
+    ]
   },
   "char_4236_tmslot": {
     "id": "char_4236_tmslot",
@@ -55883,7 +55703,7 @@
     "class": "Caster",
     "branch": {
       "id": "funnel",
-      "name": "Mech-accord"
+      "name": "Mech-accord Caster"
     },
     "isCnOnly": true,
     "factions": ["rim"],
@@ -55892,7 +55712,7 @@
       {
         "skillId": "skcom_atk_up[3]",
         "iconId": null,
-        "skillName": "攻击力强化·γ型",
+        "skillName": "ATK Up γ",
         "masteries": [
           {
             "masteryLevel": 1,
@@ -56233,8 +56053,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2026-07-30"
+    ]
   },
   "char_499_kaitou": {
     "id": "char_499_kaitou",
@@ -56244,7 +56063,7 @@
     "class": "Caster",
     "branch": {
       "id": "primcaster",
-      "name": "Primal"
+      "name": "Primal Caster"
     },
     "isCnOnly": false,
     "factions": ["leithanien"],
@@ -56594,8 +56413,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2023-10-31"
+    ]
   },
   "char_4081_warmy": {
     "id": "char_4081_warmy",
@@ -56605,7 +56423,7 @@
     "class": "Caster",
     "branch": {
       "id": "primcaster",
-      "name": "Primal"
+      "name": "Primal Caster"
     },
     "isCnOnly": false,
     "factions": ["rim"],
@@ -56955,8 +56773,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2024-01-05"
+    ]
   },
   "char_4198_christ": {
     "id": "char_4198_christ",
@@ -56966,7 +56783,7 @@
     "class": "Caster",
     "branch": {
       "id": "primcaster",
-      "name": "Primal"
+      "name": "Primal Caster"
     },
     "isCnOnly": false,
     "factions": ["victoria"],
@@ -57316,8 +57133,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2025-06-03"
+    ]
   },
   "char_4164_tecno": {
     "id": "char_4164_tecno",
@@ -57327,7 +57143,7 @@
     "class": "Caster",
     "branch": {
       "id": "soulcaster",
-      "name": "Shaper"
+      "name": "Shaper Caster"
     },
     "isCnOnly": false,
     "factions": ["bolivar"],
@@ -57677,8 +57493,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2024-12-04"
+    ]
   },
   "char_242_otter": {
     "id": "char_242_otter",
@@ -57692,7 +57507,7 @@
     },
     "isCnOnly": false,
     "factions": ["rhine", "columbia"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_otter_1",
@@ -58038,8 +57853,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-05-01"
+    ]
   },
   "char_336_folivo": {
     "id": "char_336_folivo",
@@ -58399,8 +58213,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2020-07-27"
+    ]
   },
   "char_4140_lasher": {
     "id": "char_4140_lasher",
@@ -58760,8 +58573,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2024-07-31"
+    ]
   },
   "char_108_silent": {
     "id": "char_108_silent",
@@ -58775,7 +58587,7 @@
     },
     "isCnOnly": false,
     "factions": ["rhine", "columbia"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skcom_heal_up[3]",
@@ -59121,8 +58933,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-05-01"
+    ]
   },
   "char_171_bldsk": {
     "id": "char_171_bldsk",
@@ -59136,7 +58947,7 @@
     },
     "isCnOnly": false,
     "factions": ["rhodes"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_bldsk_1",
@@ -59483,7 +59294,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2019-05-01"
+    "factionsHidden": ["babel"]
   },
   "char_345_folnic": {
     "id": "char_345_folnic",
@@ -59497,7 +59308,6 @@
     },
     "isCnOnly": false,
     "factions": ["rhodes"],
-    "factionsHidden": ["ursus"],
     "pools": ["Free"],
     "skillData": [
       {
@@ -59844,8 +59654,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2020-07-08"
+    ]
   },
   "char_4196_reckpr": {
     "id": "char_4196_reckpr",
@@ -60205,8 +60014,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2025-07-07"
+    ]
   },
   "char_348_ceylon": {
     "id": "char_348_ceylon",
@@ -60566,8 +60374,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-09-10"
+    ]
   },
   "char_436_whispr": {
     "id": "char_436_whispr",
@@ -60581,7 +60388,7 @@
     },
     "isCnOnly": false,
     "factions": ["iberia"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_whispr_1",
@@ -60927,8 +60734,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2020-10-30"
+    ]
   },
   "char_4173_nowell": {
     "id": "char_4173_nowell",
@@ -61288,8 +61094,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2025-02-12"
+    ]
   },
   "char_402_tuye": {
     "id": "char_402_tuye",
@@ -61649,8 +61454,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2021-01-18"
+    ]
   },
   "char_473_mberry": {
     "id": "char_473_mberry",
@@ -61660,11 +61464,11 @@
     "class": "Medic",
     "branch": {
       "id": "wandermedic",
-      "name": "Wandering"
+      "name": "Wandering Medic"
     },
     "isCnOnly": false,
     "factions": ["yan"],
-    "pools": ["Kernel", "Kernel CN"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_mberry_1",
@@ -62010,8 +61814,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2021-09-16"
+    ]
   },
   "char_449_glider": {
     "id": "char_449_glider",
@@ -62021,7 +61824,7 @@
     "class": "Medic",
     "branch": {
       "id": "wandermedic",
-      "name": "Wandering"
+      "name": "Wandering Medic"
     },
     "isCnOnly": false,
     "factions": ["rim"],
@@ -62371,8 +62174,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2021-10-29"
+    ]
   },
   "char_4114_harold": {
     "id": "char_4114_harold",
@@ -62382,7 +62184,7 @@
     "class": "Medic",
     "branch": {
       "id": "wandermedic",
-      "name": "Wandering"
+      "name": "Wandering Medic"
     },
     "isCnOnly": false,
     "factions": ["victoria"],
@@ -62733,7 +62535,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2023-12-02"
+    "factionsHidden": ["kjerag"]
   },
   "char_1024_hbisc2": {
     "id": "char_1024_hbisc2",
@@ -62743,11 +62545,10 @@
     "class": "Medic",
     "branch": {
       "id": "incantationmedic",
-      "name": "Incantation"
+      "name": "Incantation Medic"
     },
     "isCnOnly": false,
     "factions": ["rhodes"],
-    "factionsHidden": ["victoria"],
     "pools": ["Kernel", "Kernel CN"],
     "skillData": [
       {
@@ -63095,7 +62896,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2022-06-08"
+    "factionsHidden": ["victoria"]
   },
   "char_494_vendla": {
     "id": "char_494_vendla",
@@ -63105,7 +62906,7 @@
     "class": "Medic",
     "branch": {
       "id": "incantationmedic",
-      "name": "Incantation"
+      "name": "Incantation Medic"
     },
     "isCnOnly": false,
     "factions": ["victoria"],
@@ -63455,8 +63256,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2023-09-29"
+    ]
   },
   "char_4241_renatu": {
     "id": "char_4241_renatu",
@@ -63466,7 +63266,7 @@
     "class": "Medic",
     "branch": {
       "id": "incantationmedic",
-      "name": "Incantation"
+      "name": "Incantation Medic"
     },
     "isCnOnly": true,
     "factions": ["victoria"],
@@ -63816,8 +63616,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2026-11-27"
+    ]
   },
   "char_4071_peper": {
     "id": "char_4071_peper",
@@ -63827,11 +63626,10 @@
     "class": "Medic",
     "branch": {
       "id": "chainhealer",
-      "name": "Chain"
+      "name": "Chain Medic"
     },
     "isCnOnly": false,
     "factions": ["rhodes"],
-    "factionsHidden": ["columbia"],
     "pools": ["Standard"],
     "skillData": [
       {
@@ -64178,8 +63976,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2022-10-09"
+    ]
   },
   "char_4139_papyrs": {
     "id": "char_4139_papyrs",
@@ -64189,7 +63986,7 @@
     "class": "Medic",
     "branch": {
       "id": "chainhealer",
-      "name": "Chain"
+      "name": "Chain Medic"
     },
     "isCnOnly": false,
     "factions": ["sargon"],
@@ -64539,8 +64336,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2024-07-31"
+    ]
   },
   "char_4224_turdus": {
     "id": "char_4224_turdus",
@@ -64550,7 +64346,7 @@
     "class": "Medic",
     "branch": {
       "id": "chainhealer",
-      "name": "Chain"
+      "name": "Chain Medic"
     },
     "isCnOnly": false,
     "factions": ["ursus"],
@@ -64900,8 +64696,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2026-04-03"
+    ]
   },
   "char_4222_taraxa": {
     "id": "char_4222_taraxa",
@@ -64915,7 +64710,6 @@
     },
     "isCnOnly": false,
     "factions": ["yan"],
-    "factionsHidden": ["sargon"],
     "pools": ["Standard"],
     "skillData": [
       {
@@ -65189,7 +64983,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2026-02-06"
+    "factionsHidden": ["sargon"]
   },
   "char_148_nearl": {
     "id": "char_148_nearl",
@@ -65203,8 +64997,7 @@
     },
     "isCnOnly": false,
     "factions": ["followers"],
-    "factionsHidden": ["kazimierz"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_nearl_1",
@@ -65551,7 +65344,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2019-05-01"
+    "factionsHidden": ["kazimierz", "rhodes"]
   },
   "char_226_hmau": {
     "id": "char_226_hmau",
@@ -65565,7 +65358,7 @@
     },
     "isCnOnly": false,
     "factions": ["lee", "lungmen"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_hmau_1",
@@ -65911,8 +65704,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2020-01-13"
+    ]
   },
   "char_4109_baslin": {
     "id": "char_4109_baslin",
@@ -66272,8 +66064,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2023-10-31"
+    ]
   },
   "char_4143_sensi": {
     "id": "char_4143_sensi",
@@ -66287,7 +66078,7 @@
     },
     "isCnOnly": false,
     "factions": ["laios"],
-    "pools": ["Limited", "Free"],
+    "pools": ["Free", "Limited"],
     "skillData": [
       {
         "skillId": "skchr_sensi_1",
@@ -66633,8 +66424,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2024-08-30"
+    ]
   },
   "char_144_red": {
     "id": "char_144_red",
@@ -66648,8 +66438,7 @@
     },
     "isCnOnly": false,
     "factions": ["sweep", "rhodes"],
-    "factionsHidden": ["siracusa"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_red_1",
@@ -66996,7 +66785,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2019-05-01"
+    "factionsHidden": ["siracusa"]
   },
   "char_243_waaifu": {
     "id": "char_243_waaifu",
@@ -67010,7 +66799,7 @@
     },
     "isCnOnly": false,
     "factions": ["lee", "lungmen"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_waaifu_1",
@@ -67356,8 +67145,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-11-19"
+    ]
   },
   "char_214_kafka": {
     "id": "char_214_kafka",
@@ -67371,7 +67159,7 @@
     },
     "isCnOnly": false,
     "factions": ["columbia"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_kafka_1",
@@ -67717,12 +67505,11 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2020-12-15"
+    ]
   },
   "char_455_nothin": {
     "id": "char_455_nothin",
-    "name": "Mr.Nothing",
+    "name": "Mr. Nothing",
     "cnName": "乌有",
     "rarity": 5,
     "class": "Specialist",
@@ -67732,7 +67519,7 @@
     },
     "isCnOnly": false,
     "factions": ["yan"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_nothin_1",
@@ -68078,8 +67865,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2021-02-03"
+    ]
   },
   "char_4155_talr": {
     "id": "char_4155_talr",
@@ -68439,8 +68225,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2024-10-30"
+    ]
   },
   "char_107_liskam": {
     "id": "char_107_liskam",
@@ -68454,7 +68239,7 @@
     },
     "isCnOnly": false,
     "factions": ["blacksteel", "columbia"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_liskam_1",
@@ -68800,8 +68585,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-05-01"
+    ]
   },
   "char_4137_udflow": {
     "id": "char_4137_udflow",
@@ -69161,8 +68945,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2024-05-28"
+    ]
   },
   "char_201_moeshd": {
     "id": "char_201_moeshd",
@@ -69176,7 +68959,7 @@
     },
     "isCnOnly": false,
     "factions": ["penguin", "lungmen"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_moeshd_1",
@@ -69522,8 +69305,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-05-01"
+    ]
   },
   "char_325_bison": {
     "id": "char_325_bison",
@@ -69883,8 +69665,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-11-19"
+    ]
   },
   "char_163_hpsts": {
     "id": "char_163_hpsts",
@@ -69898,7 +69679,7 @@
     },
     "isCnOnly": false,
     "factions": ["minos"],
-    "pools": ["Free", "Recruitment"],
+    "pools": ["Recruitment", "Standard"],
     "skillData": [
       {
         "skillId": "skchr_hpsts_1",
@@ -70244,8 +70025,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-05-01"
+    ]
   },
   "char_4207_branch": {
     "id": "char_4207_branch",
@@ -70605,8 +70385,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2025-09-29"
+    ]
   },
   "char_378_asbest": {
     "id": "char_378_asbest",
@@ -70620,7 +70399,7 @@
     },
     "isCnOnly": false,
     "factions": ["rim"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_asbest_1",
@@ -70966,8 +70745,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2020-06-01"
+    ]
   },
   "char_4025_aprot2": {
     "id": "char_4025_aprot2",
@@ -71327,8 +71105,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2021-12-31"
+    ]
   },
   "char_4047_pianst": {
     "id": "char_4047_pianst",
@@ -71688,8 +71465,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2022-06-08"
+    ]
   },
   "char_457_blitz": {
     "id": "char_457_blitz",
@@ -72049,8 +71825,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2021-03-05"
+    ]
   },
   "char_304_zebra": {
     "id": "char_304_zebra",
@@ -72064,7 +71839,6 @@
     },
     "isCnOnly": false,
     "factions": ["rhodes"],
-    "factionsHidden": ["sargon"],
     "pools": ["Free"],
     "skillData": [
       {
@@ -72412,7 +72186,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2021-04-14"
+    "factionsHidden": ["sargon"]
   },
   "char_431_ashlok": {
     "id": "char_431_ashlok",
@@ -72772,8 +72546,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2021-10-11"
+    ]
   },
   "char_493_firwhl": {
     "id": "char_493_firwhl",
@@ -73133,8 +72906,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2023-01-14"
+    ]
   },
   "char_422_aurora": {
     "id": "char_422_aurora",
@@ -73148,7 +72920,6 @@
     },
     "isCnOnly": false,
     "factions": ["kjerag"],
-    "factionsHidden": ["karlan"],
     "pools": ["Kernel", "Kernel CN"],
     "skillData": [
       {
@@ -73496,7 +73267,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2021-12-20"
+    "factionsHidden": ["karlan", "kjerag"]
   },
   "char_464_cement": {
     "id": "char_464_cement",
@@ -73856,8 +73627,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2023-04-03"
+    ]
   },
   "char_4148_philae": {
     "id": "char_4148_philae",
@@ -74217,8 +73987,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2024-10-30"
+    ]
   },
   "char_4225_tanya": {
     "id": "char_4225_tanya",
@@ -74578,8 +74347,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2026-04-28"
+    ]
   },
   "char_4169_caledo": {
     "id": "char_4169_caledo",
@@ -74939,8 +74707,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2026-10-29"
+    ]
   },
   "char_145_prove": {
     "id": "char_145_prove",
@@ -74954,7 +74721,7 @@
     },
     "isCnOnly": false,
     "factions": ["siracusa"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_prove_1",
@@ -75300,8 +75067,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-05-01"
+    ]
   },
   "char_4006_melnte": {
     "id": "char_4006_melnte",
@@ -75661,8 +75427,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2023-04-28"
+    ]
   },
   "char_158_milu": {
     "id": "char_158_milu",
@@ -75676,7 +75441,7 @@
     },
     "isCnOnly": false,
     "factions": ["rhodes"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_milu_1",
@@ -76023,7 +75788,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2019-05-01"
+    "factionsHidden": ["kazimierz"]
   },
   "char_218_cuttle": {
     "id": "char_218_cuttle",
@@ -76037,7 +75802,7 @@
     },
     "isCnOnly": false,
     "factions": ["abyssal", "egir"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skcom_atk_up[3]",
@@ -76383,8 +76148,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2020-08-10"
+    ]
   },
   "char_4014_lunacu": {
     "id": "char_4014_lunacu",
@@ -76744,8 +76508,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2022-10-31"
+    ]
   },
   "char_363_toddi": {
     "id": "char_363_toddi",
@@ -76759,7 +76522,7 @@
     },
     "isCnOnly": false,
     "factions": ["victoria"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_toddi_1",
@@ -77105,8 +76868,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2021-04-14"
+    ]
   },
   "char_4043_erato": {
     "id": "char_4043_erato",
@@ -77466,8 +77228,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2022-05-16"
+    ]
   },
   "char_4221_ju": {
     "id": "char_4221_ju",
@@ -77827,8 +77588,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2026-02-06"
+    ]
   },
   "char_1027_greyy2": {
     "id": "char_1027_greyy2",
@@ -77842,7 +77602,6 @@
     },
     "isCnOnly": false,
     "factions": ["rhodes"],
-    "factionsHidden": ["bolivar"],
     "pools": ["Kernel", "Kernel CN"],
     "skillData": [
       {
@@ -78190,7 +77949,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2022-07-03"
+    "factionsHidden": ["bolivar"]
   },
   "char_4104_coldst": {
     "id": "char_4104_coldst",
@@ -78550,8 +78309,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2023-09-03"
+    ]
   },
   "char_4211_snhunt": {
     "id": "char_4211_snhunt",
@@ -78911,8 +78669,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2025-10-31"
+    ]
   },
   "char_4177_brigid": {
     "id": "char_4177_brigid",
@@ -79272,8 +79029,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2025-03-06"
+    ]
   },
   "char_4240_roland": {
     "id": "char_4240_roland",
@@ -79283,7 +79039,7 @@
     "class": "Sniper",
     "branch": {
       "id": "mechanizedrifleman",
-      "name": "Mechanizedrifleman - 阵地射手"
+      "name": "阵地射手"
     },
     "isCnOnly": true,
     "factions": ["victoria"],
@@ -79559,8 +79315,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2026-11-27"
+    ]
   },
   "char_4015_spuria": {
     "id": "char_4015_spuria",
@@ -79920,8 +79675,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2023-06-02"
+    ]
   },
   "char_173_slchan": {
     "id": "char_173_slchan",
@@ -79935,8 +79689,7 @@
     },
     "isCnOnly": false,
     "factions": ["kjerag"],
-    "factionsHidden": ["karlan"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_slchan_1",
@@ -80283,7 +80036,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2019-05-01"
+    "factionsHidden": ["karlan", "kjerag"]
   },
   "char_383_snsant": {
     "id": "char_383_snsant",
@@ -80643,8 +80396,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2020-01-06"
+    ]
   },
   "char_4105_almond": {
     "id": "char_4105_almond",
@@ -81004,8 +80756,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2023-09-03"
+    ]
   },
   "char_174_slbell": {
     "id": "char_174_slbell",
@@ -81019,8 +80770,7 @@
     },
     "isCnOnly": false,
     "factions": ["kjerag"],
-    "factionsHidden": ["karlan"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_slbell_1",
@@ -81367,7 +81117,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2019-05-01"
+    "factionsHidden": ["karlan", "kjerag"]
   },
   "char_254_vodfox": {
     "id": "char_254_vodfox",
@@ -81381,7 +81131,7 @@
     },
     "isCnOnly": false,
     "factions": ["siracusa"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_vodfox_1",
@@ -81727,8 +81477,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2020-04-20"
+    ]
   },
   "char_4079_haini": {
     "id": "char_4079_haini",
@@ -82088,8 +81837,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2024-05-28"
+    ]
   },
   "char_393_toledo": {
     "id": "char_393_toledo",
@@ -82449,8 +82197,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2026-10-08"
+    ]
   },
   "char_195_glassb": {
     "id": "char_195_glassb",
@@ -82464,7 +82211,7 @@
     },
     "isCnOnly": false,
     "factions": ["student", "ursus"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_glassb_1",
@@ -82810,8 +82557,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-05-01"
+    ]
   },
   "char_326_glacus": {
     "id": "char_326_glacus",
@@ -82825,7 +82571,7 @@
     },
     "isCnOnly": false,
     "factions": ["iberia"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_glacus_1",
@@ -83171,8 +82917,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-09-10"
+    ]
   },
   "char_4032_provs": {
     "id": "char_4032_provs",
@@ -83532,8 +83277,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2022-09-02"
+    ]
   },
   "char_4122_grabds": {
     "id": "char_4122_grabds",
@@ -83893,8 +83637,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2024-01-29"
+    ]
   },
   "char_433_windft": {
     "id": "char_433_windft",
@@ -84254,8 +83997,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2022-04-29"
+    ]
   },
   "char_4162_cathy": {
     "id": "char_4162_cathy",
@@ -84615,8 +84357,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2024-09-29"
+    ]
   },
   "char_4178_alanna": {
     "id": "char_4178_alanna",
@@ -84976,8 +84717,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2025-04-03"
+    ]
   },
   "char_101_sora": {
     "id": "char_101_sora",
@@ -85337,8 +85077,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-05-01"
+    ]
   },
   "char_4045_heidi": {
     "id": "char_4045_heidi",
@@ -85698,12 +85437,11 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2022-04-13"
+    ]
   },
   "char_4184_dolris": {
     "id": "char_4184_dolris",
-    "name": "Misumi Uika",
+    "name": "Uika Misumi",
     "cnName": "三角初华",
     "rarity": 5,
     "class": "Supporter",
@@ -86059,8 +85797,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2025-09-02"
+    ]
   },
   "char_343_tknogi": {
     "id": "char_343_tknogi",
@@ -86074,7 +85811,7 @@
     },
     "isCnOnly": false,
     "factions": ["higashi"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_tknogi_1",
@@ -86420,8 +86157,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2020-06-01"
+    ]
   },
   "char_4019_ncdeer": {
     "id": "char_4019_ncdeer",
@@ -86435,7 +86171,7 @@
     },
     "isCnOnly": false,
     "factions": ["yan"],
-    "pools": ["Limited", "Free"],
+    "pools": ["Free", "Limited"],
     "skillData": [
       {
         "skillId": "skchr_ncdeer_1",
@@ -86781,8 +86517,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2022-01-06"
+    ]
   },
   "char_492_quercu": {
     "id": "char_492_quercu",
@@ -86796,7 +86531,6 @@
     },
     "isCnOnly": false,
     "factions": ["rhodes"],
-    "factionsHidden": ["victoria"],
     "pools": ["Kernel", "Kernel CN"],
     "skillData": [
       {
@@ -87144,7 +86878,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2022-02-11"
+    "factionsHidden": ["victoria"]
   },
   "char_4172_xingzh": {
     "id": "char_4172_xingzh",
@@ -87504,8 +87238,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2025-01-21"
+    ]
   },
   "char_1022_flwr2": {
     "id": "char_1022_flwr2",
@@ -87519,7 +87252,6 @@
     },
     "isCnOnly": false,
     "factions": ["rhodes"],
-    "factionsHidden": ["minos"],
     "pools": ["Standard"],
     "skillData": [
       {
@@ -87867,7 +87599,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2026-01-06"
+    "factionsHidden": ["minos"]
   },
   "char_4102_threye": {
     "id": "char_4102_threye",
@@ -88227,8 +87959,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2023-07-11"
+    ]
   },
   "char_487_bobb": {
     "id": "char_487_bobb",
@@ -88588,8 +88319,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2024-09-29"
+    ]
   },
   "char_4223_botany": {
     "id": "char_4223_botany",
@@ -88603,7 +88333,7 @@
     },
     "isCnOnly": false,
     "factions": ["ursus"],
-    "pools": ["Free"],
+    "pools": ["Standard"],
     "skillData": [
       {
         "skillId": "skchr_botany_1",
@@ -88949,8 +88679,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2026-04-03"
+    ]
   },
   "char_4219_yukari": {
     "id": "char_4219_yukari",
@@ -88960,11 +88689,10 @@
     "class": "Supporter",
     "branch": {
       "id": "supportiveranger",
-      "name": "Supportiveranger - 游击手"
+      "name": "游击手"
     },
     "isCnOnly": true,
     "factions": ["sees"],
-    "factionsHidden": ["laterano"],
     "pools": ["Limited"],
     "skillData": [
       {
@@ -89312,7 +89040,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2026-09-03"
+    "factionsHidden": ["laterano"]
   },
   "char_4234_pedro": {
     "id": "char_4234_pedro",
@@ -89322,7 +89050,7 @@
     "class": "Supporter",
     "branch": {
       "id": "supportiveranger",
-      "name": "Supportiveranger - 游击手"
+      "name": "游击手"
     },
     "isCnOnly": true,
     "factions": ["bolivar"],
@@ -89598,8 +89326,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2026-07-08"
+    ]
   },
   "char_4244_tocka": {
     "id": "char_4244_tocka",
@@ -89609,7 +89336,7 @@
     "class": "Supporter",
     "branch": {
       "id": "supportiveranger",
-      "name": "Supportiveranger - 游击手"
+      "name": "游击手"
     },
     "isCnOnly": true,
     "factions": ["ursus"],
@@ -89957,8 +89684,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2026-10-29"
+    ]
   },
   "char_215_mantic": {
     "id": "char_215_mantic",
@@ -89972,7 +89698,7 @@
     },
     "isCnOnly": false,
     "factions": ["sargon"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_mantic_1",
@@ -90318,8 +90044,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-05-01"
+    ]
   },
   "char_478_kirara": {
     "id": "char_478_kirara",
@@ -90333,7 +90058,7 @@
     },
     "isCnOnly": false,
     "factions": ["higashi"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_kirara_1",
@@ -90679,12 +90404,11 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2021-05-28"
+    ]
   },
   "char_4186_tmoris": {
     "id": "char_4186_tmoris",
-    "name": "Yahata Umiri",
+    "name": "Umiri Yahata",
     "cnName": "八幡海铃",
     "rarity": 5,
     "class": "Specialist",
@@ -90694,7 +90418,7 @@
     },
     "isCnOnly": false,
     "factions": ["mujica"],
-    "pools": ["Limited", "Free"],
+    "pools": ["Free", "Limited"],
     "skillData": [
       {
         "skillId": "skchr_tmoris_1",
@@ -91040,8 +90764,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2025-09-02"
+    ]
   },
   "char_241_panda": {
     "id": "char_241_panda",
@@ -91055,7 +90778,7 @@
     },
     "isCnOnly": false,
     "factions": ["lungmen"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_panda_1",
@@ -91401,8 +91124,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-05-01"
+    ]
   },
   "char_4036_forcer": {
     "id": "char_4036_forcer",
@@ -91762,8 +91484,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2022-03-12"
+    ]
   },
   "char_451_robin": {
     "id": "char_451_robin",
@@ -92123,8 +91844,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2020-12-15"
+    ]
   },
   "char_458_rfrost": {
     "id": "char_458_rfrost",
@@ -92484,8 +92204,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2021-03-05"
+    ]
   },
   "char_4171_wulfen": {
     "id": "char_4171_wulfen",
@@ -92499,7 +92218,6 @@
     },
     "isCnOnly": false,
     "factions": ["sargon"],
-    "factionsHidden": ["columbia"],
     "pools": ["Standard"],
     "skillData": [
       {
@@ -92847,7 +92565,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2025-03-06"
+    "factionsHidden": ["columbia"]
   },
   "char_369_bena": {
     "id": "char_369_bena",
@@ -93207,8 +92925,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2021-05-28"
+    ]
   },
   "char_4016_kazema": {
     "id": "char_4016_kazema",
@@ -93569,7 +93286,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2022-03-12"
+    "factionsHidden": ["rhodes"]
   },
   "char_4124_iana": {
     "id": "char_4124_iana",
@@ -93929,12 +93646,11 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2024-03-06"
+    ]
   },
   "char_4183_mortis": {
     "id": "char_4183_mortis",
-    "name": "Wakaba Mutsumi",
+    "name": "Mutsumi Wakaba",
     "cnName": "若叶睦",
     "rarity": 5,
     "class": "Specialist",
@@ -94290,8 +94006,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2025-09-02"
+    ]
   },
   "char_4151_tinman": {
     "id": "char_4151_tinman",
@@ -94651,8 +94366,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2024-07-15"
+    ]
   },
   "char_4232_hbound": {
     "id": "char_4232_hbound",
@@ -95012,8 +94726,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2026-10-08"
+    ]
   },
   "char_4191_tippi": {
     "id": "char_4191_tippi",
@@ -95299,8 +95012,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2025-06-03"
+    ]
   },
   "char_103_angel": {
     "id": "char_103_angel",
@@ -95314,8 +95026,7 @@
     },
     "isCnOnly": false,
     "factions": ["penguin", "lungmen"],
-    "factionsHidden": ["laterano"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_angel_1",
@@ -95807,7 +95518,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2019-05-01"
+    "factionsHidden": ["laterano"]
   },
   "char_332_archet": {
     "id": "char_332_archet",
@@ -95821,7 +95532,7 @@
     },
     "isCnOnly": false,
     "factions": ["laterano"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_archet_1",
@@ -96353,8 +96064,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2020-12-29"
+    ]
   },
   "char_456_ash": {
     "id": "char_456_ash",
@@ -96859,8 +96569,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2021-03-05"
+    ]
   },
   "char_340_shwaz": {
     "id": "char_340_shwaz",
@@ -96874,7 +96583,7 @@
     },
     "isCnOnly": false,
     "factions": ["siesta", "columbia"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_shwaz_1",
@@ -97365,8 +97074,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-09-10"
+    ]
   },
   "char_4055_bgsnow": {
     "id": "char_4055_bgsnow",
@@ -97380,7 +97088,6 @@
     },
     "isCnOnly": false,
     "factions": ["rhodes"],
-    "factionsHidden": ["ursus"],
     "pools": ["Standard"],
     "skillData": [
       {
@@ -97873,7 +97580,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2022-08-08"
+    "factionsHidden": ["sargon"]
   },
   "char_1048_orchd2": {
     "id": "char_1048_orchd2",
@@ -97887,7 +97594,6 @@
     },
     "isCnOnly": false,
     "factions": ["reserve6", "rhodes"],
-    "factionsHidden": ["columbia"],
     "pools": ["Limited"],
     "skillData": [
       {
@@ -98307,7 +98013,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2026-05-27"
+    "factionsHidden": ["columbia"]
   },
   "char_430_fartth": {
     "id": "char_430_fartth",
@@ -98812,8 +98518,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2021-10-11"
+    ]
   },
   "char_4193_lemuen": {
     "id": "char_4193_lemuen",
@@ -99318,8 +99023,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2025-04-30"
+    ]
   },
   "char_113_cqbw": {
     "id": "char_113_cqbw",
@@ -99333,7 +99037,6 @@
     },
     "isCnOnly": false,
     "factions": ["babel"],
-    "factionsHidden": ["rhodes"],
     "pools": ["Limited"],
     "skillData": [
       {
@@ -99826,7 +99529,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2020-04-30"
+    "factionsHidden": ["rhodes"]
   },
   "char_300_phenxi": {
     "id": "char_300_phenxi",
@@ -100372,8 +100075,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2022-03-12"
+    ]
   },
   "char_197_poca": {
     "id": "char_197_poca",
@@ -100387,7 +100089,7 @@
     },
     "isCnOnly": false,
     "factions": ["student", "ursus"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skcom_atk_up[3]",
@@ -100878,8 +100580,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2020-06-16"
+    ]
   },
   "char_2012_typhon": {
     "id": "char_2012_typhon",
@@ -101425,8 +101126,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2023-07-05"
+    ]
   },
   "char_391_rosmon": {
     "id": "char_391_rosmon",
@@ -101440,7 +101140,6 @@
     },
     "isCnOnly": false,
     "factions": ["elite", "rhodes"],
-    "factionsHidden": ["columbia"],
     "pools": ["Limited"],
     "skillData": [
       {
@@ -101901,7 +101600,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2020-10-30"
+    "factionsHidden": ["columbia"]
   },
   "char_1035_wisdel": {
     "id": "char_1035_wisdel",
@@ -101915,7 +101614,6 @@
     },
     "isCnOnly": false,
     "factions": ["babel"],
-    "factionsHidden": ["rhodes"],
     "pools": ["Limited"],
     "skillData": [
       {
@@ -102335,7 +102033,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2024-04-30"
+    "factionsHidden": ["rhodes"]
   },
   "char_1013_chen2": {
     "id": "char_1013_chen2",
@@ -102349,7 +102047,6 @@
     },
     "isCnOnly": false,
     "factions": ["rhodes"],
-    "factionsHidden": ["yan"],
     "pools": ["Limited"],
     "skillData": [
       {
@@ -102842,7 +102539,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2021-07-31"
+    "factionsHidden": ["yan"]
   },
   "char_4117_ray": {
     "id": "char_4117_ray",
@@ -103347,8 +103044,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2024-01-05"
+    ]
   },
   "char_4138_narant": {
     "id": "char_4138_narant",
@@ -103853,8 +103549,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2024-07-31"
+    ]
   },
   "char_112_siege": {
     "id": "char_112_siege",
@@ -103868,7 +103563,7 @@
     },
     "isCnOnly": false,
     "factions": ["glasgow", "victoria"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skcom_charge_cost[3]",
@@ -104359,8 +104054,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-05-01"
+    ]
   },
   "char_222_bpipe": {
     "id": "char_222_bpipe",
@@ -104374,7 +104068,7 @@
     },
     "isCnOnly": false,
     "factions": ["victoria"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skcom_quickattack[3]",
@@ -104865,8 +104559,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2020-03-15"
+    ]
   },
   "char_362_saga": {
     "id": "char_362_saga",
@@ -104880,7 +104573,7 @@
     },
     "isCnOnly": false,
     "factions": ["higashi"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skcom_charge_cost[3]",
@@ -105371,8 +105064,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2021-02-03"
+    ]
   },
   "char_4026_vulpis": {
     "id": "char_4026_vulpis",
@@ -105877,8 +105569,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2024-10-30"
+    ]
   },
   "char_479_sleach": {
     "id": "char_479_sleach",
@@ -105892,7 +105583,7 @@
     },
     "isCnOnly": false,
     "factions": ["victoria"],
-    "pools": ["Kernel", "Kernel CN"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skcom_assist_cost[3]",
@@ -106383,8 +106074,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2021-09-16"
+    ]
   },
   "char_420_flamtl": {
     "id": "char_420_flamtl",
@@ -106889,8 +106579,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2021-10-29"
+    ]
   },
   "char_427_vigil": {
     "id": "char_427_vigil",
@@ -107395,8 +107084,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2022-10-31"
+    ]
   },
   "char_249_mlyss": {
     "id": "char_249_mlyss",
@@ -107974,8 +107662,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2023-04-28"
+    ]
   },
   "char_4228_closur": {
     "id": "char_4228_closur",
@@ -108407,8 +108094,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2026-04-28"
+    ]
   },
   "char_1045_svash2": {
     "id": "char_1045_svash2",
@@ -108840,8 +108526,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2025-10-31"
+    ]
   },
   "char_4087_ines": {
     "id": "char_4087_ines",
@@ -109273,8 +108958,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2023-04-03"
+    ]
   },
   "char_134_ifrit": {
     "id": "char_134_ifrit",
@@ -109284,11 +108968,11 @@
     "class": "Caster",
     "branch": {
       "id": "blastcaster",
-      "name": "Blast"
+      "name": "Blast Caster"
     },
     "isCnOnly": false,
     "factions": ["rhine", "columbia"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_ifrit_1",
@@ -109779,8 +109463,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-05-01"
+    ]
   },
   "char_4229_aphris": {
     "id": "char_4229_aphris",
@@ -109790,7 +109473,7 @@
     "class": "Caster",
     "branch": {
       "id": "blastcaster",
-      "name": "Blast"
+      "name": "Blast Caster"
     },
     "isCnOnly": true,
     "factions": ["columbia"],
@@ -110212,8 +109895,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2026-07-08"
+    ]
   },
   "char_213_mostma": {
     "id": "char_213_mostma",
@@ -110223,12 +109905,11 @@
     "class": "Caster",
     "branch": {
       "id": "splashcaster",
-      "name": "Splash"
+      "name": "Splash Caster"
     },
     "isCnOnly": false,
     "factions": ["laterano"],
-    "factionsHidden": ["penguin", "lungmen"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skcom_atk_up[3]",
@@ -110720,7 +110401,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2019-11-19"
+    "factionsHidden": ["penguin", "lungmen"]
   },
   "char_180_amgoat": {
     "id": "char_180_amgoat",
@@ -110730,7 +110411,7 @@
     "class": "Caster",
     "branch": {
       "id": "corecaster",
-      "name": "Core"
+      "name": "Core Caster"
     },
     "isCnOnly": false,
     "factions": ["leithanien"],
@@ -111225,8 +110906,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-05-01"
+    ]
   },
   "char_2013_cerber": {
     "id": "char_2013_cerber",
@@ -111236,12 +110916,11 @@
     "class": "Caster",
     "branch": {
       "id": "corecaster",
-      "name": "Core"
+      "name": "Core Caster"
     },
     "isCnOnly": false,
     "factions": ["rhodes"],
-    "factionsHidden": ["bolivar"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_cerber_1",
@@ -111733,7 +111412,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2020-02-23"
+    "factionsHidden": ["bolivar"]
   },
   "char_4027_heyak": {
     "id": "char_4027_heyak",
@@ -111743,7 +111422,7 @@
     "class": "Caster",
     "branch": {
       "id": "corecaster",
-      "name": "Core"
+      "name": "Core Caster"
     },
     "isCnOnly": false,
     "factions": ["columbia"],
@@ -112279,8 +111958,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2023-04-28"
+    ]
   },
   "char_4133_logos": {
     "id": "char_4133_logos",
@@ -112290,7 +111968,7 @@
     "class": "Caster",
     "branch": {
       "id": "corecaster",
-      "name": "Core"
+      "name": "Core Caster"
     },
     "isCnOnly": false,
     "factions": ["elite", "rhodes"],
@@ -112786,7 +112464,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2024-04-30"
+    "factionsHidden": ["babel"]
   },
   "char_2015_dusk": {
     "id": "char_2015_dusk",
@@ -112796,7 +112474,7 @@
     "class": "Caster",
     "branch": {
       "id": "splashcaster",
-      "name": "Splash"
+      "name": "Splash Caster"
     },
     "isCnOnly": false,
     "factions": ["sui", "yan"],
@@ -113332,8 +113010,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2021-02-03"
+    ]
   },
   "char_4141_marcil": {
     "id": "char_4141_marcil",
@@ -113343,7 +113020,7 @@
     "class": "Caster",
     "branch": {
       "id": "splashcaster",
-      "name": "Splash"
+      "name": "Splash Caster"
     },
     "isCnOnly": false,
     "factions": ["laios"],
@@ -113765,8 +113442,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2024-08-30"
+    ]
   },
   "char_472_pasngr": {
     "id": "char_472_pasngr",
@@ -113776,11 +113452,11 @@
     "class": "Caster",
     "branch": {
       "id": "chain",
-      "name": "Chain"
+      "name": "Chain Caster"
     },
     "isCnOnly": false,
     "factions": ["sargon"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_pasngr_1",
@@ -114312,8 +113988,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2021-04-14"
+    ]
   },
   "char_426_billro": {
     "id": "char_426_billro",
@@ -114323,12 +113998,11 @@
     "class": "Caster",
     "branch": {
       "id": "phalanx",
-      "name": "Phalanx"
+      "name": "Phalanx Caster"
     },
     "isCnOnly": false,
     "factions": ["leithanien"],
-    "factionsHidden": ["sargon"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_billro_1",
@@ -114820,7 +114494,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2021-05-28"
+    "factionsHidden": ["sargon"]
   },
   "char_4080_lin": {
     "id": "char_4080_lin",
@@ -114830,7 +114504,7 @@
     "class": "Caster",
     "branch": {
       "id": "phalanx",
-      "name": "Phalanx"
+      "name": "Phalanx Caster"
     },
     "isCnOnly": false,
     "factions": ["lungmen"],
@@ -115325,8 +114999,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2023-01-14"
+    ]
   },
   "char_1046_sbell2": {
     "id": "char_1046_sbell2",
@@ -115336,7 +115009,7 @@
     "class": "Caster",
     "branch": {
       "id": "phalanx",
-      "name": "Phalanx"
+      "name": "Phalanx Caster"
     },
     "isCnOnly": false,
     "factions": ["kjerag"],
@@ -115758,8 +115431,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2025-10-31"
+    ]
   },
   "char_377_gdglow": {
     "id": "char_377_gdglow",
@@ -115769,7 +115441,7 @@
     "class": "Caster",
     "branch": {
       "id": "funnel",
-      "name": "Mech-accord"
+      "name": "Mech-accord Caster"
     },
     "isCnOnly": false,
     "factions": ["victoria"],
@@ -116264,8 +115936,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2022-02-11"
+    ]
   },
   "char_1038_whitw2": {
     "id": "char_1038_whitw2",
@@ -116275,7 +115946,7 @@
     "class": "Caster",
     "branch": {
       "id": "funnel",
-      "name": "Mech-accord"
+      "name": "Mech-accord Caster"
     },
     "isCnOnly": false,
     "factions": ["siracusa"],
@@ -116697,8 +116368,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2024-10-30"
+    ]
   },
   "char_4046_ebnhlz": {
     "id": "char_4046_ebnhlz",
@@ -116708,7 +116378,7 @@
     "class": "Caster",
     "branch": {
       "id": "mystic",
-      "name": "Mystic"
+      "name": "Mystic Caster"
     },
     "isCnOnly": false,
     "factions": ["leithanien"],
@@ -117276,8 +116946,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2022-06-08"
+    ]
   },
   "char_4226_veen": {
     "id": "char_4226_veen",
@@ -117287,7 +116956,7 @@
     "class": "Caster",
     "branch": {
       "id": "mystic",
-      "name": "Mystic"
+      "name": "Mystic Caster"
     },
     "isCnOnly": false,
     "factions": ["ursus"],
@@ -117709,8 +117378,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2026-04-28"
+    ]
   },
   "char_4146_nymph": {
     "id": "char_4146_nymph",
@@ -117720,7 +117388,7 @@
     "class": "Caster",
     "branch": {
       "id": "primcaster",
-      "name": "Primal"
+      "name": "Primal Caster"
     },
     "isCnOnly": false,
     "factions": ["rhodes"],
@@ -118215,8 +117883,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2024-07-05"
+    ]
   },
   "char_1040_blaze2": {
     "id": "char_1040_blaze2",
@@ -118226,11 +117893,10 @@
     "class": "Caster",
     "branch": {
       "id": "primcaster",
-      "name": "Primal"
+      "name": "Primal Caster"
     },
     "isCnOnly": false,
     "factions": ["elite", "rhodes"],
-    "factionsHidden": ["yan", "victoria"],
     "pools": ["Standard"],
     "skillData": [
       {
@@ -118723,7 +118389,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2025-01-21"
+    "factionsHidden": ["yan", "victoria"]
   },
   "char_4204_mantra": {
     "id": "char_4204_mantra",
@@ -118733,11 +118399,10 @@
     "class": "Caster",
     "branch": {
       "id": "primcaster",
-      "name": "Primal"
+      "name": "Primal Caster"
     },
     "isCnOnly": false,
     "factions": ["elite", "rhodes"],
-    "factionsHidden": ["babel", "sargon"],
     "pools": ["Standard"],
     "skillData": [
       {
@@ -119157,7 +118822,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2025-09-29"
+    "factionsHidden": ["babel", "sargon"]
   },
   "char_450_necras": {
     "id": "char_450_necras",
@@ -119167,7 +118832,7 @@
     "class": "Caster",
     "branch": {
       "id": "soulcaster",
-      "name": "Shaper"
+      "name": "Shaper Caster"
     },
     "isCnOnly": false,
     "factions": ["tara", "victoria"],
@@ -119589,8 +119254,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2025-03-06"
+    ]
   },
   "char_4152_morphs": {
     "id": "char_4152_morphs",
@@ -119600,7 +119264,7 @@
     "class": "Caster",
     "branch": {
       "id": "soulcaster",
-      "name": "Shaper"
+      "name": "Shaper Caster"
     },
     "isCnOnly": true,
     "factions": ["victoria"],
@@ -120022,8 +119686,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2026-11-27"
+    ]
   },
   "char_206_gnosis": {
     "id": "char_206_gnosis",
@@ -120569,8 +120232,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2021-12-20"
+    ]
   },
   "char_291_aglina": {
     "id": "char_291_aglina",
@@ -121116,8 +120778,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-05-01"
+    ]
   },
   "char_358_lisa": {
     "id": "char_358_lisa",
@@ -121131,7 +120792,7 @@
     },
     "isCnOnly": false,
     "factions": ["siracusa"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_lisa_1",
@@ -121623,7 +121284,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2020-07-08"
+    "factionsHidden": ["higashi"]
   },
   "char_1047_halo2": {
     "id": "char_1047_halo2",
@@ -122128,8 +121789,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2025-10-31"
+    ]
   },
   "char_248_mgllan": {
     "id": "char_248_mgllan",
@@ -122143,7 +121803,7 @@
     },
     "isCnOnly": false,
     "factions": ["rhine", "columbia"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_mgllan_1",
@@ -122634,8 +122294,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-10-15"
+    ]
   },
   "char_4195_radian": {
     "id": "char_4195_radian",
@@ -122834,7 +122493,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2025-07-14"
+    "factionsHidden": ["ursus"]
   },
   "char_1012_skadi2": {
     "id": "char_1012_skadi2",
@@ -123339,8 +122998,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2021-04-29"
+    ]
   },
   "char_4134_cetsyr": {
     "id": "char_4134_cetsyr",
@@ -123773,7 +123431,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2024-04-30"
+    "factionsHidden": ["babel"]
   },
   "char_1031_slent2": {
     "id": "char_1031_slent2",
@@ -124278,8 +123936,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2023-04-28"
+    ]
   },
   "char_4202_haruka": {
     "id": "char_4202_haruka",
@@ -124711,8 +124368,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2025-07-31"
+    ]
   },
   "char_2023_ling": {
     "id": "char_2023_ling",
@@ -125144,8 +124800,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2022-01-23"
+    ]
   },
   "char_4072_ironmn": {
     "id": "char_4072_ironmn",
@@ -125650,8 +125305,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2022-10-09"
+    ]
   },
   "char_4212_nasti": {
     "id": "char_4212_nasti",
@@ -126083,8 +125737,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2025-12-04"
+    ]
   },
   "char_245_cello": {
     "id": "char_245_cello",
@@ -126589,8 +126242,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2023-10-31"
+    ]
   },
   "char_1042_phatm2": {
     "id": "char_1042_phatm2",
@@ -127022,8 +126674,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2025-06-03"
+    ]
   },
   "char_250_phatom": {
     "id": "char_250_phatom",
@@ -127037,7 +126688,7 @@
     },
     "isCnOnly": false,
     "factions": ["victoria"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_phatom_1",
@@ -127569,8 +127220,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2020-04-20"
+    ]
   },
   "char_1028_texas2": {
     "id": "char_1028_texas2",
@@ -127584,7 +127234,6 @@
     },
     "isCnOnly": false,
     "factions": ["penguin", "lungmen"],
-    "factionsHidden": ["siracusa"],
     "pools": ["Limited"],
     "skillData": [
       {
@@ -128077,7 +127726,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2022-10-31"
+    "factionsHidden": ["siracusa"]
   },
   "char_1029_yato2": {
     "id": "char_1029_yato2",
@@ -128091,7 +127740,6 @@
     },
     "isCnOnly": false,
     "factions": ["action4", "rhodes"],
-    "factionsHidden": ["higashi"],
     "pools": ["Limited"],
     "skillData": [
       {
@@ -128584,7 +128232,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2023-03-04"
+    "factionsHidden": ["higashi"]
   },
   "char_1502_crosly": {
     "id": "char_1502_crosly",
@@ -128598,7 +128246,6 @@
     },
     "isCnOnly": false,
     "factions": ["rhodes"],
-    "factionsHidden": ["siracusa"],
     "pools": ["Free"],
     "skillData": [
       {
@@ -129091,7 +128738,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2024-10-30"
+    "factionsHidden": ["siracusa", "ursus"]
   },
   "char_322_lmlee": {
     "id": "char_322_lmlee",
@@ -129596,8 +129243,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2022-01-23"
+    ]
   },
   "char_1033_swire2": {
     "id": "char_1033_swire2",
@@ -130143,8 +129789,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2023-07-27"
+    ]
   },
   "char_400_weedy": {
     "id": "char_400_weedy",
@@ -130158,8 +129803,7 @@
     },
     "isCnOnly": false,
     "factions": ["rhodes"],
-    "factionsHidden": ["iberia"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_weedy_1",
@@ -130651,7 +130295,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2020-04-30"
+    "factionsHidden": ["iberia"]
   },
   "char_225_haak": {
     "id": "char_225_haak",
@@ -130665,7 +130309,7 @@
     },
     "isCnOnly": false,
     "factions": ["lee", "lungmen"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_haak_1",
@@ -131156,8 +130800,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2020-01-13"
+    ]
   },
   "char_1041_angel2": {
     "id": "char_1041_angel2",
@@ -131171,7 +130814,6 @@
     },
     "isCnOnly": false,
     "factions": ["penguin", "lungmen"],
-    "factionsHidden": ["laterano"],
     "pools": ["Limited"],
     "skillData": [
       {
@@ -131591,7 +131233,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2025-04-30"
+    "factionsHidden": ["laterano"]
   },
   "char_474_glady": {
     "id": "char_474_glady",
@@ -132096,8 +131738,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2021-04-29"
+    ]
   },
   "char_437_mizuki": {
     "id": "char_437_mizuki",
@@ -132111,8 +131752,7 @@
     },
     "isCnOnly": false,
     "factions": ["higashi"],
-    "factionsHidden": ["egir"],
-    "pools": ["Kernel", "Kernel CN"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_mizuki_1",
@@ -132645,7 +132285,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2021-07-31"
+    "factionsHidden": ["egir"]
   },
   "char_4132_ascln": {
     "id": "char_4132_ascln",
@@ -133151,7 +132791,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2024-04-09"
+    "factionsHidden": ["babel"]
   },
   "char_4246_dminon": {
     "id": "char_4246_dminon",
@@ -133583,8 +133223,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2026-10-29"
+    ]
   },
   "char_1023_ghost2": {
     "id": "char_1023_ghost2",
@@ -134130,8 +133769,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2022-04-29"
+    ]
   },
   "char_4217_makoto": {
     "id": "char_4217_makoto",
@@ -134145,7 +133783,6 @@
     },
     "isCnOnly": true,
     "factions": ["sees"],
-    "factionsHidden": ["laterano"],
     "pools": ["Limited"],
     "skillData": [
       {
@@ -134565,7 +134202,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2026-09-03"
+    "factionsHidden": ["laterano"]
   },
   "char_4048_doroth": {
     "id": "char_4048_doroth",
@@ -135070,8 +134707,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2022-07-03"
+    ]
   },
   "char_4123_ela": {
     "id": "char_4123_ela",
@@ -135503,8 +135139,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2024-03-06"
+    ]
   },
   "char_2027_wang": {
     "id": "char_2027_wang",
@@ -135936,8 +135571,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2026-02-06"
+    ]
   },
   "char_1039_thorn2": {
     "id": "char_1039_thorn2",
@@ -136442,8 +136076,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2024-12-04"
+    ]
   },
   "char_1015_aglna2": {
     "id": "char_1015_aglna2",
@@ -136457,7 +136090,6 @@
     },
     "isCnOnly": true,
     "factions": ["rhodes"],
-    "factionsHidden": ["siracusa"],
     "pools": ["Limited"],
     "skillData": [
       {
@@ -136803,7 +136435,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2026-07-30"
+    "factionsHidden": ["siracusa"]
   },
   "char_147_shining": {
     "id": "char_147_shining",
@@ -136817,7 +136449,7 @@
     },
     "isCnOnly": false,
     "factions": ["followers"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_shining_1",
@@ -137308,8 +136940,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-05-01"
+    ]
   },
   "char_179_cgbird": {
     "id": "char_179_cgbird",
@@ -137319,11 +136950,11 @@
     "class": "Medic",
     "branch": {
       "id": "ringhealer",
-      "name": "Multi-target"
+      "name": "Multi-target Medic"
     },
     "isCnOnly": false,
     "factions": ["followers"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skcom_heal_up[3]",
@@ -137814,8 +137445,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-05-01"
+    ]
   },
   "char_003_kalts": {
     "id": "char_003_kalts",
@@ -137829,7 +137459,7 @@
     },
     "isCnOnly": false,
     "factions": ["rhodes"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_kalts_1",
@@ -138362,7 +137992,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2021-04-29"
+    "factionsHidden": ["babel"]
   },
   "char_4042_lumen": {
     "id": "char_4042_lumen",
@@ -138867,8 +138497,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2022-04-29"
+    ]
   },
   "char_1016_agoat2": {
     "id": "char_1016_agoat2",
@@ -138878,7 +138507,7 @@
     "class": "Medic",
     "branch": {
       "id": "wandermedic",
-      "name": "Wandering"
+      "name": "Wandering Medic"
     },
     "isCnOnly": false,
     "factions": ["leithanien"],
@@ -139373,18 +139002,17 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2023-07-27"
+    ]
   },
   "char_1020_reed2": {
     "id": "char_1020_reed2",
-    "name": "Reed The Flame Shadow",
+    "name": "Reed the Flame Shadow",
     "cnName": "焰影苇草",
     "rarity": 6,
     "class": "Medic",
     "branch": {
       "id": "incantationmedic",
-      "name": "Incantation"
+      "name": "Incantation Medic"
     },
     "isCnOnly": false,
     "factions": ["tara", "victoria"],
@@ -139879,8 +139507,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2022-12-14"
+    ]
   },
   "char_4056_titi": {
     "id": "char_4056_titi",
@@ -139890,11 +139517,10 @@
     "class": "Medic",
     "branch": {
       "id": "incantationmedic",
-      "name": "Incantation"
+      "name": "Incantation Medic"
     },
     "isCnOnly": false,
     "factions": ["sargon"],
-    "factionsHidden": ["minos"],
     "pools": ["Standard"],
     "skillData": [
       {
@@ -140314,7 +139940,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2026-01-06"
+    "factionsHidden": ["minos"]
   },
   "char_4179_monstr": {
     "id": "char_4179_monstr",
@@ -140324,7 +139950,7 @@
     "class": "Medic",
     "branch": {
       "id": "chainhealer",
-      "name": "Chain"
+      "name": "Chain Medic"
     },
     "isCnOnly": false,
     "factions": ["rhodes"],
@@ -140746,12 +140372,11 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2025-04-03"
+    ]
   },
   "char_1052_kalts2": {
     "id": "char_1052_kalts2",
-    "name": "Kal'tsit·Esperanta",
+    "name": "Kal'tsit Esperanta",
     "cnName": "凯尔希·思衡托",
     "rarity": 6,
     "class": "Medic",
@@ -141105,8 +140730,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2026-04-28"
+    ]
   },
   "char_136_hsguma": {
     "id": "char_136_hsguma",
@@ -141120,8 +140744,7 @@
     },
     "isCnOnly": false,
     "factions": ["lgd", "lungmen"],
-    "factionsHidden": ["higashi"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_hsguma_1",
@@ -141613,7 +141236,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2019-05-01"
+    "factionsHidden": ["higashi"]
   },
   "char_202_demkni": {
     "id": "char_202_demkni",
@@ -141627,7 +141250,7 @@
     },
     "isCnOnly": false,
     "factions": ["rhine", "columbia"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_demkni_1",
@@ -142118,8 +141741,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-05-01"
+    ]
   },
   "char_423_blemsh": {
     "id": "char_423_blemsh",
@@ -142133,7 +141755,7 @@
     },
     "isCnOnly": false,
     "factions": ["kazimierz"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_blemsh_1",
@@ -142624,8 +142246,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2020-10-12"
+    ]
   },
   "char_2025_shu": {
     "id": "char_2025_shu",
@@ -143130,8 +142751,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2024-01-29"
+    ]
   },
   "char_2014_nian": {
     "id": "char_2014_nian",
@@ -143636,8 +143256,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2020-01-13"
+    ]
   },
   "char_311_mudrok": {
     "id": "char_311_mudrok",
@@ -143651,7 +143270,7 @@
     },
     "isCnOnly": false,
     "factions": ["rhodes"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skcom_def_up[3]",
@@ -144142,8 +143761,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2020-10-30"
+    ]
   },
   "char_4065_judge": {
     "id": "char_4065_judge",
@@ -144648,8 +144266,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2022-10-31"
+    ]
   },
   "char_416_zumama": {
     "id": "char_416_zumama",
@@ -144663,7 +144280,7 @@
     },
     "isCnOnly": false,
     "factions": ["sargon"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_zumama_1",
@@ -145195,8 +144812,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2020-08-24"
+    ]
   },
   "char_4039_horn": {
     "id": "char_4039_horn",
@@ -145742,8 +145358,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2022-04-13"
+    ]
   },
   "char_1034_jesca2": {
     "id": "char_1034_jesca2",
@@ -145757,7 +145372,6 @@
     },
     "isCnOnly": false,
     "factions": ["blacksteel", "columbia"],
-    "factionsHidden": ["victoria"],
     "pools": ["Standard"],
     "skillData": [
       {
@@ -146250,7 +145864,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2023-09-03"
+    "factionsHidden": ["victoria"]
   },
   "char_4194_rmixer": {
     "id": "char_4194_rmixer",
@@ -146755,8 +146369,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2025-04-30"
+    ]
   },
   "char_4230_mcnist": {
     "id": "char_4230_mcnist",
@@ -146770,7 +146383,6 @@
     },
     "isCnOnly": true,
     "factions": ["elite", "rhodes"],
-    "factionsHidden": ["columbia"],
     "pools": ["Free"],
     "skillData": [
       {
@@ -147143,7 +146755,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2026-07-16"
+    "factionsHidden": ["columbia"]
   },
   "char_2026_yu": {
     "id": "char_2026_yu",
@@ -147575,8 +147187,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2025-01-21"
+    ]
   },
   "char_4235_thumpy": {
     "id": "char_4235_thumpy",
@@ -148008,8 +147619,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2026-07-30"
+    ]
   },
   "char_1044_hsgma2": {
     "id": "char_1044_hsgma2",
@@ -148023,7 +147633,6 @@
     },
     "isCnOnly": false,
     "factions": ["lgd", "lungmen"],
-    "factionsHidden": ["higashi"],
     "pools": ["Limited"],
     "skillData": [
       {
@@ -148443,7 +148052,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2025-07-31"
+    "factionsHidden": ["higashi"]
   },
   "char_264_f12yin": {
     "id": "char_264_f12yin",
@@ -148457,7 +148066,7 @@
     },
     "isCnOnly": false,
     "factions": ["columbia"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_f12yin_1",
@@ -148948,8 +148557,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2020-12-15"
+    ]
   },
   "char_2024_chyue": {
     "id": "char_2024_chyue",
@@ -149454,8 +149062,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2023-01-14"
+    ]
   },
   "char_4037_demetr": {
     "id": "char_4037_demetr",
@@ -149887,8 +149494,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2026-03-09"
+    ]
   },
   "char_172_svrash": {
     "id": "char_172_svrash",
@@ -149902,7 +149508,7 @@
     },
     "isCnOnly": false,
     "factions": ["karlan", "kjerag"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_svrash_1",
@@ -150320,8 +149926,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-05-01"
+    ]
   },
   "char_293_thorns": {
     "id": "char_293_thorns",
@@ -150335,7 +149940,7 @@
     },
     "isCnOnly": false,
     "factions": ["iberia"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skcom_atk_up[3]",
@@ -150826,8 +150431,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2020-08-10"
+    ]
   },
   "char_4082_qiubai": {
     "id": "char_4082_qiubai",
@@ -151332,12 +150936,11 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2023-02-09"
+    ]
   },
   "char_4182_oblvns": {
     "id": "char_4182_oblvns",
-    "name": "Togawa Sakiko",
+    "name": "Sakiko Togawa",
     "cnName": "丰川祥子",
     "rarity": 6,
     "class": "Guard",
@@ -151765,8 +151368,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2025-09-02"
+    ]
   },
   "char_4088_hodrer": {
     "id": "char_4088_hodrer",
@@ -152271,8 +151873,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2023-09-29"
+    ]
   },
   "char_4145_ulpia": {
     "id": "char_4145_ulpia",
@@ -152777,8 +152378,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2024-05-28"
+    ]
   },
   "char_4058_pepe": {
     "id": "char_4058_pepe",
@@ -153251,8 +152851,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2024-07-31"
+    ]
   },
   "char_1051_headb2": {
     "id": "char_1051_headb2",
@@ -153684,8 +153283,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2026-04-03"
+    ]
   },
   "char_010_chen": {
     "id": "char_010_chen",
@@ -153699,7 +153297,7 @@
     },
     "isCnOnly": false,
     "factions": ["lgd", "lungmen"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_chen_1",
@@ -154190,8 +153788,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-05-01"
+    ]
   },
   "char_4009_irene": {
     "id": "char_4009_irene",
@@ -154737,8 +154334,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2022-04-29"
+    ]
   },
   "char_4116_blkkgt": {
     "id": "char_4116_blkkgt",
@@ -154752,7 +154348,6 @@
     },
     "isCnOnly": false,
     "factions": ["karlan", "kjerag"],
-    "factionsHidden": ["kazimierz", "leithanien"],
     "pools": ["Standard"],
     "skillData": [
       {
@@ -155245,7 +154840,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2023-12-02"
+    "factionsHidden": ["kazimierz", "leithanien"]
   },
   "char_017_huang": {
     "id": "char_017_huang",
@@ -155259,8 +154854,7 @@
     },
     "isCnOnly": false,
     "factions": ["elite", "rhodes"],
-    "factionsHidden": ["yan", "victoria"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_huang_1",
@@ -155752,7 +155346,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2019-12-11"
+    "factionsHidden": ["yan", "victoria"]
   },
   "char_1026_gvial2": {
     "id": "char_1026_gvial2",
@@ -155766,7 +155360,6 @@
     },
     "isCnOnly": false,
     "factions": ["rhodes"],
-    "factionsHidden": ["sargon"],
     "pools": ["Limited"],
     "skillData": [
       {
@@ -156300,7 +155893,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2022-08-08"
+    "factionsHidden": ["sargon"]
   },
   "char_350_surtr": {
     "id": "char_350_surtr",
@@ -156314,7 +155907,7 @@
     },
     "isCnOnly": false,
     "factions": ["rhodes"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_surtr_1",
@@ -156805,8 +156398,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2020-09-23"
+    ]
   },
   "char_4098_vvana": {
     "id": "char_4098_vvana",
@@ -156820,7 +156412,6 @@
     },
     "isCnOnly": false,
     "factions": ["leithanien"],
-    "factionsHidden": ["kazimierz"],
     "pools": ["Standard"],
     "skillData": [
       {
@@ -157313,7 +156904,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2023-10-31"
+    "factionsHidden": ["kazimierz"]
   },
   "char_1019_siege2": {
     "id": "char_1019_siege2",
@@ -157327,7 +156918,6 @@
     },
     "isCnOnly": false,
     "factions": ["victoria"],
-    "factionsHidden": ["glasgow"],
     "pools": ["Standard"],
     "skillData": [
       {
@@ -157820,7 +157410,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2024-09-29"
+    "factionsHidden": ["glasgow", "victoria"]
   },
   "char_1050_chen3": {
     "id": "char_1050_chen3",
@@ -157834,7 +157424,6 @@
     },
     "isCnOnly": false,
     "factions": ["yan"],
-    "factionsHidden": ["rhodes"],
     "pools": ["Standard"],
     "skillData": [
       {
@@ -158254,7 +157843,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2026-02-06"
+    "factionsHidden": ["rhodes"]
   },
   "char_188_helage": {
     "id": "char_188_helage",
@@ -158268,7 +157857,7 @@
     },
     "isCnOnly": false,
     "factions": ["ursus"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_helage_1",
@@ -158759,8 +158348,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-09-10"
+    ]
   },
   "char_4121_zuole": {
     "id": "char_4121_zuole",
@@ -159265,8 +158853,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2024-01-29"
+    ]
   },
   "char_485_pallas": {
     "id": "char_485_pallas",
@@ -159280,7 +158867,7 @@
     },
     "isCnOnly": false,
     "factions": ["minos"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_pallas_1",
@@ -159771,8 +159358,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2021-06-29"
+    ]
   },
   "char_1014_nearl2": {
     "id": "char_1014_nearl2",
@@ -159786,7 +159372,6 @@
     },
     "isCnOnly": false,
     "factions": ["kazimierz"],
-    "factionsHidden": ["followers"],
     "pools": ["Limited"],
     "skillData": [
       {
@@ -160279,7 +159864,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2021-10-29"
+    "factionsHidden": ["followers", "rhodes"]
   },
   "char_4011_lessng": {
     "id": "char_4011_lessng",
@@ -160784,8 +160369,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2023-10-31"
+    ]
   },
   "char_1032_excu2": {
     "id": "char_1032_excu2",
@@ -161290,8 +160874,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2023-06-02"
+    ]
   },
   "char_4010_etlchi": {
     "id": "char_4010_etlchi",
@@ -161797,7 +161380,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2025-02-12"
+    "factionsHidden": ["babel"]
   },
   "char_4064_mlynar": {
     "id": "char_4064_mlynar",
@@ -162229,8 +161812,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2022-09-02"
+    ]
   },
   "char_1043_leizi2": {
     "id": "char_1043_leizi2",
@@ -162662,8 +162244,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2025-07-07"
+    ]
   },
   "char_4247_oxi": {
     "id": "char_4247_oxi",
@@ -162673,7 +162254,7 @@
     "class": "Guard",
     "branch": {
       "id": "primguard",
-      "name": "Primal"
+      "name": "Primal Guard"
     },
     "isCnOnly": true,
     "factions": ["ursus"],
@@ -163021,8 +162602,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2026-10-29"
+    ]
   },
   "char_4231_clemnt": {
     "id": "char_4231_clemnt",
@@ -163032,11 +162612,10 @@
     "class": "Guard",
     "branch": {
       "id": "primguard",
-      "name": "Primal"
+      "name": "Primal Guard"
     },
     "isCnOnly": true,
     "factions": ["egir"],
-    "factionsHidden": ["iberia"],
     "pools": ["Standard"],
     "skillData": [
       {
@@ -163382,7 +162961,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2026-10-08"
+    "factionsHidden": ["iberia"]
   },
   "char_4214_cairn": {
     "id": "char_4214_cairn",
@@ -163742,8 +163321,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2025-12-04"
+    ]
   },
   "char_230_savage": {
     "id": "char_230_savage",
@@ -164104,7 +163682,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2019-05-01"
+    "factionsHidden": ["rhodes"]
   },
   "char_282_catap": {
     "id": "char_282_catap",
@@ -164118,8 +163696,7 @@
     },
     "isCnOnly": false,
     "factions": ["reserve6", "rhodes"],
-    "factionsHidden": ["kazimierz"],
-    "pools": ["Kernel", "Kernel CN", "Standard", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_catap_1",
@@ -164231,7 +163808,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2019-05-01"
+    "factionsHidden": ["kazimierz"]
   },
   "char_283_midn": {
     "id": "char_283_midn",
@@ -164245,8 +163822,7 @@
     },
     "isCnOnly": false,
     "factions": ["reserve6", "rhodes"],
-    "factionsHidden": ["higashi"],
-    "pools": ["Kernel", "Kernel CN", "Standard", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_midn_1",
@@ -164358,7 +163934,7 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2019-05-30"
+    "factionsHidden": ["higashi"]
   },
   "char_137_brownb": {
     "id": "char_137_brownb",
@@ -164372,7 +163948,7 @@
     },
     "isCnOnly": false,
     "factions": ["ursus"],
-    "pools": ["Kernel", "Kernel CN", "Standard", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_brownb_1",
@@ -164714,8 +164290,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-05-30"
+    ]
   },
   "char_347_jaksel": {
     "id": "char_347_jaksel",
@@ -164729,7 +164304,7 @@
     },
     "isCnOnly": false,
     "factions": ["columbia"],
-    "pools": ["Kernel", "Kernel CN", "Standard", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_jaksel_1",
@@ -165071,8 +164646,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2020-10-30"
+    ]
   },
   "char_164_nightm": {
     "id": "char_164_nightm",
@@ -165082,11 +164656,11 @@
     "class": "Caster",
     "branch": {
       "id": "corecaster",
-      "name": "Core"
+      "name": "Core Caster"
     },
     "isCnOnly": false,
     "factions": ["victoria"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skchr_nightm_1",
@@ -165432,8 +165006,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-05-30"
+    ]
   },
   "char_220_grani": {
     "id": "char_220_grani",
@@ -165793,8 +165366,7 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-05-30"
+    ]
   },
   "char_263_skadi": {
     "id": "char_263_skadi",
@@ -165808,7 +165380,7 @@
     },
     "isCnOnly": false,
     "factions": ["abyssal", "egir"],
-    "pools": ["Kernel", "Kernel CN", "Recruitment"],
+    "pools": ["Recruitment", "Kernel", "Kernel CN"],
     "skillData": [
       {
         "skillId": "skcom_quickattack[3]",
@@ -166299,13 +165871,12 @@
         "name": "Elite 2",
         "category": 0
       }
-    ],
-    "releaseDateCn": "2019-05-30"
+    ]
   },
   "char_1001_amiya2": {
     "id": "char_1001_amiya2",
     "name": "Amiya (Guard)",
-    "cnName": "阿米娅(近卫)",
+    "cnName": "阿米娅",
     "rarity": 5,
     "class": "Guard",
     "branch": {
@@ -166314,7 +165885,6 @@
     },
     "isCnOnly": false,
     "factions": ["rhodes"],
-    "factionsHidden": ["rim", "babel"],
     "pools": ["Free"],
     "skillData": [
       {
@@ -166521,7 +166091,7 @@
         "isCnOnly": false
       }
     ],
-    "potentials": ["生命上限+200", "部署费用-1", "攻击力+28", "部署费用-1", "防御力+22"],
+    "potentials": ["Max HP +200", "DP Cost -1", "ATK +28", "DP Cost -1", "DEF +22"],
     "skillLevels": [
       {
         "skillLevel": 2,
@@ -166662,21 +166232,20 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2020-10-30"
+    "factionsHidden": ["rim", "babel"]
   },
   "char_1037_amiya3": {
     "id": "char_1037_amiya3",
     "name": "Amiya (Medic)",
-    "cnName": "阿米娅(治疗)",
+    "cnName": "阿米娅",
     "rarity": 5,
     "class": "Medic",
     "branch": {
       "id": "incantationmedic",
-      "name": "Incantation"
+      "name": "Incantation Medic"
     },
     "isCnOnly": false,
     "factions": ["rhodes"],
-    "factionsHidden": ["rim", "babel"],
     "pools": ["Free"],
     "skillData": [
       {
@@ -166883,7 +166452,7 @@
         "isCnOnly": false
       }
     ],
-    "potentials": ["生命上限+200", "部署费用-1", "攻击力+22", "部署费用-1", "法术抗性+8"],
+    "potentials": ["Max HP +200", "DP Cost -1", "ATK +22", "DP Cost -1", "RES +8"],
     "skillLevels": [
       {
         "skillLevel": 2,
@@ -167024,6 +166593,6 @@
         "category": 0
       }
     ],
-    "releaseDateCn": "2024-04-30"
+    "factionsHidden": ["rim", "babel"]
   }
 }

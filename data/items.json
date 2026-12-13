@@ -441,8 +441,8 @@
     "id": "4006",
     "name": "Purchase Certificate",
     "iconId": "EXGG_SHD",
-    "tier": 4,
-    "sortId": 10005
+    "tier": 3,
+    "sortId": 10205
   },
   "30011": {
     "id": "30011",

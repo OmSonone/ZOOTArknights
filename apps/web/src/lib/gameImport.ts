@@ -96,7 +96,11 @@ export interface GameImportResponse {
 /* ------------------------------------------------------------------ */
 
 async function post<T>(route: string, body: unknown): Promise<T> {
-  let response: Response;
+  const supabaseUrl = (import.meta.env.VITE_SUPABASE_URL as string | undefined)?.replace(/\/+$/, "");
+  const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
+  const edgeAvailable = Boolean(supabaseUrl && supabaseKey && (route === "mail" || route === "data"));
+
+  let response: Response | null = null;
   try {
     response = await fetch(`/api/import/${route}`, {
       method: "POST",
@@ -104,6 +108,31 @@ async function post<T>(route: string, body: unknown): Promise<T> {
       body: JSON.stringify(body),
     });
   } catch {
+    response = null;
+  }
+
+  // Static deployments (no local Node /api/import middleware) return 404/405/network error;
+  // fall back cleanly to ZOOT's Supabase Edge Function proxy when configured.
+  if (
+    edgeAvailable &&
+    supabaseUrl &&
+    supabaseKey &&
+    (!response || response.status === 404 || response.status === 405)
+  ) {
+    try {
+      response = await fetch(`${supabaseUrl}/functions/v1/yostar-import/${route}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          apikey: supabaseKey,
+          Authorization: `Bearer ${supabaseKey}`,
+        },
+        body: JSON.stringify(body),
+      });
+    } catch {
+      throw new Error("Could not reach the import server.");
+    }
+  } else if (!response) {
     throw new Error("Could not reach the local import server. Is the dev/preview server running?");
   }
 

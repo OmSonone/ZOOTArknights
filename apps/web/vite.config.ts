@@ -8,7 +8,7 @@ import { importApiMiddleware } from "./server/api.mjs";
 
 const WEB_DIR = path.dirname(fileURLToPath(import.meta.url));
 const SHARED_DATA_DIR = path.resolve(WEB_DIR, "../../data");
-const DATA_FILES = ["operators.json", "items.json", "skins.json", "factions.json"];
+const DATA_FILES = ["operators.json", "items.json", "skins.json", "factions.json", "manifest.json"];
 
 /**
  * Mounts /api/import in dev and preview so the game data import can make

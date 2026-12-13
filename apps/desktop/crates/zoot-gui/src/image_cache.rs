@@ -5,10 +5,25 @@ use eframe::egui::{self, ColorImage, TextureHandle, TextureOptions};
 use std::collections::{HashMap, HashSet, VecDeque};
 use std::fs;
 use std::path::PathBuf;
-use std::sync::{Arc, Condvar, Mutex, mpsc};
+use std::sync::{Arc, Condvar, Mutex, OnceLock, mpsc};
 use std::time::Duration;
 
-const CDN_BASE: &str = "https://d3gqz3mx7fd4v.cloudfront.net/images";
+const DEFAULT_CDN_BASE: &str = "https://d3gqz3mx7fd4v.cloudfront.net/images";
+
+fn cdn_base() -> &'static str {
+    static BASE: OnceLock<String> = OnceLock::new();
+    BASE.get_or_init(|| {
+        if let Ok(v) = std::env::var("ZOOT_CDN_BASE")
+            && !v.trim().is_empty()
+        {
+            return v.trim().trim_end_matches('/').to_string();
+        }
+        option_env!("ZOOT_BUNDLED_CDN_BASE")
+            .unwrap_or(DEFAULT_CDN_BASE)
+            .trim_end_matches('/')
+            .to_string()
+    })
+}
 
 fn encode_asset_id(value: &str) -> String {
     let mut out = String::with_capacity(value.len());
@@ -27,10 +42,11 @@ fn encode_asset_id(value: &str) -> String {
 }
 
 pub fn avatar_url(op_id: &str, elite: i32, skin_avatar_id: Option<&str>) -> String {
+    let base = cdn_base();
     if let Some(skin) = skin_avatar_id
         && !skin.is_empty()
     {
-        return format!("{CDN_BASE}/avatars/{}.webp", encode_asset_id(skin));
+        return format!("{base}/avatars/{}.webp", encode_asset_id(skin));
     }
     let mut id = op_id.to_string();
     if elite >= 2 {
@@ -38,46 +54,48 @@ pub fn avatar_url(op_id: &str, elite: i32, skin_avatar_id: Option<&str>) -> Stri
     } else if elite == 1 && op_id == "char_002_amiya" {
         id.push_str("_1");
     }
-    format!("{CDN_BASE}/avatars/{}.webp", encode_asset_id(&id))
+    format!("{base}/avatars/{}.webp", encode_asset_id(&id))
 }
 
 pub fn item_url(icon_id: &str) -> String {
-    format!("{CDN_BASE}/items/{}.webp", encode_asset_id(icon_id))
+    format!("{}/items/{}.webp", cdn_base(), encode_asset_id(icon_id))
 }
 
 pub fn class_url(class_name: &str) -> String {
     format!(
-        "{CDN_BASE}/classes/class_{}.webp",
+        "{}/classes/class_{}.webp",
+        cdn_base(),
         encode_asset_id(&class_name.to_lowercase())
     )
 }
 
 pub fn skill_url(icon_id: &str) -> String {
     format!(
-        "{CDN_BASE}/skills/{}.webp",
+        "{}/skills/{}.webp",
+        cdn_base(),
         encode_asset_id(&icon_id.replace('#', "_"))
     )
 }
 
 pub fn module_art_url(module_id: &str) -> String {
-    format!("{CDN_BASE}/equip/{}.webp", encode_asset_id(module_id))
+    format!("{}/equip/{}.webp", cdn_base(), encode_asset_id(module_id))
 }
 
 pub fn module_stage_url(stage: i32) -> String {
     let clamped = stage.clamp(1, 3);
-    format!("{CDN_BASE}/equip/img_stg{clamped}.webp")
+    format!("{}/equip/img_stg{clamped}.webp", cdn_base())
 }
 
 pub fn rank_url(skill_level: i32, mastery: i32) -> String {
     if mastery > 0 {
-        format!("{CDN_BASE}/rank/m-{}.webp", mastery.clamp(1, 3))
+        format!("{}/rank/m-{}.webp", cdn_base(), mastery.clamp(1, 3))
     } else {
-        format!("{CDN_BASE}/rank/{}.webp", skill_level.clamp(1, 7))
+        format!("{}/rank/{}.webp", cdn_base(), skill_level.clamp(1, 7))
     }
 }
 
 pub fn potential_url(potential: i32) -> String {
-    format!("{CDN_BASE}/potential/{}.webp", potential.clamp(1, 6))
+    format!("{}/potential/{}.webp", cdn_base(), potential.clamp(1, 6))
 }
 
 struct LoadedImage {
@@ -100,7 +118,7 @@ pub struct ImageCache {
 fn cache_file_for_url(cache_dir: &Option<PathBuf>, url: &str) -> Option<PathBuf> {
     let dir = cache_dir.as_ref()?;
     let rel = url
-        .strip_prefix(CDN_BASE)
+        .strip_prefix(cdn_base())
         .unwrap_or(url)
         .trim_start_matches('/');
     let safe_name: String = rel
