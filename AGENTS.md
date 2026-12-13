@@ -37,15 +37,16 @@ npm run build        # tsc -b && vite build
 npm run preview      # serve dist + /api/import (Vite preview)
 npm start            # production local server (dist + /api/import), 127.0.0.1:4173
 npm run typecheck    # tsc -b --noEmit
-npm run lint         # ESLint on src/
+npm run lint         # ESLint on apps/web/src/
 npm run lint:fix     # ESLint with auto-fix
 npm run format       # Prettier write
 npm run format:check # Prettier check (CI)
 npm test             # vitest run (unit tests)
 npm run test:watch   # vitest in watch mode
-npm run test:coverage# vitest with V8 coverage → coverage/
+npm run test:coverage# vitest with V8 coverage → apps/web/coverage/
 npm run test:e2e     # Playwright e2e tests (starts dev server)
-npm run update-data  # refresh public/data from ak-roster (shallow clone)
+npm run update-data  # compile data/*.json from raw official tables + live Yostar versions
+npm run desktop:test # cargo test for apps/desktop workspace
 ```
 
 `preview` and `start` both require `npm run build` first. `HOST`/`PORT` override the start server.
@@ -53,26 +54,16 @@ npm run update-data  # refresh public/data from ak-roster (shallow clone)
 ## Repository map
 
 ```
-public/data/                 operators/items/skins/factions JSON (do not import into the bundle)
-src/lib/
-  types.ts                   game-data + save types, PlannerGoal
-  costTables.ts              level/EXP/LMD/rarity tables (based on ak-roster)
-  operator.ts                operator mutation rules (clamp, promotion, level, mastery, modules)
-  planner.ts                 levelingCost, goalView (task expansion), material aggregation, records
-  storage.ts                 save load/save, validation + legacy goal migration, export/import
-  gameImport.ts              Yostar import API client + mapping into the save
-  constants.ts, images.ts, data.ts, format.ts
-src/state/                   reducer store, game-data provider, theme, toasts, cloud sync
-src/components/
-  layout/Shell.tsx           sidebar, top bar, bottom nav, page wrapper
-  neu/                       design primitives (Button, Select, Stepper, Dialog, ...)
-  operator/                  Roster cards + peek
-  planner/                   GoalEditor, GoalCard, MaterialsPanel, DepotPanel
-  items/                     item icon/chip
-src/pages/                   Roster, Collection, Planner, Input, Import, Profile
-src/styles/                  tokens, base, neu, layout, roster, pages, motion
-server/                      yostar.mjs, depotOcr.mjs, api.mjs, serve.mjs
-scripts/update-data.mjs
+data/                        compiled operators/items/skins/factions JSON + manifest.json
+tools/                       compile-data.mjs, update-data.mjs, extract-sprites.py, sync-storage.mjs
+supabase/                    Postgres schema/migrations + yostar-import & game-data Edge Functions
+apps/web/                    React 19 + Vite web workspace
+  src/lib/                   types, costTables, operator, planner, storage, gameImport, constants, images, data
+  src/state/                 reducer store, game-data provider, theme, toasts, cloud sync
+  src/components/            layout Shell, neu primitives, operator cards, planner panels
+  src/pages/                 Roster, Collection, Planner, Input, Import, Profile
+  server/                    yostar.mjs, depotOcr.mjs, api.mjs, serve.mjs
+apps/desktop/                Native Rust Windows + macOS desktop workspace (zoot-core, zoot-gui, packaging)
 ```
 
 ## The planner model (most important)
