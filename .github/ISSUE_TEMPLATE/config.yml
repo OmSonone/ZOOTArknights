@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Releases & Installers
+    url: https://github.com/OmSonone/ZOOTArknights/releases
+    about: Download the latest Windows or macOS desktop build
