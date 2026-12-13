@@ -12,7 +12,7 @@ concurrency:
 
 jobs:
   lint-typecheck-build:
-    name: Lint, Typecheck & Build
+    name: Web Lint, Typecheck & Build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -27,7 +27,7 @@ jobs:
       - run: npm run build
 
   unit-tests:
-    name: Unit Tests
+    name: Web Unit Tests
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -41,11 +41,11 @@ jobs:
         if: always()
         with:
           name: coverage-report
-          path: coverage/
+          path: apps/web/coverage/
           retention-days: 14
 
   e2e-tests:
-    name: E2E Tests
+    name: Web E2E Tests
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -63,9 +63,27 @@ jobs:
         with:
           name: playwright-report
           path: |
-            playwright-report/
-            test-results/
+            apps/web/playwright-report/
+            apps/web/test-results/
           retention-days: 7
+
+  desktop-checks:
+    name: Desktop (${{ matrix.os }})
+    strategy:
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: apps/desktop
+      - run: cargo fmt --manifest-path apps/desktop/Cargo.toml --check
+      - run: cargo test --manifest-path apps/desktop/Cargo.toml --workspace
+      - run: cargo clippy --manifest-path apps/desktop/Cargo.toml --workspace --all-targets -- -D warnings
 
   commitlint:
     name: Commit Messages
