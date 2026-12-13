@@ -11,7 +11,7 @@ zoot-core = { path = "../zoot-core" }
 serde.workspace = true
 serde_json.workspace = true
 eframe = "0.31"
-rfd = "0.15"
+rfd = "0.18"
 directories = "6"
 ureq = "3"
 webbrowser = "1"
