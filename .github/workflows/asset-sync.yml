@@ -1,0 +1,38 @@
+name: Sync WebP Game Assets to Storage
+
+on:
+  schedule:
+    # Weekly sprite refresh from official Yostar & Hypergryph AssetBundles
+    - cron: "30 6 * * 1"
+  workflow_dispatch:
+
+jobs:
+  sync-assets:
+    name: Extract WebP Sprites & Sync to Supabase Storage
+    if: secrets.SUPABASE_URL != '' && secrets.SUPABASE_SERVICE_ROLE_KEY != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: tools/requirements.txt
+
+      - name: Install Python asset tools
+        run: pip install -r tools/requirements.txt
+
+      - name: Extract referenced WebP sprites from official AssetBundles
+        run: python tools/extract-sprites.py --out .cache/game-assets/images --only-needed
+
+      - name: Upload new/changed sprites to Supabase Storage
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: node tools/sync-storage.mjs --skip-data --assets .cache/game-assets/images
