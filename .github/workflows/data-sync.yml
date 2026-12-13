@@ -54,11 +54,15 @@ jobs:
         run: npx prettier --write data/*.json
 
       - name: Publish updated game data to Supabase Storage (when configured)
-        if: steps.data_diff.outputs.changed == 'true' && secrets.SUPABASE_URL != '' && secrets.SUPABASE_SERVICE_ROLE_KEY != ''
+        if: steps.data_diff.outputs.changed == 'true'
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: |
+          if [[ -z "${SUPABASE_URL:-}" || -z "${SUPABASE_SERVICE_ROLE_KEY:-}" ]]; then
+            echo "Supabase secrets not configured; skipping Storage upload."
+            exit 0
+          fi
           for file in operators.json items.json skins.json factions.json manifest.json; do
             curl -sf -X PUT \
               "${SUPABASE_URL%/}/storage/v1/object/game-data/${file}" \

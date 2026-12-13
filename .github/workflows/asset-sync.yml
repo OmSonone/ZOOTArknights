@@ -9,29 +9,47 @@ on:
 jobs:
   sync-assets:
     name: Extract WebP Sprites & Sync to Supabase Storage
-    if: secrets.SUPABASE_URL != '' && secrets.SUPABASE_SERVICE_ROLE_KEY != ''
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Check Supabase secret configuration
+        id: check_secrets
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          if [[ -n "${SUPABASE_URL:-}" && -n "${SUPABASE_SERVICE_ROLE_KEY:-}" ]]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "Supabase secrets not configured; skipping asset sync."
+          fi
 
-      - uses: actions/setup-node@v4
+      - if: steps.check_secrets.outputs.configured == 'true'
+        uses: actions/checkout@v4
+
+      - if: steps.check_secrets.outputs.configured == 'true'
+        uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
 
-      - uses: actions/setup-python@v5
+      - if: steps.check_secrets.outputs.configured == 'true'
+        uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: tools/requirements.txt
 
       - name: Install Python asset tools
+        if: steps.check_secrets.outputs.configured == 'true'
         run: pip install -r tools/requirements.txt
 
       - name: Extract referenced WebP sprites from official AssetBundles
+        if: steps.check_secrets.outputs.configured == 'true'
         run: python tools/extract-sprites.py --out .cache/game-assets/images --only-needed
 
       - name: Upload new/changed sprites to Supabase Storage
+        if: steps.check_secrets.outputs.configured == 'true'
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
