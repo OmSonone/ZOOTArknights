@@ -34,6 +34,9 @@ jobs:
       - name: Refresh game data from official tables and live Yostar endpoints
         run: npm run update-data
 
+      - name: Format data files consistently
+        run: npx prettier --write data/*.json
+
       - name: Check whether core game data changed
         id: data_diff
         run: |
@@ -48,10 +51,6 @@ jobs:
         run: |
           npm test
           cargo test --manifest-path apps/desktop/Cargo.toml --workspace
-
-      - name: Format data files consistently
-        if: steps.data_diff.outputs.changed == 'true'
-        run: npx prettier --write data/*.json
 
       - name: Publish updated game data to Supabase Storage (when configured)
         if: steps.data_diff.outputs.changed == 'true'
