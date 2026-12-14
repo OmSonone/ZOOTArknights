@@ -36,7 +36,7 @@ const defaultOptions: ImportOptions = {
 
 const MAX_SCREENSHOTS = 12;
 const RESEND_SECONDS = 30;
-const ALLOWED_IMAGE_TYPES = new Set(["image/png", "image/jpeg", "image/webp", "image/gif", "image/bmp", "image/avif"]);
+const ALLOWED_IMAGE_TYPES = new Set(["image/png", "image/jpeg", "image/webp", "image/bmp"]);
 
 function safeBlobUrl(file: File): string | null {
   if (!ALLOWED_IMAGE_TYPES.has(file.type)) return null;
@@ -180,7 +180,7 @@ export default function ImportPage() {
       })
       .filter((entry): entry is { file: File; url: string } => entry !== null);
     if (previewShots.length === 0) {
-      push("Only PNG, JPEG, WebP, GIF, BMP, or AVIF image files are supported.", "error");
+      push("Only PNG, JPEG, WebP, or BMP image files are supported.", "error");
       return;
     }
     const next = [...shots, ...previewShots];

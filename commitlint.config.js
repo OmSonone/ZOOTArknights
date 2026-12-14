@@ -1,4 +1,6 @@
 export default {
   extends: ["@commitlint/config-conventional"],
-  ignores: [(commit) => commit.includes("Signed-off-by: dependabot[bot]")],
+  rules: {
+    "body-max-line-length": [1, "always", 100],
+  },
 };
