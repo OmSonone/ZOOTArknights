@@ -65,20 +65,29 @@ function json(status: number, body: unknown): Response {
   });
 }
 
+class PublicImportError extends Error {
+  readonly publicMessage: string;
+
+  constructor(publicMessage: string) {
+    super(publicMessage);
+    this.publicMessage = publicMessage;
+  }
+}
+
 function assertTrustedUrl(rawUrl: unknown, label: string): string {
   let parsed: URL;
   try {
     parsed = new URL(String(rawUrl));
   } catch {
-    throw new Error(`Invalid ${label} URL in game network configuration.`);
+    throw new PublicImportError(`Invalid ${label} URL in game network configuration.`);
   }
   if (parsed.protocol !== "https:") {
-    throw new Error(`Untrusted ${label} URL protocol in game network configuration.`);
+    throw new PublicImportError(`Untrusted ${label} URL protocol in game network configuration.`);
   }
   const host = parsed.hostname.toLowerCase();
   const allowed = SUPPORTED_HOSTS.some((domain) => host === domain || host.endsWith(`.${domain}`));
   if (!allowed) {
-    throw new Error(`Untrusted ${label} host (${host}) in game network configuration.`);
+    throw new PublicImportError(`Untrusted ${label} host (${host}) in game network configuration.`);
   }
   return parsed.toString();
 }
@@ -96,7 +105,7 @@ async function requestJson(
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
   } catch (error) {
-    throw new Error(
+    throw new PublicImportError(
       error instanceof Error && error.name === "TimeoutError"
         ? "The game server did not respond in time."
         : `Network error while contacting ${new URL(url).host}.`,
@@ -154,22 +163,22 @@ function u8Sign(payload: Record<string, string | number>): string {
 async function getNetworkConfig(server: ServerKey): Promise<Record<string, unknown>> {
   const { ok, data } = await requestJson(SERVERS[server].config, { headers: BASE_HEADERS });
   if (!ok || typeof data?.content !== "string") {
-    throw new Error("Could not read the game network configuration.");
+    throw new PublicImportError("Could not read the game network configuration.");
   }
   const content = JSON.parse(data.content) as {
     funcVer?: string;
     configs?: Record<string, { network?: Record<string, unknown> }>;
   };
   const network = content?.configs?.[content.funcVer ?? ""]?.network;
-  if (!network) throw new Error("The game network configuration has an unexpected shape.");
+  if (!network) throw new PublicImportError("The game network configuration has an unexpected shape.");
   return network;
 }
 
 async function getVersionConfig(network: Record<string, unknown>) {
-  if (!network.hv) throw new Error("The game network configuration is missing the version endpoint.");
+  if (!network.hv) throw new PublicImportError("The game network configuration is missing the version endpoint.");
   const url = assertTrustedUrl(String(network.hv).replace("{0}", "Android"), "version");
   const { ok, data } = await requestJson(url, { headers: BASE_HEADERS });
-  if (!ok || !data?.clientVersion) throw new Error("Could not read the game client version.");
+  if (!ok || !data?.clientVersion) throw new PublicImportError("Could not read the game client version.");
   return { resVersion: String(data.resVersion), clientVersion: String(data.clientVersion) };
 }
 
@@ -181,7 +190,7 @@ async function requestU8Token(params: {
   deviceId3: string;
   network: Record<string, unknown>;
 }) {
-  if (!params.network.u8) throw new Error("The game network configuration is missing the u8 endpoint.");
+  if (!params.network.u8) throw new PublicImportError("The game network configuration is missing the u8 endpoint.");
   const u8Base = assertTrustedUrl(params.network.u8, "u8").replace(/\/+$/, "");
   const body: Record<string, string | number> = {
     appId: "1",
@@ -202,7 +211,7 @@ async function requestU8Token(params: {
     headers: BASE_HEADERS,
   });
   if (!ok || data?.result !== 0 || !data?.token) {
-    throw new Error("The game server rejected the account token.");
+    throw new PublicImportError("The game server rejected the account token.");
   }
   return { uid: String(data.uid), token: String(data.token) };
 }
@@ -214,7 +223,7 @@ async function requestLoginSecret(params: {
   deviceId3: string;
   network: Record<string, unknown>;
 }) {
-  if (!params.network.gs) throw new Error("The game network configuration is missing the gs endpoint.");
+  if (!params.network.gs) throw new PublicImportError("The game network configuration is missing the gs endpoint.");
   const gsBase = assertTrustedUrl(params.network.gs, "gs").replace(/\/+$/, "");
   const version = await getVersionConfig(params.network);
   const body = {
@@ -234,7 +243,7 @@ async function requestLoginSecret(params: {
     headers: { ...BASE_HEADERS, secret: "", seqnum: "1", uid: params.u8.uid },
   });
   if (!ok || data?.result !== 0 || !data?.secret) {
-    throw new Error("The game server rejected the login.");
+    throw new PublicImportError("The game server rejected the login.");
   }
   return { uid: String(data.uid ?? params.u8.uid), secret: String(data.secret) };
 }
@@ -247,7 +256,7 @@ async function requestSyncData(secret: string, uid: string, network: Record<stri
     headers: { ...BASE_HEADERS, secret, uid, seqnum: "2" },
   });
   if (!ok || data?.result !== 0 || !data?.user) {
-    throw new Error("The game server did not return account data.");
+    throw new PublicImportError("The game server did not return account data.");
   }
   return data.user;
 }
@@ -381,6 +390,10 @@ Deno.serve(async (req: Request) => {
 
     return json(404, { error: "Unknown import route." });
   } catch (err) {
-    return json(502, { error: err instanceof Error ? err.message : String(err) });
+    if (err instanceof PublicImportError) {
+      return json(502, { error: err.publicMessage });
+    }
+    console.error("yostar-import unexpected error:", err);
+    return json(502, { error: "Game server import failed." });
   }
 });

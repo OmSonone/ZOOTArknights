@@ -6,6 +6,9 @@ on:
     - cron: "30 6 * * 1"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   sync-assets:
     name: Extract WebP Sprites & Sync to Supabase Storage

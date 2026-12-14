@@ -36,6 +36,20 @@ const defaultOptions: ImportOptions = {
 
 const MAX_SCREENSHOTS = 12;
 const RESEND_SECONDS = 30;
+const ALLOWED_IMAGE_TYPES = new Set(["image/png", "image/jpeg", "image/webp", "image/gif", "image/bmp", "image/avif"]);
+
+function safeBlobUrl(file: File): string | null {
+  if (!ALLOWED_IMAGE_TYPES.has(file.type)) return null;
+  const raw = URL.createObjectURL(file);
+  try {
+    const parsed = new URL(raw);
+    if (parsed.protocol === "blob:") return parsed.href;
+  } catch {
+    // Fall through to revoke invalid URL.
+  }
+  URL.revokeObjectURL(raw);
+  return null;
+}
 
 export default function ImportPage() {
   const data = useGameData();
@@ -159,12 +173,17 @@ export default function ImportPage() {
   };
 
   const addFiles = (incoming: File[]) => {
-    const images = incoming.filter((file) => file.type.startsWith("image/"));
-    if (images.length === 0) {
-      push("Only image files are supported.", "error");
+    const previewShots = incoming
+      .map((file) => {
+        const url = safeBlobUrl(file);
+        return url ? { file, url } : null;
+      })
+      .filter((entry): entry is { file: File; url: string } => entry !== null);
+    if (previewShots.length === 0) {
+      push("Only PNG, JPEG, WebP, GIF, BMP, or AVIF image files are supported.", "error");
       return;
     }
-    const next = [...shots, ...images.map((file) => ({ file, url: URL.createObjectURL(file) }))];
+    const next = [...shots, ...previewShots];
     if (next.length > MAX_SCREENSHOTS) {
       push(`Only the first ${MAX_SCREENSHOTS} screenshots are used.`, "info");
       next.slice(MAX_SCREENSHOTS).forEach((shot) => URL.revokeObjectURL(shot.url));
@@ -509,7 +528,7 @@ export default function ImportPage() {
           <div className="ocr-thumbs">
             {shots.map(({ file, url }, index) => (
               <figure key={`${file.name}-${index}`} className="ocr-thumb">
-                <img src={url} alt={file.name} />
+                <img src={url.startsWith("blob:") ? url : undefined} alt={file.name} />
                 <button
                   type="button"
                   className="ocr-thumb__remove"
