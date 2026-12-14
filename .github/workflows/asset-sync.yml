@@ -28,16 +28,16 @@ jobs:
           fi
 
       - if: steps.check_secrets.outputs.configured == 'true'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - if: steps.check_secrets.outputs.configured == 'true'
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
 
       - if: steps.check_secrets.outputs.configured == 'true'
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
@@ -53,7 +53,7 @@ jobs:
 
       - name: Restore uploaded sprite hash cache
         if: steps.check_secrets.outputs.configured == 'true'
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: .cache/storage-sync-hashes.json
           key: asset-sync-hashes-${{ github.run_id }}
@@ -69,7 +69,7 @@ jobs:
 
       - name: Save uploaded sprite hash cache
         if: always() && steps.check_secrets.outputs.configured == 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: .cache/storage-sync-hashes.json
           key: asset-sync-hashes-${{ github.run_id }}
