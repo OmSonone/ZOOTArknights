@@ -299,7 +299,17 @@ Deno.serve(async (req: Request) => {
       return json(405, { error: "Method not allowed." });
     }
 
-    const body = (await req.json()) as Record<string, unknown>;
+    let body: Record<string, unknown>;
+    try {
+      const parsed = (await req.json()) as unknown;
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+        return json(400, { error: "Invalid JSON request body." });
+      }
+      body = parsed as Record<string, unknown>;
+    } catch {
+      console.error("yostar-import: malformed JSON request body");
+      return json(400, { error: "Invalid JSON request body." });
+    }
     const server = String(body?.server ?? "") as ServerKey;
     if (!(server in SERVERS)) {
       return json(400, { error: `Unsupported server "${server}".` });
@@ -393,7 +403,7 @@ Deno.serve(async (req: Request) => {
     if (err instanceof PublicImportError) {
       return json(502, { error: err.publicMessage });
     }
-    console.error("yostar-import unexpected error:", err);
+    console.error("yostar-import unexpected error:", err instanceof Error ? err.name : typeof err);
     return json(502, { error: "Game server import failed." });
   }
 });
