@@ -80,7 +80,13 @@ function extractHiddenFactions(charObj) {
 
 function parseRecruitNames(gachaTable) {
   const detail = String(gachaTable?.recruitDetail ?? "");
-  const clean = detail.replace(/<[^>]+>/g, "");
+  let clean = detail;
+  let prev;
+  do {
+    prev = clean;
+    clean = clean.replace(/<[^>]+>/g, "");
+  } while (clean !== prev);
+  clean = clean.replace(/[<>]/g, "");
   const names = new Set();
   for (const line of clean.split(/\r?\n/)) {
     if (!line.includes("/") && !line.includes("★")) {

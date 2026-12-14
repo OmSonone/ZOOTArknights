@@ -10,6 +10,15 @@ updates:
       prefix: "chore(deps)"
     open-pull-requests-limit: 1
     groups:
+      vitest-ecosystem:
+        applies-to: security-updates
+        patterns:
+          - "vitest"
+          - "@vitest/*"
+      npm-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
       npm-dependencies:
         patterns:
           - "*"
