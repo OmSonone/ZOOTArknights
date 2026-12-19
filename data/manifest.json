@@ -1,27 +1,27 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-13T06:42:39.659Z",
+  "updatedAt": "2026-12-19T11:14:25.420Z",
   "liveVersions": {
     "en": {
-      "resVersion": "26-12-02-10-08-13_68fd30",
-      "clientVersion": "37.7.41"
+      "resVersion": "26-12-16-05-34-31_3914a8",
+      "clientVersion": "38.7.61"
     },
     "jp": {
-      "resVersion": "26-12-02-09-30-43_0b971b",
-      "clientVersion": "37.7.41"
+      "resVersion": "26-12-16-05-33-11_f3d85c",
+      "clientVersion": "38.7.61"
     },
     "kr": {
-      "resVersion": "26-12-07-08-31-49_acc1fa",
-      "clientVersion": "37.7.41"
+      "resVersion": "26-12-16-05-51-45_4ce932",
+      "clientVersion": "38.7.61"
     },
     "cn": {
-      "resVersion": "26-12-04-09-48-45-58069949",
+      "resVersion": "26-12-16-16-43-14-34448931",
       "clientVersion": "2.8.01"
     }
   },
   "tableVersions": {
-    "en": "Stream:\r\nChange:\r\nVersionControl:52.12.0",
-    "cn": "Stream://torappu-data/v080/rel80.0\r\nChange:130334 on 2026/12/04\r\nVersionControl:80.2.0"
+    "en": "Stream:\nChange:\nVersionControl:53.0.0",
+    "cn": "Stream://torappu-data/v080/rel80.0\nChange:130334 on 2026/12/04\nVersionControl:80.2.0"
   },
   "counts": {
     "operators": 443,
@@ -30,9 +30,9 @@
     "factions": 47
   },
   "hashes": {
-    "operators": "6d1a256986fade290b043fa149b37808f8ed67a3ba356a55eb17c690cbfcc345",
+    "operators": "7eca863429275b8423b9c7628054911e0240157505ca8967aea3201b990b2cc7",
     "items": "87e12b90617ee456d7c0b1141f73c8a66c215386dc38b8097b6d9315340d36a0",
-    "skins": "72eb17fd61e2d44726b0643306d2196043045eb2a80c0422ee00afc0b14a81d0",
+    "skins": "368506fd5b51f0425884246744914d3e3e33c922ff0964c2e332fd961369c52e",
     "factions": "12af79610b52f4ff7bf9f4f50ffad5689bfcd1e0ba7c2386dc7270e570187ecc"
   }
 }
