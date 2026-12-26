@@ -524,7 +524,7 @@
     },
     {
       "skinId": "char_328_cammou@summer#22",
-      "skinName": "悠然假日 HD59",
+      "skinName": "Holiday HD59",
       "avatarId": "char_328_cammou_summer#22",
       "sortId": 253
     },
@@ -2964,7 +2964,7 @@
     },
     {
       "skinId": "char_498_inside@summer#22",
-      "skinName": "悠然假日 HDm25",
+      "skinName": "Holiday HDm25",
       "avatarId": "char_498_inside_summer#22",
       "sortId": 254
     },
@@ -2990,7 +2990,7 @@
     },
     {
       "skinId": "char_219_meteo@summer#22",
-      "skinName": "夏卉 FA240",
+      "skinName": "Summer Flowers FA240",
       "avatarId": "char_219_meteo_summer#22",
       "sortId": 252
     },
@@ -3177,6 +3177,12 @@
       "skinName": "Seedsower",
       "avatarId": "char_002_amiya_test#1",
       "sortId": 6
+    },
+    {
+      "skinId": "char_002_amiya@sale#21",
+      "skinName": "Rippling Moonlight",
+      "avatarId": "char_002_amiya_sale#21",
+      "sortId": 31
     }
   ],
   "char_405_absin": [
@@ -3666,7 +3672,7 @@
     },
     {
       "skinId": "char_4198_christ@epoque#56",
-      "skinName": "底绒舞会",
+      "skinName": "The Underfur Soirée",
       "avatarId": "char_4198_christ_epoque#56",
       "sortId": 137
     }
@@ -6166,7 +6172,7 @@
     },
     {
       "skinId": "char_4117_ray@summer#22",
-      "skinName": "夏卉 FA098",
+      "skinName": "Summer Flowers FA098",
       "avatarId": "char_4117_ray_summer#22",
       "sortId": 251
     },
@@ -6198,7 +6204,7 @@
     },
     {
       "skinId": "char_4138_narant@littlePony#1",
-      "skinName": "率直诚实之人",
+      "skinName": "Honesty and Sincerity",
       "avatarId": "char_4138_narant_littlePony#1",
       "sortId": 532
     }
@@ -6617,6 +6623,12 @@
       "sortId": -1
     },
     {
+      "skinId": "char_4133_logos@sale#21",
+      "skinName": "Under Wings of Shadow",
+      "avatarId": "char_4133_logos_sale#21",
+      "sortId": 32
+    },
+    {
       "skinId": "char_4133_logos@ambienceSynesthesia#6",
       "skinName": "Radiant Serenity",
       "avatarId": "char_4133_logos_ambienceSynesthesia#6",
@@ -6742,7 +6754,7 @@
     },
     {
       "skinId": "char_4080_lin@littlePony#1",
-      "skinName": "求知的魔法",
+      "skinName": "Knowledge and Magic",
       "avatarId": "char_4080_lin_littlePony#1",
       "sortId": 533
     }
@@ -6762,7 +6774,7 @@
     },
     {
       "skinId": "char_1046_sbell2@ambienceSynesthesia#8",
-      "skinName": "曙光祝颂",
+      "skinName": "Hymn to Sunbreak",
       "avatarId": "char_1046_sbell2_ambienceSynesthesia#8",
       "sortId": 437
     }
@@ -7589,6 +7601,12 @@
       "sortId": -1
     },
     {
+      "skinId": "char_4132_ascln@sale#21",
+      "skinName": "Upon Pavilions of Jade",
+      "avatarId": "char_4132_ascln_sale#21",
+      "sortId": 33
+    },
+    {
       "skinId": "char_4132_ascln@iteration#4",
       "skinName": "Phototaxis",
       "avatarId": "char_4132_ascln_iteration#4",
@@ -8020,7 +8038,7 @@
     },
     {
       "skinId": "char_423_blemsh@littlePony#1",
-      "skinName": "善良坚强之心",
+      "skinName": "Kindness and Strength",
       "avatarId": "char_423_blemsh_littlePony#1",
       "sortId": 534
     }
