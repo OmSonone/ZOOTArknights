@@ -76,7 +76,7 @@ jobs:
 
       - name: Upload Windows Release assets
         if: steps.upload_check.outputs.should_upload == 'true'
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
           generate_release_notes: true
@@ -111,7 +111,7 @@ jobs:
           apps/desktop/scripts/build-macos.sh "$TAG"
 
       - name: Upload macOS Release assets
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
           generate_release_notes: true
